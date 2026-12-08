@@ -25,6 +25,44 @@ Versions published before then are not renumbered.
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
 
+## [@bundu/server 0.2.0] - 2026-12-08
+
+Releases `@bundu/server` 0.2.0, the next minor above 0.1.0. It adds the two
+helpers every Nyuchi and Mukoko server was copying by hand: problem
+responses and WorkOS machine-token checks. Nothing existing changes.
+
+### Added
+
+- `@bundu/server/problem`: `problem(status, title, detail, options)`
+  returns an RFC 9457 `application/problem+json` response, and
+  `problemBody` returns the JSON alone. Extension members and extra
+  headers (`Retry-After`, `WWW-Authenticate`) are options. A status outside
+  400-599 throws.
+- `@bundu/server/m2m`: `createM2MVerifier()` verifies a WorkOS M2M
+  (client_credentials) bearer token with Web Crypto alone, with no `jose`
+  dependency. It accepts RS256 only and checks the issuer exactly, the
+  audience against the configured client ids, `exp` and `nbf` with leeway,
+  and the optional `org_id` allowlist. The signing keys are cached; an
+  unknown key id triggers one rate-limited refetch, and an unreachable JWKS
+  refuses rather than accepts. Cached keys keep working through a failed
+  refresh for up to 24 hours, and a failed fetch is not retried for 30
+  seconds, so an outage is neither turned into an auth outage nor amplified
+  by traffic. A key or configuration failure is a 503, not a 401. Tokens
+  with a `crit` header are refused. `m2mConfig(env)` reads
+  `WORKOS_AUTHKIT_DOMAIN`, `WORKOS_M2M_CLIENT_ID` and
+  `WORKOS_ALLOWED_ORG_IDS`, returning null when unusable so the server
+  answers 503. `m2mDenied(result)` is the matching problem response: 401
+  or 403 with a bearer challenge, 503 with `Retry-After`. `authkitOrigin` parses the domain setting.
+
+### Tests
+
+- `src/m2m.test.ts` signs real RS256 tokens with generated keys against a
+  stubbed JWKS. It covers a good token and the cache, aud arrays, leeway,
+  each refusal (forged signature, wrong issuer or audience, expired, not
+  yet valid, no expiry, `alg: none`, HS256, unknown kid, malformed), the
+  org allowlist, key rotation with the refetch cooldown, an unreachable
+  JWKS, and the bearer header. It also covers `problem` and `m2mDenied`.
+
 ## [@bundu/ui 0.17.0] - 2026-11-20
 
 No issue: owner ruling 2026-11-20 (the Bundu floor is the rule; minors only).

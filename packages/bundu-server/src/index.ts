@@ -54,3 +54,21 @@ export {
   type Page,
   type TableQuery,
 } from "./table.js";
+export {
+  problem,
+  problemBody,
+  type Problem,
+  type ProblemOptions,
+} from "./problem.js";
+export {
+  authkitOrigin,
+  AuthkitDomainError,
+  createM2MVerifier,
+  m2mConfig,
+  m2mDenied,
+  type M2MClaims,
+  type M2MConfig,
+  type M2MResult,
+  type M2MVerifier,
+  type VerifierOptions,
+} from "./m2m.js";

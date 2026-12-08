@@ -1,7 +1,7 @@
 {
   "name": "@bundu/server",
-  "version": "0.1.0",
-  "description": "Server-side helpers for Bundu Ecosystem apps, the companion to @bundu/ui — Nyuchi's implementation of the Mzizi design system, mirroring Mzizi Roots' mzizi-roots-server. Framework-agnostic and dependency-free on Web APIs (Web Crypto, URL, Headers), so the same code runs in Astro server routes and middleware, Node and Cloudflare Workers: purpose-bound sealed cookies (AES-256-GCM, wire-compatible with the Rust sealer), one-shot flash messages, the theme preference cookie, same-origin return paths, bare-origin URL checks, cookie and Set-Cookie helpers, security headers, and the URL-driven table query and paging core.",
+  "version": "0.2.0",
+  "description": "Server-side helpers for Bundu Ecosystem apps, the companion to @bundu/ui — Nyuchi's implementation of the Mzizi design system, mirroring Mzizi Roots' mzizi-roots-server. Framework-agnostic and dependency-free on Web APIs (Web Crypto, URL, Headers), so the same code runs in Astro server routes and middleware, Node and Cloudflare Workers: purpose-bound sealed cookies (AES-256-GCM, wire-compatible with the Rust sealer), one-shot flash messages, the theme preference cookie, same-origin return paths, bare-origin URL checks, cookie and Set-Cookie helpers, security headers, the URL-driven table query and paging core, RFC 9457 problem responses, and WorkOS M2M bearer-token verification on Web Crypto alone.",
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
@@ -52,6 +52,14 @@
     "./table": {
       "types": "./dist/table.d.ts",
       "import": "./dist/table.js"
+    },
+    "./problem": {
+      "types": "./dist/problem.d.ts",
+      "import": "./dist/problem.js"
+    },
+    "./m2m": {
+      "types": "./dist/m2m.d.ts",
+      "import": "./dist/m2m.js"
     }
   },
   "sideEffects": false,
@@ -80,6 +88,10 @@
     "cloudflare-workers",
     "cookies",
     "session",
-    "web-crypto"
+    "web-crypto",
+    "workos",
+    "m2m",
+    "jwt",
+    "rfc9457"
   ]
 }

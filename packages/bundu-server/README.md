@@ -9,7 +9,9 @@ It is framework-agnostic and has **no dependencies**: everything is built on
 Web APIs (Web Crypto, `URL`, `Headers`, `Response`). The same code runs in
 Astro server routes and middleware, in Node 20+, in Cloudflare Workers, in
 Deno and in Bun. It holds no product-specific code: sign-in providers and API
-clients belong to the app.
+clients belong to the app. The one identity it knows is the platform's machine
+identity (WorkOS M2M tokens), because every Nyuchi and Mukoko server checks
+callers the same way.
 
 ```sh
 pnpm add @bundu/server
@@ -25,6 +27,8 @@ pnpm add @bundu/server
 | `@bundu/server/origin`   | `parseOrigin(setting, value)`: a bare `https` origin, http only on loopback or a named private network                 |
 | `@bundu/server/security` | `withSecurityHeaders(response)`: CSP, `nosniff`, frame and referrer policy, `no-store` when a cookie is set            |
 | `@bundu/server/table`    | `parseTableQuery`, `filterRows`, `paginate`, `withParams`: the URL-driven table state behind `DataTable`               |
+| `@bundu/server/problem`  | `problem(status, title, detail)`: an RFC 9457 `application/problem+json` response; `problemBody` for the JSON alone    |
+| `@bundu/server/m2m`      | `createM2MVerifier()`, `m2mConfig(env)`, `m2mDenied`: WorkOS M2M bearer tokens verified with Web Crypto, JWKS cached   |
 
 Everything is also exported from `@bundu/server`.
 
@@ -75,6 +79,36 @@ export const onRequest = defineMiddleware(async ({ request, url, locals, redirec
   return withSecurityHeaders(response, { csp: import.meta.env.DEV ? false : undefined });
 });
 ```
+
+## Machine callers (WorkOS M2M)
+
+A server that other workers call checks their client-credentials token the
+same way everywhere. Create the verifier once per isolate, so the signing keys
+are fetched once and reused:
+
+```ts
+import { createM2MVerifier, m2mConfig, m2mDenied } from "@bundu/server/m2m";
+import { problem } from "@bundu/server/problem";
+
+const verifier = createM2MVerifier();
+
+export default {
+  async fetch(request: Request, env: Env) {
+    const config = m2mConfig(env); // WORKOS_AUTHKIT_DOMAIN, WORKOS_M2M_CLIENT_ID, WORKOS_ALLOWED_ORG_IDS
+    if (!config) return problem(503, "Not configured", "Machine auth is not configured");
+    const result = await verifier.verifyRequest(request, config);
+    if (!result.ok) return m2mDenied(result);
+    // result.claims.sub is the calling client; result.claims.org_id its organisation.
+    return new Response("ok");
+  },
+};
+```
+
+Only RS256 is accepted. The issuer must equal the AuthKit origin, and `aud`
+must be one of the configured client ids. `exp` and `nbf` are checked with 60
+seconds of leeway, and `org_id` against the allowlist when one is set. A token
+naming an unknown key triggers a refetch of the JWKS, at most once every 30
+seconds. If the JWKS can't be reached, the token is refused.
 
 ## Licence
 
