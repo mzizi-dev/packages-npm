@@ -54,6 +54,19 @@ const EXTRA = [
     package: "bundu-ui",
     path: "test/contract-runner.ts",
   },
+  // The button's look and floor. Since mzizi-registry#708 Button.astro sets
+  // no class: these two stylesheets draw it from its data attributes.
+  // styles/globals.css imports them into the components layer.
+  {
+    registry: "styles/pattern/floor.css",
+    package: "bundu-ui",
+    path: "styles/pattern/floor.css",
+  },
+  {
+    registry: "styles/pattern/mzizi-theme.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-theme.css",
+  },
 ];
 
 const args = process.argv.slice(2);

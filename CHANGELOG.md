@@ -25,6 +25,23 @@ Versions published before then are not renumbered.
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
 
+## [@bundu/ui 0.18.0] - 2026-12-12
+
+Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `f1acd08` (registry `main`, 12 Dec). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
+
+### Added
+
+- `@bundu/ui` `@bundu/ui/seo`: `breadcrumb`, `faqPage` and `articleLd` JSON-LD builders (registry `site-seo`).
+- `@bundu/ui` `@bundu/ui/reading-time`: `countWords` and `readingTimeMinutes` (registry `reading-time`).
+- `@bundu/ui` `DeviceCode.astro`, with `@bundu/ui/device-code-format` and `@bundu/ui/qr-code`. The registry's `ui/device-code` contract already named it as a `@bundu/ui` export, and `contracts:check` brings that contract in at this pin.
+- `@bundu/ui` `styles/pattern/floor.css` and `styles/pattern/mzizi-theme.css`, synced from the registry and imported by `styles/globals.css` into the components layer, plus `--r-full` (9999px), which the button theme reads.
+
+### Changed
+
+- **Breaking** `@bundu/ui` `Button.astro` is now unstyled upstream (mzizi-registry#708): it emits `data-slot`, `data-variant`, `data-size` and `data-state`, and sets no class of its own. The two pattern stylesheets draw the same pill, variants and heights, so a site that imports `styles/globals.css` sees no change; a site that loads only `tokens.css` must also import the pattern stylesheets. `class` is now passed through as-is, not merged with `cn()`.
+- `@bundu/ui` The registry's floor fixes arrive in the components: the literal `pointer-coarse:h-11` and `min-h-11` heights that 0.16.0 listed are replaced by the size roles (`h-control-sm`, `h-control-lg`), and the other synced components and the contract runner follow the registry.
+- (repository) `scripts/sync-registry.mjs` syncs the two pattern stylesheets. `vite.config.ts` leaves them and `device-code-format.ts` and `qr-code.ts` unformatted, because they are held byte for byte.
+
 ## [@bundu/server 0.3.0] - 2026-12-11
 
 Releases `@bundu/server` 0.3.0, the next minor above 0.2.0. It adds the

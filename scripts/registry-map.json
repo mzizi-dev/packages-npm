@@ -215,6 +215,16 @@
       "path": "src/Card.astro",
       "registry": "n2-primitives/card.astro"
     },
+    "device-code": {
+      "package": "bundu-ui",
+      "path": "src/DeviceCode.astro",
+      "registry": "n2-primitives/device-code.astro"
+    },
+    "device-code-format": {
+      "package": "bundu-ui",
+      "path": "src/device-code-format.ts",
+      "registry": "n2-primitives/device-code-format.ts"
+    },
     "discover-breadcrumb": {
       "package": "bundu-ui",
       "path": "src/discover/DiscoverBreadcrumb.astro",
@@ -345,6 +355,11 @@
       "path": "src/NativeSelect.astro",
       "registry": "n2-primitives/native-select.astro"
     },
+    "qr-code": {
+      "package": "bundu-ui",
+      "path": "src/qr-code.ts",
+      "registry": "n2-primitives/qr-code.ts"
+    },
     "qr-matrix": {
       "package": "bundu-ui",
       "path": "src/qr-matrix.ts",
@@ -424,6 +439,11 @@
       "package": "bundu-ui",
       "path": "src/ui/tooltip.tsx",
       "registry": "n2-primitives/react-tooltip.tsx"
+    },
+    "reading-time": {
+      "package": "bundu-ui",
+      "path": "src/reading-time.ts",
+      "registry": "n2-primitives/reading-time.ts"
     },
     "safe-area": {
       "package": "bundu-ui",
@@ -534,6 +554,11 @@
       "package": "bundu-ui",
       "path": "src/SectionHeader.astro",
       "registry": "n6-pages/site-section-header.astro"
+    },
+    "site-seo": {
+      "package": "bundu-ui",
+      "path": "src/seo.ts",
+      "registry": "n6-pages/site-seo.ts"
     },
     "site-social-icon": {
       "package": "bundu-ui",
