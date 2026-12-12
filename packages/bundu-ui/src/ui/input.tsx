@@ -11,8 +11,8 @@ import { inputClasses } from "./variants";
  *
  * Forwards every standard input prop (type, name, id, placeholder,
  * required, value, defaultValue, autocomplete, inputmode, …) via
- * `...props`. The `h-12` floor keeps the Ubuntu 48px minimum touch
- * target for outdoor, all-ages use.
+ * `...props`. `h-field` (49px on touch) keeps the 45px Bundu hit-region
+ * floor for outdoor, all-ages use.
  */
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
