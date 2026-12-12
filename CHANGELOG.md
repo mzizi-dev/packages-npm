@@ -25,6 +25,34 @@ Versions published before then are not renumbered.
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
 
+## [@bundu/server 0.3.0] - 2026-12-11
+
+Releases `@bundu/server` 0.3.0, the next minor above 0.2.0. It adds the
+shared code the bundu.org, nyuchi.com and mukoko.com sites kept as workspace
+packages in bundu-labs/marketing, so each site can move to its own repo
+(bundu-labs/marketing#322). These modules carry brand data, so they live in
+this package and are not synced from mzizi-registry, whose components stay
+brand-free. Nothing existing changes. 0.2.0 was never published, because npm
+refused the release, so this release also carries its `problem` and `m2m`
+helpers.
+
+### Added
+
+- `@bundu/server/domains`: the canonical origins (`DOMAINS`, `url()`) and
+  the ecosystem roster (`ECOSYSTEM`, `PILLARS`, `INITIATIVES`,
+  `FOUNDATION_PROJECTS`, `ecosystemMember`, `isExternalFrom`). Moved from
+  `@bundu-labs/domains`.
+- `@bundu/server/csp`: `CSP_HEADER_VALUE`, the marketing sites'
+  Content-Security-Policy, for each site's `sync-csp` script to write into
+  `vercel.json`. Moved from `@bundu-labs/csp`.
+- `@bundu/server/sentry`: `makeClientConfig` and `makeServerConfig`, Sentry
+  options with 10% tracing, no Session Replay and no default PII, plus the
+  shared `SENTRY_DSN`. Imports no SDK. Moved from `@bundu-labs/sentry-config`.
+- `@bundu/server/sanity-blog`: GROQ queries and types for the shared Sanity
+  blog schema. The queries take any client with a `fetch` method
+  (`SanityFetchClient`), so the package still imports nothing from Sanity.
+  Moved from `@bundu-labs/sanity-blog`.
+
 ## [@bundu/server 0.2.0] - 2026-12-08
 
 Releases `@bundu/server` 0.2.0, the next minor above 0.1.0. It adds the two
