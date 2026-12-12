@@ -9,6 +9,20 @@
    used on links, which the `hit-area` overlay does not cover, so they are drawn
    at the 45px floor on every device (`h-touch-min`). */
 @import "./density.css";
+/* The Mzizi button (mzizi-registry#708): Button.astro carries data attributes
+   only, and these two draw it. floor.css is the hit region, focus and reduced
+   motion; mzizi-theme.css is the look. Both are synced from the registry and
+   read tokens only. They sit in the components layer so a utility class
+   passed to the button still wins. */
+@import "./pattern/floor.css" layer(components);
+@import "./pattern/mzizi-theme.css" layer(components);
+
+/* The pill radius the button theme reads. The registry defines it in its own
+   tokens.css, which this package does not load (its values would override
+   the brand overlays). */
+:root {
+  --r-full: 9999px;
+}
 
 @layer base {
   html {
