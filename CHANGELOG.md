@@ -27,10 +27,11 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 0.18.0] - 2026-12-12
 
-Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `f1acd08` (registry `main`, 12 Dec). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
+Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `d43d926` (registry `main`, 13 Dec, with mzizi-registry#789). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
 
 ### Added
 
+- `@bundu/ui` `HeadMeta.astro` (contract `site/head-meta`): the canonical link, feed links, title, description, robots, Open Graph, Twitter and article tags, and Organization, WebSite and per-page JSON-LD, with site-wide values in a `brand` prop.
 - `@bundu/ui` `@bundu/ui/seo`: `breadcrumb`, `faqPage` and `articleLd` JSON-LD builders (registry `site-seo`).
 - `@bundu/ui` `@bundu/ui/reading-time`: `countWords` and `readingTimeMinutes` (registry `reading-time`).
 - `@bundu/ui` `DeviceCode.astro`, with `@bundu/ui/device-code-format` and `@bundu/ui/qr-code`. The registry's `ui/device-code` contract already named it as a `@bundu/ui` export, and `contracts:check` brings that contract in at this pin.

@@ -525,6 +525,11 @@
       "path": "src/CtaButton.astro",
       "registry": "n2-primitives/site-cta-button.astro"
     },
+    "site-head-meta": {
+      "package": "bundu-ui",
+      "path": "src/HeadMeta.astro",
+      "registry": "n6-pages/site-head-meta.astro"
+    },
     "site-hero": {
       "package": "bundu-ui",
       "path": "src/Hero.astro",
