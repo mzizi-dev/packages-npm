@@ -21,6 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-13, #170)
+
+`@bundu/ui/starlight` now mounts the registry's `MineralStrip` once, in `PageFrame`: a 6px vertical bar of the seven minerals fixed to the left edge of the page, as on bundu.org and every other Bundu site. The horizontal strips across the top of the sidebar and the top of the footer are gone, with the `.mzizi-strip` and `.mzizi-strip--footer` classes and the `--mzizi-strip` custom property. A site that styled those names itself has nothing to style now. Starlight docs sites (docs.bundu.org, docs.nyuchi.com) change look on their next `@bundu/ui` update; nothing else changes.
+
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.

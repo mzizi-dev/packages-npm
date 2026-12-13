@@ -1,9 +1,9 @@
 ---
 /**
- * Mzizi shell sidebar (anatomy of the registry's `mzizi-sidebar`): the
- * seven-mineral strip across the top, a header with the logo (in the mobile
- * menu; on desktop the header already carries it), a separator, then the
- * labelled groups and items.
+ * Mzizi shell sidebar (anatomy of the registry's `mzizi-sidebar`): a header
+ * with the logo (in the mobile menu; on desktop the header already carries
+ * it), a separator, then the labelled groups and items. The mineral strip is
+ * not drawn here: PageFrame mounts the one vertical strip down the page edge.
  *
  * The group tree itself is Starlight's own SidebarSublist inside its
  * SidebarPersister, so collapsible groups, remembered open state, scroll
@@ -20,7 +20,6 @@ const { sidebar } = Astro.locals.starlightRoute;
 ---
 
 <div class="mzizi-sidebar" data-slot="mzizi-sidebar">
-  <div class="mzizi-strip" aria-hidden="true" data-slot="mineral-strip"></div>
   <div class="mzizi-sidebar__brand md:sl-hidden">
     <SiteTitle />
   </div>

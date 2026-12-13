@@ -312,6 +312,23 @@ describe("the shell sources", () => {
     }
   });
 
+  test("the mineral strip is the registry's one vertical strip, mounted by PageFrame", () => {
+    const frame = readFileSync(join(DIR, "PageFrame.astro"), "utf8");
+    expect(frame).toMatch(
+      /import MineralStrip from ["']\.\.\/MineralStrip\.astro["']/,
+    );
+    expect(frame).toMatch(/<MineralStrip \/>/);
+    // No horizontal strip anywhere else in the shell.
+    for (const file of files) {
+      const text = readFileSync(join(DIR, file), "utf8");
+      expect(text, file).not.toMatch(/mzizi-strip/);
+    }
+    // The strip it mounts is vertical and fixed to the page edge.
+    const strip = readFileSync(join(DIR, "..", "MineralStrip.astro"), "utf8");
+    expect(strip).toMatch(/position:\s*fixed/);
+    expect(strip).toMatch(/flex-direction:\s*column/);
+  });
+
   test("the .astro files import Starlight, siblings or tokens, never a framework", () => {
     for (const file of files.filter((f) => f.endsWith(".astro"))) {
       // Usage examples in doc comments are not imports.
@@ -324,7 +341,7 @@ describe("the shell sources", () => {
       );
       for (const spec of specs) {
         expect(spec, `${file} imports ${spec}`).toMatch(
-          /^(?:virtual:starlight\/|virtual:bundu-ui\/|@astrojs\/starlight\/|\.\/|\.\.\/app\/nav$)/,
+          /^(?:virtual:starlight\/|virtual:bundu-ui\/|@astrojs\/starlight\/|\.\/|\.\.\/app\/nav$|\.\.\/MineralStrip\.astro$)/,
         );
       }
     }
