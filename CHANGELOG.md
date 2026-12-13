@@ -21,6 +21,14 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — wordmarks take an initial capital (@bundu/ui, 2026-12-13)
+
+`BrandMark` writes its wordmark as Nyuchi, Mukoko and Kweli, and the Starlight theme shows a
+site title as the site writes it, following the owner's ruling of 2026-11-23
+(mzizi-registry#752). Until now both still set every wordmark in lower case, as did
+`BUILDING.md`, the README and the `brand-mark` contract. `BrandMark`'s alt text is the
+capitalised name too. Package names, domains and slugs keep their own spelling.
+
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.

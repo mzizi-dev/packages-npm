@@ -132,7 +132,9 @@ Related invariants carried from the Mzizi doctrine:
 
 - **Buttons are pill-shaped** (`rounded-full`) across the ecosystem.
 - **Touch targets** — 56px default, 48px minimum for interactive controls.
-- **Brand wordmarks are lowercase** — `mzizi`, `bundu`, `nyuchi`, `mukoko`.
+- **Brand wordmarks take an initial capital**: Mzizi, Bundu, Nyuchi, Mukoko
+  (owner, 2026-11-23; mzizi-registry#752). Package names, domains and slugs
+  keep their own spelling.
 
 ## 5. No build step
 
