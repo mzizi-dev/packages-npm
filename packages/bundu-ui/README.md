@@ -513,9 +513,10 @@ starlight({
 | `theme`         | `true`                 | Map Starlight onto the tokens (`styles/tokens.css` + `starlight/theme.css`). `false` keeps the site's own.   |
 
 What it registers: `Header` (sticky, 56px; the accent pill of round 44px buttons below
-50rem; the search field, GitHub icon and theme select from 50rem), `Sidebar` (the
-seven-mineral strip, 48px items, a tinted accent active item), `PageFrame` (Starlight's
-frame plus the full-width footer, a real `contentinfo` landmark) and a blank
+50rem; the search field, GitHub icon and theme select from 50rem), `Sidebar` (48px
+items, a tinted accent active item), `PageFrame` (Starlight's frame, the vertical
+seven-mineral strip down the left edge of the page (`MineralStrip`, as on every Bundu site)
+and the full-width footer, a real `contentinfo` landmark) and a blank
 `MobileMenuToggle` (the header carries the menu button, first in the tab order). The
 header's search slot is whatever search the site uses: Starlight's Pagefind button or the
 `nyuchi-docs-search` modal are styled the same. A site that overrides `PageFrame` keeps
