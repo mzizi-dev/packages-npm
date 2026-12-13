@@ -21,6 +21,14 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — the Starlight theme no longer lowercases site titles (@bundu/ui, 2026-12-13)
+
+The Starlight theme shows a site title as the site writes it, so a site titled "Nyuchi
+Events" no longer shows "nyuchi events". `BUILDING.md` now says wordmarks take an initial
+capital, following the owner's ruling of 2026-11-23 (mzizi-registry#752). `BrandMark` and its
+contract come from mzizi-registry, so they follow its fix (mzizi-registry#792, #793) with the
+next registry pin bump.
+
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
