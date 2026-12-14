@@ -51,16 +51,17 @@ Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry
 - `@bundu/ui` The registry's floor fixes arrive in the components: the literal `pointer-coarse:h-11` and `min-h-11` heights that 0.16.0 listed are replaced by the size roles (`h-control-sm`, `h-control-lg`), and the other synced components and the contract runner follow the registry.
 - (repository) `scripts/sync-registry.mjs` syncs the two pattern stylesheets. `vite.config.ts` leaves them and `device-code-format.ts` and `qr-code.ts` unformatted, because they are held byte for byte.
 
-## [@bundu/server 0.3.0] - 2026-12-11
+## [@bundu/server 0.2.0] - 2026-12-14
 
-Releases `@bundu/server` 0.3.0, the next minor above 0.2.0. It adds the
+Releases `@bundu/server` 0.2.0, the next minor above 0.1.0 on npm. It adds the
 shared code the bundu.org, nyuchi.com and mukoko.com sites kept as workspace
 packages in bundu-labs/marketing, so each site can move to its own repo
 (bundu-labs/marketing#322). These modules carry brand data, so they live in
 this package and are not synced from mzizi-registry, whose components stay
-brand-free. Nothing existing changes. 0.2.0 was never published, because npm
-refused the release, so this release also carries its `problem` and `m2m`
-helpers.
+brand-free. Nothing existing changes. The release first prepared as 0.2.0 on
+8 Dec never reached npm, so its `problem` and `m2m` helpers ship here too
+(below). This was briefly numbered 0.3.0, which the versioning policy refused
+because npm's highest version is 0.1.0.
 
 ### Added
 
@@ -79,13 +80,13 @@ helpers.
   (`SanityFetchClient`), so the package still imports nothing from Sanity.
   Moved from `@bundu-labs/sanity-blog`.
 
-## [@bundu/server 0.2.0] - 2026-12-08
+### First prepared on 2026-12-08
 
 Releases `@bundu/server` 0.2.0, the next minor above 0.1.0. It adds the two
 helpers every Nyuchi and Mukoko server was copying by hand: problem
 responses and WorkOS machine-token checks. Nothing existing changes.
 
-### Added
+#### Added
 
 - `@bundu/server/problem`: `problem(status, title, detail, options)`
   returns an RFC 9457 `application/problem+json` response, and
@@ -108,7 +109,7 @@ responses and WorkOS machine-token checks. Nothing existing changes.
   answers 503. `m2mDenied(result)` is the matching problem response: 401
   or 403 with a bearer challenge, 503 with `Retry-After`. `authkitOrigin` parses the domain setting.
 
-### Tests
+#### Tests
 
 - `src/m2m.test.ts` signs real RS256 tokens with generated keys against a
   stubbed JWKS. It covers a good token and the cache, aud arrays, leeway,
