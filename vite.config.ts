@@ -36,6 +36,12 @@ export default defineConfig({
     // 4.25.0 (the spacing floor, mzizi-registry#622) in the registry's own
     // style (no semicolons, long lines). Drop this entry once the registry
     // formats contracts/runner.ts and a pin carries it.
+    // The registry pin move to f1acd08 adds two more: device-code-format.ts
+    // and qr-code.ts, synced for DeviceCode.astro (contract ui/device-code,
+    // which the registry lists as a @bundu/ui export) without semicolons.
+    // Drop them once the registry formats n2-primitives/device-code-format.ts
+    // and n2-primitives/qr-code.ts. styles/pattern/*.css are synced byte
+    // for byte too (the button's floor and look), so they are not reformatted.
     // styles/density.css is derived by `pnpm registry:sync` from the registry's
     // stylesheet (scripts/registry-density.mjs) and held byte for byte by
     // `registry:check`, so it is not reformatted here.
@@ -47,6 +53,10 @@ export default defineConfig({
       "packages/bundu-ui/src/money.ts",
       "packages/bundu-ui/src/mzizi-trust-tier-data.ts",
       "packages/bundu-ui/src/lib/utils.ts",
+      "packages/bundu-ui/src/device-code-format.ts",
+      "packages/bundu-ui/src/qr-code.ts",
+      "packages/bundu-ui/styles/pattern/floor.css",
+      "packages/bundu-ui/styles/pattern/mzizi-theme.css",
     ],
     overrides: [
       {
