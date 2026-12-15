@@ -21,6 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — `BrandMark` writes Nyuchi, Mukoko and Kweli (@bundu/ui, 2026-12-15)
+
+The registry pin moves to mzizi-registry `962b2b1` (the merge of mzizi-registry#793), so `BrandMark` writes the wordmark and the mark's alt text with an initial capital: the app shell reads "Nyuchi console", not "nyuchi console". The `app/brand-mark` contract moves to 1.4.0 and the Kweli tagline example reads `Mukoko · Africa`. **Breaking** for a consumer that matched the old alt text: `alt="nyuchi"` is now `alt="Nyuchi"`. No other registry file changed between the two pins.
+
 ### Fixed — the Starlight theme no longer lowercases site titles (@bundu/ui, 2026-12-13)
 
 The Starlight theme shows a site title as the site writes it, so a site titled "Nyuchi
