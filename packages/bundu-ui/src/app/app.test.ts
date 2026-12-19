@@ -575,14 +575,15 @@ describe("BrandMark", () => {
     expect(mark.match(/<img /g)).toHaveLength(2);
     expect(mark).toMatch(/nyuchi-mark-light\.png/);
     expect(mark).toMatch(/nyuchi-mark-dark\.png/);
-    expect(mark).toMatch(/alt="nyuchi"/);
+    expect(mark).toMatch(/alt="Nyuchi"/);
     expect(mark).toContain('width="20"');
     const lockup = await render(BrandMark, {
       wordmark: true,
       suffix: "console",
     });
-    expect(lockup).not.toContain('alt="nyuchi"');
-    expect(lockup).toMatch(/data-slot="brand-wordmark"[^>]*>\s*nyuchi/);
+    expect(lockup).not.toContain('alt="Nyuchi"');
+    expect(lockup).toMatch(/data-slot="brand-wordmark"[^>]*>\s*Nyuchi/);
+    expect(lockup).not.toMatch(/data-slot="brand-wordmark"[^>]*\blowercase\b/);
     expect(lockup).toContain("console");
     expectNoClientJs(lockup);
   });
