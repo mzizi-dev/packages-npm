@@ -21,21 +21,13 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
-### Fixed — the Starlight theme no longer lowercases site titles (@bundu/ui, 2026-12-13)
-
-The Starlight theme shows a site title as the site writes it, so a site titled "Nyuchi
-Events" no longer shows "nyuchi events". `BUILDING.md` now says wordmarks take an initial
-capital, following the owner's ruling of 2026-11-23 (mzizi-registry#752). `BrandMark` and its
-contract come from mzizi-registry, so they follow its fix (mzizi-registry#792, #793) with the
-next registry pin bump.
-
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
 
 ## [@bundu/ui 0.18.0] - 2026-12-12
 
-Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `d43d926` (registry `main`, 13 Dec, with mzizi-registry#789). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
+Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `962b2b1` (registry `main`, 13 Dec, with mzizi-registry#789 and the wordmark fix in mzizi-registry#793). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
 
 ### Added
 
@@ -44,6 +36,10 @@ Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry
 - `@bundu/ui` `@bundu/ui/reading-time`: `countWords` and `readingTimeMinutes` (registry `reading-time`).
 - `@bundu/ui` `DeviceCode.astro`, with `@bundu/ui/device-code-format` and `@bundu/ui/qr-code`. The registry's `ui/device-code` contract already named it as a `@bundu/ui` export, and `contracts:check` brings that contract in at this pin.
 - `@bundu/ui` `styles/pattern/floor.css` and `styles/pattern/mzizi-theme.css`, synced from the registry and imported by `styles/globals.css` into the components layer, plus `--r-full` (9999px), which the button theme reads.
+
+### Fixed
+
+- `@bundu/ui` Wordmarks take an initial capital, following the owner's ruling of 2026-11-23 (mzizi-registry#752). `BrandMark` writes Nyuchi, Mukoko and Kweli and no longer adds a `lowercase` class (synced from mzizi-registry#793, issue mzizi-registry#792), and the Starlight theme shows a site title as the site writes it, so "Nyuchi Events" no longer shows as "nyuchi events" (#168). `BUILDING.md` says the same.
 
 ### Changed
 
