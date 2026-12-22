@@ -21,6 +21,16 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 0.21.1] - 2026-12-22
+
+### Fixed — `max-w-xl`, `max-w-2xl` and the other container widths are wide again (@bundu/ui, 2026-12-22, mzizi-registry#838)
+
+- 0.21.0 registered the ladder rungs `xs`, `sm`, `md`, `lg`, `xl` and `2xl` to `6xl` as `--spacing-*`. Tailwind v4 reads
+  `max-w-xl`, `w-md` and the like from `--spacing-*` before `--container-*`, so a `max-w-xl` box drew at 35px and text
+  ran one word to a line. Those rungs stay `--space-*` values and are no longer registered as utilities; `xxs`,
+  `xs-plus`, `sm-plus`, `base`, `base-plus`, `xl-plus`, `2xl-plus`, the page margins and the numeric steps still are.
+  A test keeps `--spacing-xl` out.
+
 ## [@bundu/ui 0.21.0] - 2026-12-22
 
 Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the switch fix).
@@ -28,7 +38,8 @@ Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the swi
 ### Changed — the whole spacing ladder and Tailwind's spacing steps on the Bundu Order (@bundu/ui, 2026-12-22, mzizi-registry#838)
 
 - `styles/density.css` now carries the registry's 17-rung ladder, `--space-xxs` to `--space-6xl` (2 to 133px), as
-  `--spacing-*` utilities (`p-base`, `gap-xl-plus`, ...), so a site can read them instead of deriving them.
+  `--spacing-*` utilities (`p-base`, `gap-xl-plus`, ...), so a site can read them instead of deriving them. Do not use
+  0.21.0: see 0.21.1.
 - It also carries the registry's named Tailwind steps, so `p-4` is 17px, `p-2` 9px, `p-8` 33px and so on, each on the
   Order, and `--spacing-control-xl`.
 - The preset's `sm-plus`, `base-plus` and `xl-plus` move from 10, 20 and 40px to the registry's 11, 21 and 42px.
