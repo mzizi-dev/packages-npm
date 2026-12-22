@@ -21,7 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
-## [@bundu/ui 0.21.1] - 2026-12-22
+## [@bundu/ui 0.22.0] - 2026-12-22
+
+The fix was cut as 0.21.1, which the org's versioning policy does not allow on `main` (a release there is the next
+minor), so it ships as 0.22.0. 0.21.1 was never published.
 
 ### Fixed — `max-w-xl`, `max-w-2xl` and the other container widths are wide again (@bundu/ui, 2026-12-22, mzizi-registry#838)
 
@@ -39,7 +42,7 @@ Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the swi
 
 - `styles/density.css` now carries the registry's 17-rung ladder, `--space-xxs` to `--space-6xl` (2 to 133px), as
   `--spacing-*` utilities (`p-base`, `gap-xl-plus`, ...), so a site can read them instead of deriving them. Do not use
-  0.21.0: see 0.21.1.
+  0.21.0: see 0.22.0.
 - It also carries the registry's named Tailwind steps, so `p-4` is 17px, `p-2` 9px, `p-8` 33px and so on, each on the
   Order, and `--spacing-control-xl`.
 - The preset's `sm-plus`, `base-plus` and `xl-plus` move from 10, 20 and 40px to the registry's 11, 21 and 42px.
