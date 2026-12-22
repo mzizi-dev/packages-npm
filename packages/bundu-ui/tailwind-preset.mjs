@@ -77,9 +77,9 @@ export default {
       spacing: {
         xxs: "0.125rem",
         "xs-plus": "0.375rem",
-        "sm-plus": "0.625rem",
-        "base-plus": "1.25rem",
-        "xl-plus": "2.5rem",
+        "sm-plus": "0.6875rem",
+        "base-plus": "1.3125rem",
+        "xl-plus": "2.625rem",
         "2xl-plus": "3.5rem",
         18: "4.5rem",
         88: "22rem",

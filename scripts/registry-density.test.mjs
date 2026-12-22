@@ -20,6 +20,8 @@ const SOURCE = `
   --spacing-field: var(--size-field);
   --text-xs: var(--fs-caption);
   --text-base: var(--fs-body);
+  --spacing-base: var(--space-base);
+  --spacing-4: 1.0625rem; /* 17px, Tailwind 4 (16px) on the Bundu Order */
 }
 :root {
   --background: #fff;
@@ -35,6 +37,7 @@ const SOURCE = `
   --leading-floor: 1.5;
   --fs-body: 1.0625rem;
   --fs-caption: 0.875rem;
+  --space-base: 1.0625rem;
 }
 /* the hit area */
 @layer base { .hit-area::after { width: max(100%, var(--target-floor)); } }
@@ -71,6 +74,9 @@ describe("registry-density", () => {
     expect(out).toContain("max(var(--lh-body), var(--leading-floor))");
     expect(out).toContain('data-mzizi-sizes="legacy"');
     expect(out).toContain("abcdef123456");
+    expect(out).toContain("--spacing-base: var(--space-base);");
+    expect(out).toContain("--space-base: 1.0625rem;");
+    expect(out).toContain("--spacing-4: 1.0625rem;");
     expect(out).not.toContain("--color-base");
     expect(out).not.toContain("--background");
     expect(out).not.toContain("data-brand");

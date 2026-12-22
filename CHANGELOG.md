@@ -21,6 +21,19 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 0.21.0] - 2026-12-22
+
+Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the switch fix).
+
+### Changed — the whole spacing ladder and Tailwind's spacing steps on the Bundu Order (@bundu/ui, 2026-12-22, mzizi-registry#838)
+
+- `styles/density.css` now carries the registry's 17-rung ladder, `--space-xxs` to `--space-6xl` (2 to 133px), as
+  `--spacing-*` utilities (`p-base`, `gap-xl-plus`, ...), so a site can read them instead of deriving them.
+- It also carries the registry's named Tailwind steps, so `p-4` is 17px, `p-2` 9px, `p-8` 33px and so on, each on the
+  Order, and `--spacing-control-xl`.
+- The preset's `sm-plus`, `base-plus` and `xl-plus` move from 10, 20 and 40px to the registry's 11, 21 and 42px.
+- Synced components pick up the registry's stage three sizes and the default Switch's 19px track.
+
 ## [@bundu/ui 0.20.0] - 2026-12-22
 
 Releases `@bundu/ui` 0.20.0, the next minor above 0.19.0, and moves the registry pin (`ref` and `tokensRef`) from `425ae39` to `8b86b52` (mzizi-registry `main`, 22 Dec, with mzizi-registry#837, #840, #842, #845 and #846). It brings the Bundu Order to the control sizes and page margins (mzizi-registry#838).

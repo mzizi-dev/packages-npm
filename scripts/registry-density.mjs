@@ -115,17 +115,25 @@ export function declarations(body) {
  */
 const LAYER =
   "(?:page-x|page-x-wide|page-x-lg|page-x-xl|section|container|container-gap|card|card-gap|card-stack|control-x|field-x|control-gap|control-between|chip-x|pill-x|pill-gap|label-gap)";
+/** The 17-rung spacing ladder (`--space-*` in `:root`, `--spacing-*` in `@theme inline`), all on the Bundu Order. */
+const LADDER =
+  "(?:xxs|xs|xs-plus|sm|sm-plus|md|base|base-plus|lg|xl|xl-plus|2xl|2xl-plus|3xl|4xl|5xl|6xl)";
+/** Tailwind's numeric steps that the registry names to land on the Order (`--spacing-4` 17px, `--spacing-2_5` 11px). */
+const TAILWIND_STEP = "\\d+(?:_5)?";
 const SIZE_ROLE = new RegExp(
-  `^--spacing-(?:touch|touch-min|inset-floor|gap-floor|control|control-sm|control-lg|control-icon|control-dense|field|field-sm|${LAYER}(?:-dense)?)$`,
+  `^--spacing-(?:touch|touch-min|inset-floor|gap-floor|control|control-sm|control-lg|control-xl|control-icon|control-dense|field|field-sm|${LAYER}(?:-dense)?|${LADDER}|${TAILWIND_STEP})$`,
 );
 const TEXT_ROLE =
   /^--text-(?:body-lg|body|body-sm|small|caption|code|xs|sm|base)(?:--line-height)?$/;
 const ROOT_VAR = new RegExp(
-  `^--(?:size-[a-z-]+|space-${LAYER}(?:-dense)?|control-floor|target-floor|inset-floor|gap-floor|leading-floor|touch-target(?:-lg|-sm)?|h-button-default|h-button-sm|h-input|fs-[a-z0-9-]+|lh-[a-z0-9-]+)$`,
+  `^--(?:size-[a-z-]+|space-${LAYER}(?:-dense)?|space-${LADDER}|control-floor|target-floor|inset-floor|gap-floor|leading-floor|touch-target(?:-lg|-sm)?|h-button-default|h-button-sm|h-input|fs-[a-z0-9-]+|lh-[a-z0-9-]+)$`,
 );
 
 /** Names the derived file must define, or the registry has moved under it. */
 const REQUIRED = [
+  "--spacing-4",
+  "--spacing-base",
+  "--space-base",
   "--spacing-control",
   "--spacing-control-sm",
   "--spacing-control-lg",
