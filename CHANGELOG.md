@@ -33,6 +33,10 @@ The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA"
 
 `styles/density.css` carries `--space-page-x-lg` (35px) and `--space-page-x-xl` (42px) beside `--space-page-x` (17px) and `--space-page-x-wide` (28px), with `px-page-x-lg` and `px-page-x-xl` utilities: the page-margin scale 17 / 28 / 35 / 42 (owner: "Use from 17-42 all option are variables"). `scripts/registry-density.mjs` keeps the two new layers.
 
+### Changed — canon snapshot: Nyuchi's ecosystem link is www.nyuchi.com (@bundu/ui, 2026-12-22)
+
+`snapshot matches live canon` failed because `/v1/brand` now gives `https://www.nyuchi.com` for the Nyuchi pillar. `tokens/canon.snapshot.json` carries that value; no token value changes. Edited to match the parity check's reported value because `api.mzizi.dev` was not reachable from the session that made this release; the next `pnpm canon:fetch` writes the same thing.
+
 ### Changed — Mzizi's own icons (@bundu/ui, 2026-12-22, mzizi-registry#840)
 
 `src/icons.ts` follows the registry's icon set: Mzizi's own soft, rounded drawings, with the glyphs that were missing added. `vite.config.ts` leaves the synced file unformatted, like the other registry copies, until the registry wraps one long path line.
