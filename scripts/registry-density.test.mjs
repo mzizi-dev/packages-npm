@@ -21,6 +21,7 @@ const SOURCE = `
   --text-xs: var(--fs-caption);
   --text-base: var(--fs-body);
   --spacing-base: var(--space-base);
+  --spacing-xl: var(--space-xl);
   --spacing-4: 1.0625rem; /* 17px, Tailwind 4 (16px) on the Bundu Order */
 }
 :root {
@@ -38,6 +39,7 @@ const SOURCE = `
   --fs-body: 1.0625rem;
   --fs-caption: 0.875rem;
   --space-base: 1.0625rem;
+  --space-xl: 2.1875rem;
 }
 /* the hit area */
 @layer base { .hit-area::after { width: max(100%, var(--target-floor)); } }
@@ -77,6 +79,9 @@ describe("registry-density", () => {
     expect(out).toContain("--spacing-base: var(--space-base);");
     expect(out).toContain("--space-base: 1.0625rem;");
     expect(out).toContain("--spacing-4: 1.0625rem;");
+    // Tailwind reads max-w-xl from --spacing-xl before --container-xl: never register it.
+    expect(out).not.toContain("--spacing-xl:");
+    expect(out).toContain("--space-xl: 2.1875rem;");
     expect(out).not.toContain("--color-base");
     expect(out).not.toContain("--background");
     expect(out).not.toContain("data-brand");
