@@ -45,6 +45,9 @@ export default defineConfig({
     // styles/density.css is derived by `pnpm registry:sync` from the registry's
     // stylesheet (scripts/registry-density.mjs) and held byte for byte by
     // `registry:check`, so it is not reformatted here.
+    // icons.ts (registry n2-primitives/site-icons.ts) is the same case from the
+    // 2026-12-22 pin: one path line over 80 columns. Drop it once the registry
+    // wraps that line.
     ignorePatterns: [
       "packages/bundu-ui/styles/density.css",
       "packages/bundu-ui/test/contract-runner.ts",
@@ -55,6 +58,7 @@ export default defineConfig({
       "packages/bundu-ui/src/lib/utils.ts",
       "packages/bundu-ui/src/device-code-format.ts",
       "packages/bundu-ui/src/qr-code.ts",
+      "packages/bundu-ui/src/icons.ts",
       "packages/bundu-ui/styles/pattern/floor.css",
       "packages/bundu-ui/styles/pattern/mzizi-theme.css",
     ],

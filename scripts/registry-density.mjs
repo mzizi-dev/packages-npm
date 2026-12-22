@@ -114,7 +114,7 @@ export function declarations(body) {
  * `@theme inline` as `--spacing-<layer>` and in `:root` as `--space-<layer>` (the value the base-layer floors read).
  */
 const LAYER =
-  "(?:page-x|page-x-wide|section|container|container-gap|card|card-gap|card-stack|control-x|field-x|control-gap|control-between|chip-x|pill-x|pill-gap|label-gap)";
+  "(?:page-x|page-x-wide|page-x-lg|page-x-xl|section|container|container-gap|card|card-gap|card-stack|control-x|field-x|control-gap|control-between|chip-x|pill-x|pill-gap|label-gap)";
 const SIZE_ROLE = new RegExp(
   `^--spacing-(?:touch|touch-min|inset-floor|gap-floor|control|control-sm|control-lg|control-icon|control-dense|field|field-sm|${LAYER}(?:-dense)?)$`,
 );
