@@ -106,12 +106,12 @@ function px(value: string, vars: Map<string, string>): number {
  *  mobile defaults, overridden by the desktop density block. */
 function desktopVars(): Map<string, string> {
   const map = rootDefaults();
-  const block =
-    /@media \(min-width: 64rem\) and \(pointer: fine\)[^{]*\{\s*:root\s*\{([^}]*)\}/.exec(
-      flat(css),
-    );
-  if (!block) throw new Error("no desktop density block");
-  for (const m of block[1].matchAll(/(--[a-z0-9-]+):\s*([^;{}]+);/g)) {
+  const text = flat(css);
+  const start = text.indexOf("(min-width: 64rem) and (pointer: fine)");
+  if (start === -1) throw new Error("no desktop density block");
+  const open = text.indexOf(":root {", start);
+  const block = text.slice(open, text.indexOf("}", open));
+  for (const m of block.matchAll(/(--[a-z0-9-]+):\s*([^;{}]+);/g)) {
     map.set(m[1], m[2].trim());
   }
   return map;
@@ -242,13 +242,11 @@ describe("styles/globals.css classes are not under the floor", () => {
   );
 
   it.each([".btn-primary", ".btn-secondary", ".btn-outline", ".btn-ghost"])(
-    "%s is drawn at 28px or more on a desktop, never at the 24px hit floor (mzizi-registry#829)",
+    "%s is drawn at 28px or more on a desktop, not at the 24px hit floor",
     (selector) => {
       const vars = desktopVars();
       expect(px(vars.get("--target-floor") ?? "", vars)).toBe(24);
-      expect(
-        px(declared(selector, "height"), vars),
-      ).toBeGreaterThanOrEqual(28);
+      expect(px(declared(selector, "height"), vars)).toBeGreaterThanOrEqual(28);
     },
   );
 
