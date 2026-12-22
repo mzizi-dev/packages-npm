@@ -21,6 +21,14 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 0.19.0] - 2026-12-22
+
+Releases `@bundu/ui` 0.19.0, the next minor above 0.18.0, and moves the registry pin for the components, contracts and the Bundu floor (`ref` and `tokensRef`) from `962b2b1` and `4b488a2` (registry v4.45.0, 19 Nov) to `425ae39` (registry `main`, 22 Dec, with mzizi-registry#830). It fixes desktop layouts that the hit-region token broke (mzizi-registry#829).
+
+### Fixed — button padding and the discover shell's keyboard keys on the layer tokens (@bundu/ui, 2026-12-22, mzizi-registry#830)
+
+`styles/pattern/mzizi-theme.css` (the `Button.astro` look) pads and gaps the button with `--space-control-x`, `--space-control-gap` and their dense steps instead of raw rem (default 17px, sm 12px, lg 17px). `DiscoverShell.astro`'s keyboard-help keys inset with `px-pill-x` (9px) instead of the 17px page edge, which left wide gaps in the footer sentence on verify.mukoko.com. `icons.ts` picks up the soft, rounded box glyphs (mzizi-registry#795).
+
 ### Fixed — `.btn-*` pills drawn at the control height on a desktop (@bundu/ui, 2026-12-22, mzizi-registry#829)
 
 `.btn-primary`, `.btn-secondary`, `.btn-outline` and `.btn-ghost` were `h-touch-min`, the hit-region floor, which the desktop density block lowers to 24px. On a desktop they drew about 20 to 24px tall (nyuchi.com's Get started, bundu.org's Subscribe). They are now `h-control` (49px on touch, 36px on a desktop, never under 28px) with the control layer's inset and icon gap (`px-control-x`, `gap-control-gap`), the same as `Button.astro`. A test holds them to 28px or more at the desktop layer.

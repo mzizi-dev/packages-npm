@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "962b2b1097335fa1fa71088b83690b81f69f519c",
-  "tokensRef": "4b488a2832facb92a114f9a96a748d65cc83cb08",
+  "ref": "425ae39819671ca0fe99326d61e18f182f8c547c",
+  "tokensRef": "425ae39819671ca0fe99326d61e18f182f8c547c",
   "note": "ref: the mzizi-registry commit the components and contracts are built from (pnpm registry:sync, pnpm contracts:check); move it in a coordinated major. tokensRef: the commit styles/density.css (the Bundu floor and spacing layers) is derived from (mzizi-registry v4.45.0). Omit tokensRef to use ref. Move either in a pull request: the diff is the review."
 }
