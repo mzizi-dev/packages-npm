@@ -638,9 +638,9 @@
     "lg": "14px",
     "md": "12px",
     "sm": "7px",
-    "system": "Ecosystem numbers: 4, 7, 12, 14, 17, each from the 7px unit (xs is unit - 3). Buttons are always pill (rounded-full).",
+    "system": "Ecosystem numbers: 5, 7, 12, 14, 17, each from the 7px unit and on the Bundu Order (xs is 5, a prime; owner 2026-12-22). Buttons are always pill (rounded-full).",
     "xl": "17px",
-    "xs": "4px"
+    "xs": "5px"
   },
   "roles": [
     {

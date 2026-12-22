@@ -33,6 +33,7 @@ Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the swi
   Order, and `--spacing-control-xl`.
 - The preset's `sm-plus`, `base-plus` and `xl-plus` move from 10, 20 and 40px to the registry's 11, 21 and 42px.
 - Synced components pick up the registry's stage three sizes and the default Switch's 19px track.
+- The canon snapshot and `tokens.json` follow the live canon's smallest radius, 4 to 5px (stage one of the Order).
 
 ## [@bundu/ui 0.20.0] - 2026-12-22
 
