@@ -7,7 +7,10 @@
    touch (24px on a desktop), and the size roles (`h-control`, `h-field`, ...).
    Generated from the registry; see density.css. The `.btn-*` classes are also
    used on links, which the `hit-area` overlay does not cover, so they are drawn
-   at the 45px floor on every device (`h-touch-min`). */
+   at the control height (`h-control`: 49px on touch, 36px on a desktop), which
+   is never under the hit region. Not `h-touch-min`: that is the hit-region
+   floor, which the desktop layer lowers to 24px, so a pill drawn at it
+   collapsed on a desktop (mzizi-registry#829). */
 @import "./density.css";
 /* The Mzizi button (mzizi-registry#708): Button.astro carries data attributes
    only, and these two draw it. floor.css is the hit region, focus and reduced
@@ -87,9 +90,10 @@
            transition-colors hover:decoration-foreground;
   }
 
-  /* Pill buttons — design system mandate */
+  /* Pill buttons — design system mandate. Height, inset and icon gap are the
+     control layer tokens, the same as Button.astro's default size. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            bg-primary text-primary-foreground font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:opacity-90
@@ -98,7 +102,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            bg-foreground text-background font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:opacity-90
@@ -107,7 +111,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            border border-foreground text-foreground font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:bg-foreground hover:text-background
@@ -116,7 +120,7 @@
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            text-foreground font-medium rounded-full
            transition-colors duration-200 ease-soft
            hover:bg-muted
