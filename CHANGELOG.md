@@ -21,6 +21,22 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 0.20.0] - 2026-12-22
+
+Releases `@bundu/ui` 0.20.0, the next minor above 0.19.0, and moves the registry pin (`ref` and `tokensRef`) from `425ae39` to `8b86b52` (mzizi-registry `main`, 22 Dec, with mzizi-registry#837, #840, #842, #845 and #846). It brings the Bundu Order to the control sizes and page margins (mzizi-registry#838).
+
+### Changed — touch controls 42px, fields 45px, large 49px, extra large 56px (@bundu/ui, 2026-12-22, mzizi-registry#842, #845, #846)
+
+The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA" and "42, 45, 49 and 56 these are the variables". On touch `h-control`, `h-control-sm` and `size-control-icon` draw at 42px (were 49), `h-field` at 45px (was 49), `h-control-lg` at 49px (was 56), and the new `h-control-xl` at 56px, which no component uses by default. On a desktop the sizes are 28 / 33 / 36 / 42 / 49 (large was 41). The hit region stays 45px on touch: `styles/density.css`'s hit-area rule now also covers `[data-slot="button"]`, the button variants carry `hit-area`, and `styles/globals.css` gives `.btn-primary`, `.btn-secondary`, `.btn-outline` and `.btn-ghost` the same pseudo-element. `Hero.astro` and `discover/OpenInApp.astro` keep their calls to action at 49px on touch. **Visible:** buttons, inputs and selects on phones are 4 to 7px shorter.
+
+### Added — page-margin tokens 35px and 42px (@bundu/ui, 2026-12-22, mzizi-registry#837)
+
+`styles/density.css` carries `--space-page-x-lg` (35px) and `--space-page-x-xl` (42px) beside `--space-page-x` (17px) and `--space-page-x-wide` (28px), with `px-page-x-lg` and `px-page-x-xl` utilities: the page-margin scale 17 / 28 / 35 / 42 (owner: "Use from 17-42 all option are variables"). `scripts/registry-density.mjs` keeps the two new layers.
+
+### Changed — Mzizi's own icons (@bundu/ui, 2026-12-22, mzizi-registry#840)
+
+`src/icons.ts` follows the registry's icon set: Mzizi's own soft, rounded drawings, with the glyphs that were missing added. `vite.config.ts` leaves the synced file unformatted, like the other registry copies, until the registry wraps one long path line.
+
 ## [@bundu/ui 0.19.0] - 2026-12-22
 
 Releases `@bundu/ui` 0.19.0, the next minor above 0.18.0, and moves the registry pin for the components, contracts and the Bundu floor (`ref` and `tokensRef`) from `962b2b1` and `4b488a2` (registry v4.45.0, 19 Nov) to `425ae39` (registry `main`, 22 Dec, with mzizi-registry#830). It fixes desktop layouts that the hit-region token broke (mzizi-registry#829).

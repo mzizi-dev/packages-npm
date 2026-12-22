@@ -3,7 +3,7 @@
  *
  * Derived by `pnpm registry:sync` (scripts/registry-density.mjs) from
  * mzizi-registry's components/registry/n1-tokens/mzizi-tokens-globals.css at
- * 425ae3981967; `pnpm registry:check` holds it to that. Change the registry,
+ * 8b86b5204b39; `pnpm registry:check` holds it to that. Change the registry,
  * bump scripts/registry-ref.json, sync.
  *
  * What it is: body text 17px (15px at desktop density), captions 14px, a 45px
@@ -33,6 +33,8 @@
   --spacing-gap-floor: var( --gap-floor );
   --spacing-page-x: 1.0625rem;
   --spacing-page-x-wide: 1.75rem;
+  --spacing-page-x-lg: 2.1875rem;
+  --spacing-page-x-xl: 2.625rem;
   --spacing-page-x-wide-dense: 1.3125rem;
   --spacing-section: 3.0625rem;
   --spacing-section-dense: 1.75rem;
@@ -62,10 +64,10 @@
   --spacing-pill-gap-dense: 0.1875rem;
   --spacing-label-gap: 0.4375rem;
   --spacing-label-gap-dense: 0.3125rem;
-  --spacing-control: max( var(--size-control), var(--control-floor) );
-  --spacing-control-sm: max( var(--size-control-sm), var(--control-floor) );
+  --spacing-control: var(--size-control);
+  --spacing-control-sm: var(--size-control-sm);
   --spacing-control-lg: max( var(--size-control-lg), var(--control-floor) );
-  --spacing-control-icon: max( var(--size-control-icon), var(--control-floor) );
+  --spacing-control-icon: var(--size-control-icon);
   --spacing-control-dense: var(--size-control-dense);
   --spacing-field: max( var(--size-field), var(--control-floor) );
   --spacing-field-sm: max( var(--size-field-sm), var(--control-floor) );
@@ -109,9 +111,9 @@
   --touch-target-lg: 45px;
   --touch-target: 45px;
   --touch-target-sm: 41px;
-  --h-button-default: 3.0625rem;
-  --h-button-sm: 3.0625rem;
-  --h-input: 3.0625rem;
+  --h-button-default: 2.625rem;
+  --h-button-sm: 2.625rem;
+  --h-input: 2.8125rem;
   --target-floor: 2.8125rem;
   --inset-floor: 0.875rem;
   --gap-floor: 0.4375rem;
@@ -123,6 +125,8 @@
   --size-gap-floor: 0.4375rem;
   --space-page-x: 1.0625rem;
   --space-page-x-wide: 1.75rem;
+  --space-page-x-lg: 2.1875rem;
+  --space-page-x-xl: 2.625rem;
   --space-page-x-wide-dense: 1.3125rem;
   --space-section: 3.0625rem;
   --space-section-dense: 1.75rem;
@@ -152,13 +156,14 @@
   --space-pill-gap-dense: 0.1875rem;
   --space-label-gap: 0.4375rem;
   --space-label-gap-dense: 0.3125rem;
-  --size-control: 3.0625rem;
-  --size-control-sm: 3.0625rem;
-  --size-control-lg: 3.5rem;
-  --size-control-icon: 3.0625rem;
+  --size-control: 2.625rem;
+  --size-control-sm: 2.625rem;
+  --size-control-lg: 3.0625rem;
+  --size-control-xl: 3.5rem;
+  --size-control-icon: 2.625rem;
   --size-control-dense: 2.0625rem;
-  --size-field: 3.0625rem;
-  --size-field-sm: 3.0625rem;
+  --size-field: 2.8125rem;
+  --size-field-sm: 2.8125rem;
 }
 
 /* The hit region (BUNDU_FLOOR.hitAreaPx, 45px on touch; 24px on a desktop, BUNDU_FLOOR.pointerFine): a
@@ -174,10 +179,13 @@
      min-height instead (below), and a calendar day ([data-day]) is a grid cell, left as drawn;
    - an element that clips its overflow (overflow-hidden), which would clip the pseudo-element too: add
      the wrapper-level hit-area, or size it at the floor.
+   A link drawn as a button ([data-slot="button"], Button with an href) is covered too, since touch controls are
+   drawn at 42px, under the floor (owner 2026-12-22).
    Inline links in running text are exempt, as in WCAG 2.5.8; add `hit-area` to any other target. */
 @layer base {
   :where(
     button,
+    [data-slot="button"],
     [role="button"],
     [role="tab"],
     [role="switch"],
@@ -188,6 +196,7 @@
   }
   :where(
       button,
+      [data-slot="button"],
       [role="button"],
       [role="tab"],
       [role="switch"],
@@ -327,7 +336,8 @@
     --size-touch: 2.25rem; /* 36px */
     --size-control: 2.25rem; /* 36px */
     --size-control-sm: 2.0625rem; /* 33px */
-    --size-control-lg: 2.5625rem; /* 41px */
+    --size-control-lg: 2.625rem; /* 42px */
+    --size-control-xl: 3.0625rem; /* 49px */
     --size-control-icon: 2.25rem; /* 36px */
     --size-control-dense: 1.75rem; /* 28px */
     --size-field: 2.25rem; /* 36px */
@@ -363,6 +373,7 @@
   --size-control: 3.5rem; /* 56px */
   --size-control-sm: 3rem; /* 48px */
   --size-control-lg: 3.5rem; /* 56px */
+  --size-control-xl: 3.5rem; /* 56px */
   --size-control-icon: 3rem; /* 48px */
   --size-control-dense: 2rem; /* 32px */
   --size-field: 3.5rem; /* 56px */
