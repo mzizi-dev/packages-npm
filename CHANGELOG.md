@@ -21,6 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — `.btn-*` pills drawn at the control height on a desktop (@bundu/ui, 2026-12-22, mzizi-registry#829)
+
+`.btn-primary`, `.btn-secondary`, `.btn-outline` and `.btn-ghost` were `h-touch-min`, the hit-region floor, which the desktop density block lowers to 24px. On a desktop they drew about 20 to 24px tall (nyuchi.com's Get started, bundu.org's Subscribe). They are now `h-control` (49px on touch, 36px on a desktop, never under 28px) with the control layer's inset and icon gap (`px-control-x`, `gap-control-gap`), the same as `Button.astro`. A test holds them to 28px or more at the desktop layer.
+
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
