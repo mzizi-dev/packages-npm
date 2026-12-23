@@ -33,6 +33,12 @@ Versions published before then are not renumbered.
 - `styles/density.css` carries the scope as `--fs-site-*`, and `styles/theme.css` and `tailwind-preset.mjs` read
   `var(--fs-site-*, …)` before today's sizes. An app without the attribute draws exactly what 0.22.0 drew.
 - Also from the registry: the icon in a button is 17px, and the semantic icon set gains new names.
+- Also from the registry: brand names in the `brand-mark`, `workspace-switcher` and `discover-shell` contract examples
+  take a capital (`Mukoko Circles`, `Nyuchi console`), as does the `DiscoverShell` doc comment.
+
+### Fixed
+
+- **`@bundu/ui`:** the README's Discover example names the brand `Mukoko Circles` (was `mukoko circles`) in its brand slot and home label, as every brand wordmark takes an initial capital (owner, 2026-11-23; mzizi-dev/mzizi-registry#862). The package itself is unchanged.
 
 ## [@bundu/ui 0.22.0] - 2026-12-22
 

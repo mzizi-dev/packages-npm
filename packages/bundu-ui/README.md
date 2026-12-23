@@ -446,8 +446,8 @@ import ResultGrid from "@bundu/ui/discover/ResultGrid.astro";
 import DiscoverCard from "@bundu/ui/discover/DiscoverCard.astro";
 import LoadMore from "@bundu/ui/discover/LoadMore.astro";
 ---
-<DiscoverShell homeLabel="mukoko circles, home" nav={[{ label: "All circles", href: "/circles" }]}>
-  <span slot="brand">mukoko circles</span>
+<DiscoverShell homeLabel="Mukoko Circles, home" nav={[{ label: "All circles", href: "/circles" }]}>
+  <span slot="brand">Mukoko Circles</span>
   <DiscoverHero size="home" eyebrow="Mukoko Circles" title="Find your people.">
     <DiscoverSearch slot="search" label="Search circles" />
   </DiscoverHero>
