@@ -3,7 +3,7 @@
  *
  * Derived by `pnpm registry:sync` (scripts/registry-density.mjs) from
  * mzizi-registry's components/registry/n1-tokens/mzizi-tokens-globals.css at
- * 9d4d0ae8b70c; `pnpm registry:check` holds it to that. Change the registry,
+ * 2b5064af40b8; `pnpm registry:check` holds it to that. Change the registry,
  * bump scripts/registry-ref.json, sync.
  *
  * What it is: body text 17px (15px at desktop density), captions 14px, a 45px
@@ -395,6 +395,31 @@
     --fs-h4: 1.125rem; /* 18px */
     --fs-body-lg: 1.0625rem; /* 17px */
     --fs-body: 0.9375rem; /* 15px */
+  }
+}
+
+/* Website headings: put data-mzizi-headings="site" on <html> (or any element) and its headings take the sizes the
+   registry gives websites; theme.css and the Tailwind preset read --fs-site-* first and fall back to today's sizes. */
+[data-mzizi-headings="site"] {
+  --fs-site-display: 2.4375rem; /* 39px */
+  --fs-site-display-sm: 2.1875rem; /* 35px */
+  --fs-site-h1: 2.1875rem; /* 35px */
+  --fs-site-h2: 1.875rem; /* 30px */
+  --fs-site-h3: 1.6875rem; /* 27px */
+  --fs-site-h4: 1.5rem; /* 24px */
+  --fs-site-h5: 1.3125rem; /* 21px */
+  --fs-site-h6: 1.0625rem; /* 17px */
+}
+
+@media (min-width: 48rem) {
+  [data-mzizi-headings="site"] {
+    --fs-site-display: 3.5625rem; /* 57px */
+    --fs-site-display-sm: 3rem; /* 48px */
+    --fs-site-h1: 3rem; /* 48px */
+    --fs-site-h2: 2.25rem; /* 36px */
+    --fs-site-h3: 1.875rem; /* 30px */
+    --fs-site-h4: 1.5rem; /* 24px */
+    --fs-site-h5: 1.3125rem; /* 21px */
   }
 }
 
