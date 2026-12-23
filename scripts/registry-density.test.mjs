@@ -47,6 +47,8 @@ const SOURCE = `
 @layer base { body { line-height: max(var(--lh-body), var(--leading-floor)); } dialog { padding: var(--inset-floor); } }
 @media (min-width: 64rem) { :root { --control-floor: 1.75rem; } }
 @media (min-width: 48rem) { :root { --size-control: 3rem; } }
+[data-mzizi-headings="site"] { --fs-h1: 2.1875rem; --fs-h5: 1.3125rem; }
+@media (min-width: 48rem) { [data-mzizi-headings="site"] { --fs-display: 3.5625rem; --fs-h1: 3rem; } }
 :root[data-mzizi-sizes="legacy"] { --target-floor: 3rem; }
 [data-brand="x"] { --primary: red; }
 `;
@@ -85,6 +87,29 @@ describe("registry-density", () => {
     expect(out).not.toContain("--color-base");
     expect(out).not.toContain("--background");
     expect(out).not.toContain("data-brand");
+  });
+
+  it("carries the website headings as --fs-site-*, so apps keep their own (owner 2026-12-23)", () => {
+    const out = densityCss(SOURCE, "abc");
+    expect(out).toContain(
+      '[data-mzizi-headings="site"] { --fs-site-h1: 2.1875rem; --fs-site-h5: 1.3125rem; }',
+    );
+    expect(out).toContain("--fs-site-display: 3.5625rem; --fs-site-h1: 3rem;");
+    // The site scope's tablet step is not also copied as a density layer under the registry's own names.
+    expect(out).not.toContain("--fs-display: 3.5625rem");
+    expect(out).not.toMatch(/\[data-mzizi-headings="site"\][^}]*--fs-h1/);
+  });
+
+  it("throws when the registry drops the website headings", () => {
+    expect(() =>
+      densityCss(
+        SOURCE.replace(
+          '[data-mzizi-headings="site"] { --fs-h1',
+          ".gone { --fs-h1",
+        ),
+        "abc",
+      ),
+    ).toThrow(/data-mzizi-headings/);
   });
 
   it("throws when the registry drops the spacing floor", () => {

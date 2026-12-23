@@ -21,6 +21,21 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+## [@bundu/ui 0.23.0] - 2026-12-23
+
+### Added — bigger website headings behind `data-mzizi-headings="site"` (@bundu/ui, 2026-12-23, mzizi-registry#838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable", and on 2026-12-23: "Sites only". A page
+  with `data-mzizi-headings="site"` on `<html>` (or any element) takes the registry's website headings: on a phone
+  display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px; from a tablet up display 57, display-sm 48,
+  h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order, and none smaller than 0.22.0 drew, so a wordmark set
+  in h4 or h5 keeps its size.
+- `styles/density.css` carries the scope as `--fs-site-*`, and `styles/theme.css` and `tailwind-preset.mjs` read
+  `var(--fs-site-*, …)` before today's sizes. An app without the attribute draws exactly what 0.22.0 drew.
+- Also from the registry: the icon in a button is 17px, and the semantic icon set gains new names.
+- Also from the registry: brand names in the `brand-mark`, `workspace-switcher` and `discover-shell` contract examples
+  take a capital (`Mukoko Circles`, `Nyuchi console`), as does the `DiscoverShell` doc comment.
+
 ### Fixed
 
 - **`@bundu/ui`:** the README's Discover example names the brand `Mukoko Circles` (was `mukoko circles`) in its brand slot and home label, as every brand wordmark takes an initial capital (owner, 2026-11-23; mzizi-dev/mzizi-registry#862). The package itself is unchanged.

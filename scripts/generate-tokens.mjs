@@ -788,7 +788,14 @@ function emitThemeCss(pkg, m) {
   };
   for (const [name, value] of Object.entries(SCALE.fontSize)) {
     const [size, opts = {}] = Array.isArray(value) ? value : [value];
-    push(`  --text-${name}: ${size};`);
+    const line = `  --text-${name}: ${size};`;
+    // The website headings read var(--fs-site-*, today's size); wrap a line the formatter would wrap (80 columns).
+    const fallback = /^var\((--[\w-]+), (.+)\)$/.exec(size);
+    if (line.length > 80 && fallback)
+      push(
+        `  --text-${name}: var(\n    ${fallback[1]},\n    ${fallback[2]}\n  );`,
+      );
+    else push(line);
     for (const [k, v] of Object.entries(opts)) {
       if (!cssProp[k])
         throw new Error(`fontSize.${name}: unsupported option ${k}`);
