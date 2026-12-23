@@ -21,6 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`@bundu/ui`:** the README's Discover example names the brand `Mukoko Circles` (was `mukoko circles`) in its brand slot and home label, as every brand wordmark takes an initial capital (owner, 2026-11-23; mzizi-dev/mzizi-registry#862). The package itself is unchanged.
+
 ## [@bundu/ui 0.22.0] - 2026-12-22
 
 The fix was cut as 0.21.1, which the org's versioning policy does not allow on `main` (a release there is the next
