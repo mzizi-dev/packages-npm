@@ -5,9 +5,11 @@
 :root {
   --primary: var(--color-tanzanite);
   --ring: var(--color-tanzanite);
+  --brand-accent: var(--color-tanzanite);
 }
 .dark,
 [data-theme="dark"] {
   --primary: var(--color-tanzanite);
   --ring: var(--color-tanzanite);
+  --brand-accent: var(--color-tanzanite);
 }

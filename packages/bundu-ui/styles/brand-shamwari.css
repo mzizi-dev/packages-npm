@@ -5,9 +5,11 @@
 :root {
   --primary: var(--color-sodalite);
   --ring: var(--color-sodalite);
+  --brand-accent: var(--color-sodalite);
 }
 .dark,
 [data-theme="dark"] {
   --primary: var(--color-sodalite);
   --ring: var(--color-sodalite);
+  --brand-accent: var(--color-sodalite);
 }

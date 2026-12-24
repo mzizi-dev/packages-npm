@@ -5,9 +5,11 @@
 :root {
   --primary: var(--color-copper);
   --ring: var(--color-copper);
+  --brand-accent: var(--color-copper);
 }
 .dark,
 [data-theme="dark"] {
   --primary: var(--color-copper);
   --ring: var(--color-copper);
+  --brand-accent: var(--color-copper);
 }
