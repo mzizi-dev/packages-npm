@@ -24,7 +24,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/identity 0.1.0] - 2026-12-24
 
-Built from mzizi-registry@32f6cde (4.58.0). `@bundu/ui` and `@bundu/server` are unchanged.
+Built from mzizi-registry@ce3f1c1 (4.59.0). `@bundu/ui` and `@bundu/server` are unchanged.
 
 ### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
 
