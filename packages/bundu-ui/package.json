@@ -111,6 +111,8 @@
       "default": "./dist/markdown-parse.js"
     },
     "./app/AppShell.astro": "./src/app/AppShell.astro",
+    "./app/BottomNav.astro": "./src/app/BottomNav.astro",
+    "./app/Header.astro": "./src/app/Header.astro",
     "./app/SideNav.astro": "./src/app/SideNav.astro",
     "./app/AccountMenu.astro": "./src/app/AccountMenu.astro",
     "./app/PageHeader.astro": "./src/app/PageHeader.astro",
@@ -204,6 +206,7 @@
     "./styles/globals.css": "./styles/globals.css",
     "./styles/density.css": "./styles/density.css",
     "./styles/pattern/floor.css": "./styles/pattern/floor.css",
+    "./styles/pattern/mzizi-shell.css": "./styles/pattern/mzizi-shell.css",
     "./styles/pattern/mzizi-theme.css": "./styles/pattern/mzizi-theme.css",
     "./styles/brand-bundu.css": "./styles/brand-bundu.css",
     "./styles/brand-nyuchi.css": "./styles/brand-nyuchi.css",

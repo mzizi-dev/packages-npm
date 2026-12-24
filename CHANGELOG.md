@@ -22,6 +22,19 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Added — the header, sidebar look and phone menu for Astro (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/Header.astro` and `app/BottomNav.astro`, and a `header` slot on `AppShell` that takes the header in place of the
+  top bar. An `AppShell` with no `header` looks as it did.
+- `BrandMark` draws the Bundu Foundation and Bundu Family marks, and `Icon` has the icons added since 0.23.0.
+
+### Changed — darker grey text (**Breaking**, @bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `--muted-foreground` is the registry's secondary text colour: `#504f4e` (was `#5d5c57`), and `#ccccca` in dark (was
+  `#a8a6a0`). It now clears 7:1 on the page, card and dark muted surfaces. Every site changes a little when it updates.
+- Text fields and selects are fully rounded and a textarea has 17px corners, as in the registry. They had 14px
+  corners. `ref` moves to the registry commit that holds the header, and this came with it.
+
 ### Fixed — the README says an app must load the fonts itself (@bundu/ui, 2026-12-24, mzizi-registry#866)
 
 - `@bundu/ui` names Noto Sans, Noto Serif and JetBrains Mono and ships no font files, which the README did not say. It

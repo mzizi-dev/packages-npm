@@ -335,6 +335,16 @@
       "path": "src/money.ts",
       "registry": "n2-primitives/money.ts"
     },
+    "mzizi-bottom-nav": {
+      "package": "bundu-ui",
+      "path": "src/app/BottomNav.astro",
+      "registry": "n7-shell/mzizi-bottom-nav.astro"
+    },
+    "mzizi-header": {
+      "package": "bundu-ui",
+      "path": "src/app/Header.astro",
+      "registry": "n7-shell/mzizi-header.astro"
+    },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
       "path": "src/MziziTrustMeter.astro",
@@ -648,6 +658,22 @@
     "assets/kweli-apple-touch-icon.png": {
       "package": "bundu-ui",
       "path": "assets/brand/kweli-apple-touch-icon.png"
+    },
+    "assets/bundu-icon-light.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-icon-light.png"
+    },
+    "assets/bundu-icon-dark.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-icon-dark.png"
+    },
+    "assets/bundu-family-icon-light.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-family-icon-light.png"
+    },
+    "assets/bundu-family-icon-dark.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-family-icon-dark.png"
     }
   },
   "aliases": {
