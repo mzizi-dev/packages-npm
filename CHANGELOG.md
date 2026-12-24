@@ -3,7 +3,8 @@
 All notable changes to the packages in this repository are recorded here:
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`packages/bundu-ui`) and
 [`@nyuchi/ui`](https://www.npmjs.com/package/@nyuchi/ui) (`packages/ui`) and
-[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`).
+[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`) and
+[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`).
 Each entry names the package it applies to.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both
@@ -20,6 +21,26 @@ minor above that package's highest version on npm, and a major is only released 
 Versions published before then are not renumbered.
 
 ## [Unreleased]
+
+### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
+  accent of its own; it was tanzanite. A page inside a brand circle (`brand-circles.css`) keeps its own. No version of
+  `@bundu/ui` is released by this: whoever releases the next one checks the products that do not set `--brand-accent`.
+
+## [@bundu/identity 0.1.0] - 2026-12-24
+
+Built from mzizi-registry@4b1a25d (4.61.0). `@bundu/ui` and `@bundu/server` are unchanged.
+
+### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
+
+- The profile card (with its signed-out state), the tabs, and the parts inside them: interests, activities, appearance,
+  devices, organizations, addresses, the list of apps and the welcome step. An app that takes them gets the same pages
+  as every other Bundu app, and changes only its colour, its mark and its own tab.
+- `@bundu/identity/rules` holds the rules with no React, so a server gives the same answer as the screens: the one name
+  every app shows, who can see a profile (a child's is never public), and which activities to offer.
+- It holds no sign-in and stores nothing. The app passes a person's details in and is told what they changed.
+- The files come from the registry at a commit of their own, `identityRef` in `scripts/registry-ref.json`.
 
 ## [@bundu/ui 0.23.0] - 2026-12-23
 

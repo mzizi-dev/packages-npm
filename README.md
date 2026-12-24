@@ -1,6 +1,6 @@
 # Mzizi npm packages
 
-> Shared, publishable UI packages: the Mzizi architecture as `@bundu/ui` and `@bundu/server`, consumed by the marketing and documentation sites.
+> Shared, publishable UI packages: the Mzizi architecture as `@bundu/ui`, `@bundu/server` and `@bundu/identity`, consumed by the ecosystem's sites and apps.
 
 [![Lint](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml/badge.svg)](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml)
 [![Release](https://github.com/mzizi-dev/packages-npm/actions/workflows/release.yml/badge.svg)](https://github.com/mzizi-dev/packages-npm/actions/workflows/release.yml)
@@ -21,10 +21,11 @@ architecture; these packages carry the design system and server helpers to npm.
 Mzizi's own registry lives at
 [`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry).
 
-| Package                                                                                      | Framework      | What it is                                                                                                         |
-| -------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`@bundu/ui`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-ui)         | Astro + React  | The marketing UI kit behind the bundu, nyuchi and mukoko marketing sites, and pure-Astro app patterns for consoles |
-| [`@bundu/server`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-server) | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging   |
+| Package                                                                                          | Framework      | What it is                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`@bundu/ui`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-ui)             | Astro + React  | The marketing UI kit behind the bundu, nyuchi and mukoko marketing sites, and pure-Astro app patterns for consoles |
+| [`@bundu/server`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-server)     | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging   |
+| [`@bundu/identity`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-identity) | React          | A person's own Profile and Settings pages, the same in every app, and the rules behind them                        |
 
 `@bundu/ui` ships `styles/tokens.css`, `styles/theme.css`, `tokens.json`,
 `tailwind-palette.mjs` and `styles/brand-*.css`. They are outputs of one generator
@@ -48,6 +49,9 @@ of every component in every format, at the commit pinned in `scripts/registry-re
 pnpm registry:sync   # write them from the registry at the pin (network)
 pnpm registry:check  # CI gate: fail on any drift, or on an .astro the registry does not have
 ```
+
+`@bundu/identity` is built the same way, from its own commit (`identityRef`), so it can move
+without moving `@bundu/ui`. `scripts/registry-identity.mjs` lists the files it takes.
 
 Never edit those files here. Change the component in the registry (its contract, `.astro` and
 `.tsx` together), then bump the pin and run `pnpm registry:sync`.
@@ -111,7 +115,7 @@ creates the releases).
 ### Trusted publisher setup (once per package, on npmjs.com)
 
 An owner of the npm org does this for every package the workflow publishes
-(`@bundu/server`, `@bundu/ui`, and any package added under
+(`@bundu/server`, `@bundu/ui`, `@bundu/identity`, and any package added under
 `packages/` later):
 
 1. On npmjs.com, open the package → **Settings** → **Trusted publishing** →
