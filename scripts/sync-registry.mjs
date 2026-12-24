@@ -18,6 +18,11 @@
  *   node scripts/sync-registry.mjs            write every mapped file  (pnpm registry:sync)
  *   node scripts/sync-registry.mjs --check    write nothing; fail on drift (pnpm registry:check)
  *   ... --from <dir>                          read a local registry checkout instead of GitHub
+ *                                             (--tokens-from, --identity-from: for those refs only)
+ *
+ * @bundu/identity is not mapped either: scripts/registry-identity.mjs lists its
+ * files, and it has its own commit (`identityRef`), so it can move without a
+ * coordinated major of @bundu/ui.
  *
  * `styles/density.css` is not mapped: it is derived from the registry's
  * n1-tokens/mzizi-tokens-globals.css by scripts/registry-density.mjs.
@@ -35,17 +40,23 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { safeRef } from "./contract-paths.mjs";
 import { densityCss } from "./registry-density.mjs";
+import {
+  IDENTITY_SOURCES,
+  IDENTITY_STYLES,
+  toIdentity,
+} from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = {
   "bundu-ui": join(ROOT, "packages/bundu-ui"),
   "bundu-server": join(ROOT, "packages/bundu-server"),
+  "bundu-identity": join(ROOT, "packages/bundu-identity"),
 };
 /** Registry files that are not components but ship with @bundu/ui. */
 const EXTRA = [
@@ -76,6 +87,9 @@ const from = fromIdx === -1 ? null : resolve(args[fromIdx + 1] ?? "");
 const tokensFromIdx = args.indexOf("--tokens-from");
 const tokensFrom =
   tokensFromIdx === -1 ? null : resolve(args[tokensFromIdx + 1] ?? "");
+const identityFromIdx = args.indexOf("--identity-from");
+const identityFrom =
+  identityFromIdx === -1 ? null : resolve(args[identityFromIdx + 1] ?? "");
 const map = JSON.parse(
   readFileSync(join(ROOT, "scripts/registry-map.json"), "utf8"),
 );
@@ -89,6 +103,9 @@ const ref = safeRef(pin.ref);
  * components). Defaults to `ref`.
  */
 const tokensRef = safeRef(pin.tokensRef ?? pin.ref);
+
+/** The commit @bundu/identity comes from, apart from `ref` for the same reason. */
+const identityRef = safeRef(pin.identityRef ?? pin.ref);
 
 /** A file from the registry, at a pinned ref (or the local checkout). */
 async function read(path, binary = false, at = ref, localDir = from) {
@@ -148,15 +165,41 @@ outputs.push({
   ),
 });
 
+for (const path of IDENTITY_SOURCES) {
+  const source = await read(
+    `components/registry/${path}`,
+    false,
+    identityRef,
+    identityFrom ?? from,
+  );
+  outputs.push({
+    file: dest("bundu-identity", `src/registry/${basename(path)}`),
+    body: toIdentity(source, path),
+    at: identityRef,
+  });
+}
+for (const name of IDENTITY_STYLES) {
+  outputs.push({
+    file: dest("bundu-identity", `styles/${name}`),
+    body: await read(
+      `styles/pattern/${name}`,
+      false,
+      identityRef,
+      identityFrom ?? from,
+    ),
+    at: identityRef,
+  });
+}
+
 let drift = 0;
-for (const { file, body } of outputs) {
+for (const { file, body, at = ref } of outputs) {
   const current = existsSync(file) ? readFileSync(file) : null;
   const want = Buffer.isBuffer(body) ? body : Buffer.from(body, "utf8");
   if (current && current.equals(want)) continue;
   const rel = relative(ROOT, file);
   if (check) {
     console.error(
-      `drift: ${rel} differs from mzizi-registry at ${ref.slice(0, 12)}`,
+      `drift: ${rel} differs from mzizi-registry at ${at.slice(0, 12)}`,
     );
     drift += 1;
   } else {

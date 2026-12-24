@@ -49,6 +49,9 @@ export default defineConfig({
     // 2026-12-22 pin: one path line over 80 columns. Drop it once the registry
     // wraps that line.
     ignorePatterns: [
+      // Everything @bundu/identity syncs from the registry (`pnpm registry:sync`).
+      "packages/bundu-identity/src/registry/**",
+      "packages/bundu-identity/styles/**",
       "packages/bundu-ui/styles/density.css",
       "packages/bundu-ui/test/contract-runner.ts",
       "packages/bundu-ui/src/markdown-parse.ts",
@@ -78,6 +81,7 @@ export default defineConfig({
       "**/node_modules/**",
       "packages/bundu-ui/**",
       "packages/bundu-server/**",
+      "packages/bundu-identity/**",
     ],
   },
   lint: {
