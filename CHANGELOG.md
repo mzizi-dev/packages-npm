@@ -22,9 +22,15 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
+  accent of its own; it was tanzanite. A page inside a brand circle (`brand-circles.css`) keeps its own. No version of
+  `@bundu/ui` is released by this: whoever releases the next one checks the products that do not set `--brand-accent`.
+
 ## [@bundu/identity 0.1.0] - 2026-12-24
 
-Built from mzizi-registry@ce3f1c1 (4.59.0). `@bundu/ui` and `@bundu/server` are unchanged.
+Built from mzizi-registry@9bed831 (4.60.0). `@bundu/ui` and `@bundu/server` are unchanged.
 
 ### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
 
