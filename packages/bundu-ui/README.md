@@ -132,6 +132,20 @@ even though both files reference it. The Astro components render the React primi
 (for example `Hero`'s buttons), so an Astro site also needs `@astrojs/react`. With no
 `client:*` directive they render to static HTML and ship no JavaScript.
 
+**Fonts.** The styles name Noto Sans (text), Noto Serif (headings) and JetBrains Mono (code),
+but the package ships no font files. An app that loads none shows the device's own fonts.
+Load them once in the page's `<head>`, from Google Fonts or from your own server:
+
+```html
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+/>
+```
+
+The Starlight theme (`@bundu/ui/starlight`) already loads them.
+
 **The Bundu floor and density.** `globals.css` imports `styles/density.css`, generated from
 the registry: body text 17px, captions 14px, a 49px hit region on every control (a control may
 be drawn 28 to 40px at desktop density, and a `hit-area` overlay keeps the 49px hit region),
