@@ -82,4 +82,29 @@ describe("@bundu/identity", () => {
         /^"use client";/,
       );
   });
+
+  it("finds every token it reads, in an app that uses @bundu/ui", () => {
+    const read = (path: string) =>
+      readFileSync(join(import.meta.dirname, "..", path), "utf8");
+    const defined = [
+      "../bundu-ui/styles/tokens.css",
+      "../bundu-ui/styles/theme.css",
+      "../bundu-ui/styles/density.css",
+      "../bundu-ui/styles/globals.css",
+      "styles/with-bundu-ui.css",
+    ]
+      .map(read)
+      .join("\n");
+    const own = ["mzizi-profile", "mzizi-theme", "floor"].map((name) =>
+      read(`styles/${name}.css`),
+    );
+    const names = (css: string, pattern: RegExp) =>
+      new Set([...css.matchAll(pattern)].map((match) => match[1]));
+    const has = names(`${defined}\n${own.join("\n")}`, /(--[a-z0-9-]+)\s*:/g);
+    const reads = names(
+      `${own.join("\n")}\n${read("styles/with-bundu-ui.css")}`,
+      /var\((--[a-z0-9-]+)\s*\)/g,
+    );
+    expect([...reads].filter((name) => !has.has(name))).toEqual([]);
+  });
 });

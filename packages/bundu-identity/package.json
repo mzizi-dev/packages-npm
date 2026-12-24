@@ -28,7 +28,8 @@
     "./styles/tokens.css": "./styles/tokens.css",
     "./styles/floor.css": "./styles/floor.css",
     "./styles/mzizi-theme.css": "./styles/mzizi-theme.css",
-    "./styles/mzizi-profile.css": "./styles/mzizi-profile.css"
+    "./styles/mzizi-profile.css": "./styles/mzizi-profile.css",
+    "./styles/with-bundu-ui.css": "./styles/with-bundu-ui.css"
   },
   "sideEffects": [
     "**/*.css"

@@ -49,6 +49,7 @@ import {
   IDENTITY_SOURCES,
   IDENTITY_STYLES,
   toIdentity,
+  withBunduUi,
 } from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
 
@@ -179,16 +180,24 @@ for (const path of IDENTITY_SOURCES) {
   });
 }
 for (const name of IDENTITY_STYLES) {
+  const body = await read(
+    `styles/pattern/${name}`,
+    false,
+    identityRef,
+    identityFrom ?? from,
+  );
   outputs.push({
     file: dest("bundu-identity", `styles/${name}`),
-    body: await read(
-      `styles/pattern/${name}`,
-      false,
-      identityRef,
-      identityFrom ?? from,
-    ),
+    body,
     at: identityRef,
   });
+  if (name === "tokens.css") {
+    outputs.push({
+      file: dest("bundu-identity", "styles/with-bundu-ui.css"),
+      body: withBunduUi(body),
+      at: identityRef,
+    });
+  }
 }
 
 let drift = 0;

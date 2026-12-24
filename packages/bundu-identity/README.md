@@ -22,13 +22,14 @@ global stylesheet:
 @import "tailwindcss";
 @import "@bundu/ui/styles/theme.css";
 @import "@bundu/ui/styles/globals.css";
+@import "@bundu/identity/styles/with-bundu-ui.css";
 @import "@bundu/identity/styles/mzizi-profile.css";
 
 /* The path from this file to node_modules. */
 @source "../node_modules/@bundu/identity/dist";
 ```
 
-An app that does not use `@bundu/ui` replaces its two lines with `tokens.css`, `floor.css` and
+An app that does not use `@bundu/ui` replaces its two lines and `with-bundu-ui.css` with `tokens.css`, `floor.css` and
 `mzizi-theme.css` from `@bundu/identity/styles/`, and gives Tailwind the colours and the
 `h-field` height that the text field names. The top of `mzizi-profile.css` lists the tokens it reads.
 
