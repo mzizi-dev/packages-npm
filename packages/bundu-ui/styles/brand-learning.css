@@ -5,11 +5,9 @@
 :root {
   --primary: var(--color-gold);
   --ring: var(--color-gold);
-  --brand-accent: var(--color-gold);
 }
 .dark,
 [data-theme="dark"] {
   --primary: var(--color-gold);
   --ring: var(--color-gold);
-  --brand-accent: var(--color-gold);
 }

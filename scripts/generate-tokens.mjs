@@ -1147,10 +1147,9 @@ function brandOverlays(m) {
       : `Canon (/v1/brand -> ecosystem) maps ${brand} to ${mineral}` +
         (meta?.role ? ` — ${meta.role.toLowerCase()}.` : ".");
 
-    // Without an accent of its own a brand fills with its own mineral, never the default gold.
-    const accentDecl = [
-      `  --brand-accent: var(--color-${accent ?? mineral});`,
-    ];
+    const accentDecl = accent
+      ? [`  --brand-accent: var(--color-${accent});`]
+      : [];
     const body = [
       wrapComment(
         `brand-${brand} — ${brand} primary: ${mineral} (${families[mineral]})` +

@@ -5,11 +5,9 @@
 :root {
   --primary: var(--color-malachite);
   --ring: var(--color-malachite);
-  --brand-accent: var(--color-malachite);
 }
 .dark,
 [data-theme="dark"] {
   --primary: var(--color-malachite);
   --ring: var(--color-malachite);
-  --brand-accent: var(--color-malachite);
 }

@@ -25,11 +25,8 @@ Versions published before then are not renumbered.
 ### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
 
 - Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
-  accent of its own; it was tanzanite.
-- Each `brand-*.css` now sets `--brand-accent` to its brand's own mineral, so Mukoko stays tanzanite. A page inside a
-  brand circle (`brand-circles.css`) keeps its own.
-- No version of `@bundu/ui` is released by this: whoever releases the next one checks the products that load no
-  `brand-*.css` and set no `--brand-accent`.
+  accent of its own; it was tanzanite. A page inside a brand circle (`brand-circles.css`) keeps its own. No version of
+  `@bundu/ui` is released by this: whoever releases the next one checks the products that do not set `--brand-accent`.
 
 ## [@bundu/identity 0.1.0] - 2026-12-24
 
