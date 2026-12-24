@@ -22,6 +22,11 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — the README says an app must load the fonts itself (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- `@bundu/ui` names Noto Sans, Noto Serif and JetBrains Mono and ships no font files, which the README did not say. It
+  now does, with the link to add. No code changed.
+
 ### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
 
 - Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
