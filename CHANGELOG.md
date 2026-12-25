@@ -26,6 +26,28 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 1.3.0] - 2026-12-25
+
+Built from mzizi-registry@a23c37b (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
+menu drawn anew.
+
+### Changed — the phone menu holds four places, and a fifth stands beside it (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/BottomNav.astro`: up to four places in the pill, and a fifth as its own round button to the pill's right, with
+  its icon only and its name kept for a screen reader. The first four items are the pill's, so put the one that can
+  stand alone last.
+- The current place fills its slot, icons are 24px and names 12px.
+- The menu stands on a solid strip in the page's own colour. No page text shows behind it, beside it or between its parts.
+- `AppShell` leaves 6rem plus the safe area clear under a page.
+
+### Added — the update prompt for Astro (@bundu/ui, 2026-12-25, mzizi-registry#859)
+
+- `app/UpdatePrompt.astro` tells people that a new version is ready, as a card or as a one-row badge
+  (`size="compact"`), with the same words and look as the React build. The page opens it with an `update-prompt:show`
+  event, and hears `update-prompt:update` or `update-prompt:dismiss`.
+- It stands above `BottomNav` where the menu is shown.
+- Contract `app/update-prompt` 1.0.0.
+
 ## [@bundu/ui 1.2.0] - 2026-12-25
 
 Built from mzizi-registry@05b2af2. Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:

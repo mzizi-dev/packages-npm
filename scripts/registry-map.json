@@ -395,6 +395,11 @@
       "path": "src/mzizi-trust-tier-data.ts",
       "registry": "n3-brand/mzizi-trust-tier-data.ts"
     },
+    "mzizi-update-prompt": {
+      "package": "bundu-ui",
+      "path": "src/app/UpdatePrompt.astro",
+      "registry": "n7-shell/mzizi-update-prompt.astro"
+    },
     "mzizi-verified-badge": {
       "package": "bundu-ui",
       "path": "src/MziziVerifiedBadge.astro",
