@@ -179,7 +179,7 @@
   --secondary: var(--container);
   --secondary-foreground: var(--foreground);
   --muted: var(--container); /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
-  --muted-foreground: #5d5c57;
+  --muted-foreground: #504f4e;
   --accent: var(--color-cobalt-container);
   --accent-foreground: var(--color-cobalt-on-container);
   --destructive: #b3261e;
@@ -500,7 +500,7 @@
   --secondary: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 5. */
   --secondary-foreground: var(--foreground);
   --muted: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
-  --muted-foreground: #a8a6a0;
+  --muted-foreground: #ccccca;
   --accent: var(--color-cobalt-container);
   --accent-foreground: var(--color-cobalt-on-container);
   --destructive: #f2b8b5;

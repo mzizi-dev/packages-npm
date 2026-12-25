@@ -63,6 +63,7 @@ export default defineConfig({
       "packages/bundu-ui/src/qr-code.ts",
       "packages/bundu-ui/src/icons.ts",
       "packages/bundu-ui/styles/pattern/floor.css",
+      "packages/bundu-ui/styles/pattern/mzizi-shell.css",
       "packages/bundu-ui/styles/pattern/mzizi-theme.css",
     ],
     overrides: [

@@ -79,6 +79,13 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-theme.css",
   },
+  // The look of app/Header.astro, app/BottomNav.astro and AppShell's sidebar beside them.
+  // styles/globals.css imports it outside the layers: it wins over AppShell's utilities.
+  {
+    registry: "styles/pattern/mzizi-shell.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-shell.css",
+  },
 ];
 
 const args = process.argv.slice(2);

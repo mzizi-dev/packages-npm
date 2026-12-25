@@ -941,7 +941,7 @@ describe("AppShell", () => {
 describe("pure Astro", () => {
   const dir = new URL(".", import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith(".astro"));
-  const SCRIPTED = ["AppShell.astro", "CommandPalette.astro"];
+  const SCRIPTED = ["Header.astro", "AppShell.astro", "CommandPalette.astro"];
 
   test("every app component is here and imports no framework", () => {
     expect(files.length).toBeGreaterThanOrEqual(31);
@@ -954,14 +954,14 @@ describe("pure Astro", () => {
         /from\s+["'][^"']+\.(tsx|jsx|svelte|vue)["']/,
       );
       expect(source, file).not.toMatch(/client:(load|idle|visible|media|only)/);
-      // Only the shell (collapse persistence, Escape for tooltips) and the
-      // command palette (the shortcut, live filtering) carry a script, and
-      // both work without it.
+      // Only the shell (collapse persistence, Escape for tooltips), the
+      // command palette (the shortcut, live filtering) and the header (its line
+      // once the page scrolls) carry a script, and all work without it.
       if (!SCRIPTED.includes(file)) expect(source, file).not.toMatch(/<script/);
     }
   });
 
-  test("the two scripts are progressive enhancement over working HTML", () => {
+  test("the scripts are progressive enhancement over working HTML", () => {
     for (const file of SCRIPTED) {
       const source = readFileSync(new URL(file, dir), "utf8");
       expect(source.match(/<script>/g), file).toHaveLength(1);
