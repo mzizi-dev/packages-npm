@@ -355,6 +355,36 @@
       "path": "src/app/Header.astro",
       "registry": "n7-shell/mzizi-header.astro"
     },
+    "mzizi-identity": {
+      "package": "bundu-ui",
+      "path": "src/app/identity.ts",
+      "registry": "n13-identity/mzizi-identity.ts"
+    },
+    "mzizi-profile-card": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfileCard.astro",
+      "registry": "n13-identity/mzizi-profile-card.astro"
+    },
+    "mzizi-profile-page-layout": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfilePage.astro",
+      "registry": "n13-identity/mzizi-profile-page-layout.astro"
+    },
+    "mzizi-profile-tabs": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfileTabs.astro",
+      "registry": "n13-identity/mzizi-profile-tabs.astro"
+    },
+    "mzizi-settings-group": {
+      "package": "bundu-ui",
+      "path": "src/app/SettingsGroup.astro",
+      "registry": "n13-identity/mzizi-settings-group.astro"
+    },
+    "mzizi-settings-row": {
+      "package": "bundu-ui",
+      "path": "src/app/SettingsRow.astro",
+      "registry": "n13-identity/mzizi-settings-row.astro"
+    },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
       "path": "src/MziziTrustMeter.astro",
