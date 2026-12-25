@@ -21,11 +21,11 @@ architecture; these packages carry the design system and server helpers to npm.
 Mzizi's own registry lives at
 [`mzizi-dev/mzizi-registry`](https://github.com/mzizi-dev/mzizi-registry).
 
-| Package                                                                                          | Framework      | What it is                                                                                                         |
-| ------------------------------------------------------------------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`@bundu/ui`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-ui)             | Astro + React  | The marketing UI kit behind the bundu, nyuchi and mukoko marketing sites, and pure-Astro app patterns for consoles |
-| [`@bundu/server`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-server)     | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging   |
-| [`@bundu/identity`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-identity) | React          | A person's own Profile and Settings pages, the same in every app, and the rules behind them                        |
+| Package                                                                                          | Framework      | What it is                                                                                                       |
+| ------------------------------------------------------------------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [`@bundu/ui`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-ui)             | Astro + React  | The shared UI components for the ecosystem's websites, consoles and apps, in Astro and React                     |
+| [`@bundu/server`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-server)     | Any (Web APIs) | Server-side helpers: sealed cookies, flash, theme, safe redirects, origin checks, security headers, table paging |
+| [`@bundu/identity`](https://github.com/mzizi-dev/packages-npm/tree/main/packages/bundu-identity) | React          | A person's own Profile and Settings pages, the same in every app, and the rules behind them                      |
 
 `@bundu/ui` ships `styles/tokens.css`, `styles/theme.css`, `tokens.json`,
 `tailwind-palette.mjs` and `styles/brand-*.css`. They are outputs of one generator
@@ -101,8 +101,7 @@ To release a package, bump its `version` in its `package.json` and add a
 several packages) in the same pull request. A merge that bumps nothing publishes
 nothing, and a re-run skips every version npm already has.
 
-`@nyuchi/*` publish under the [`@nyuchi`](https://www.npmjs.com/org/nyuchi) npm org
-and `@bundu/*` under the [`@bundu`](https://www.npmjs.com/org/bundu) npm org, with
+The packages publish under the [`@bundu`](https://www.npmjs.com/org/bundu) npm org, with
 npm provenance, by
 [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC): the
 workflow holds no npm token. Each package is packed with `pnpm pack` (which

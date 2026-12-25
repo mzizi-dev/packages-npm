@@ -1,6 +1,6 @@
 # @bundu/ui
 
-> The marketing UI kit for the Bundu ecosystem — editorial Astro building blocks plus shadcn-style React primitives on the Mzizi tokens (all 21 colour families).
+> The shared UI components of the Bundu ecosystem, for its websites, consoles and apps: Astro page parts, an app shell with a header and menus, and React primitives, on the Mzizi tokens (all 21 colour families).
 
 [![npm](https://img.shields.io/npm/v/%40bundu%2Fui?style=flat-square&logo=npm)](https://www.npmjs.com/package/@bundu/ui)
 [![Lint](https://img.shields.io/github/actions/workflow/status/mzizi-dev/packages-npm/lint.yml?branch=main&label=lint&style=flat-square)](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml)
@@ -12,12 +12,13 @@
 
 ## What it is
 
-The shared component layer behind the marketing sites (bundu, nyuchi, mukoko).
+The shared component layer for the Bundu ecosystem's websites (bundu, nyuchi, mukoko),
+and for its consoles and apps.
 It is Nyuchi's implementation of the [Mzizi](https://mzizi.dev) design
 system — an open-architecture project of the Bundu Foundation, operated and
 developed by Nyuchi. This package is not Mzizi itself.
 
-- **Astro marketing components** — `Hero`, `Section`, `SectionHeader`, `Container`,
+- **Astro website components** — `Hero`, `Section`, `SectionHeader`, `Container`,
   `MineralStrip`, `Icon`, `SocialIcon`, and `Breadcrumb` (emits valid schema.org
   `BreadcrumbList` JSON-LD for Google rich results).
 - **Astro form and media components** — `SegmentedControl` (native radios),
