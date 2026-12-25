@@ -644,8 +644,11 @@ describe("QuickSearch and CommandPalette", () => {
   test("the button opens the palette with no script and advertises the shortcut", async () => {
     const html = await render(QuickSearch, { target: "cmdk" });
     expect(html).toMatch(
-      /<button type="button" popovertarget="cmdk" aria-label="Quick search" aria-keyshortcuts="Meta\+K Control\+K"/,
+      /<button type="button" popovertarget="cmdk" aria-keyshortcuts="Meta\+K Control\+K"/,
     );
+    // Its name is the words it shows, so nothing overrides them.
+    expect(html).not.toContain("aria-label");
+    expect(html).toContain("Quick search");
     expect(html).toMatch(/<kbd data-qs-kbd aria-hidden="true"/);
   });
 

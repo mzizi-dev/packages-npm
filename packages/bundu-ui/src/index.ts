@@ -17,6 +17,7 @@ export {
 export {
   containsHref,
   currentHref,
+  currentView,
   flattenNav,
   groupNav,
   isCurrentHref,

@@ -52,6 +52,7 @@ import {
   withBunduUi,
 } from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
+import { fetchRetry } from "./fetch-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = {
@@ -122,7 +123,7 @@ async function read(path, binary = false, at = ref, localDir = from) {
     return binary ? buf : buf.toString("utf8");
   }
   const url = `https://raw.githubusercontent.com/mzizi-dev/mzizi-registry/${at}/${path}`;
-  const res = await fetch(url);
+  const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return binary ? Buffer.from(await res.arrayBuffer()) : res.text();
 }
