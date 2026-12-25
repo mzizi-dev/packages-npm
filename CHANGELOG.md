@@ -24,7 +24,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 1.0.0] - 2026-12-25
 
-The first major version, approved by the owner on 2026-12-25. Built from mzizi-registry@2c45adc. A site stays as it is
+The first major version, approved by the owner on 2026-12-25. Built from mzizi-registry@983c73f. A site stays as it is
 until it moves its `@bundu/ui` range to `^1.0.0`. What it then sees: darker grey text, rounder form fields, and gold
 where a page draws `--brand-accent` without setting its own. `@bundu/server` is unchanged.
 
