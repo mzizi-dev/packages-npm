@@ -21,11 +21,40 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed (repository): the scripts that read the registry try again on a 5xx
+
+- `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
+  red twice in a day. They now try four times. A 404 or any other answer still fails at once.
+
+## [@bundu/ui 1.1.0] - 2026-12-25
+
+Built from mzizi-registry@fac727b. No import changes and none is removed. What a site sees when it updates: buttons, form
+fields and the quick search are pills, where some had 7px corners.
+
+### Added — an account panel and tabs that are links (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/AccountPanel.astro`: who is signed in, the site's own actions and sign-out, in a panel that the `Header`'s
+  profile icon opens. `AccountMenu` draws its own button, so it could not.
+- `app/TabNav.astro`: the views of one page as links, with the look of the Profile and Settings tabs. It finds the view
+  shown from the page's address; `currentView` is that rule as a function.
+- A nav item can be `exact`, for a home such as `/dashboard` that every other address starts with.
+
+### Changed — buttons, `FilterBar` fields and `QuickSearch` are pills (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- They now match `Input` and `Select`, which 1.0.0 made round. Heights and touch targets are the same; a button has a
+  little more room beside its words.
+
+### Fixed — what the Nyuchi Console found in 1.0.0 (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `BottomNav`: five longer names, such as "Developer" and "Licences", were cut short at 320px.
+- `SideNav`, `Header` and `BottomNav`: a link to a part of a page, such as `/#who`, was marked as the current page.
+- `QuickSearch` is named by the words it shows, and keeps that name in the collapsed sidebar.
+
 ### Changed (docs): `@bundu/ui` is described as what it is now
 
 - (@bundu/ui) The npm description, README and BUILDING.md no longer call the package "the marketing UI kit": it serves
   the ecosystem's websites, consoles and apps. BUILDING.md also says that the components are synced from the Mzizi
-  registry; it used to say the package never ships them. npm shows the new text from the next version.
+  registry; it used to say the package never ships them. npm shows the new text from this version.
 - (repository) The private workspace is named `@bundu/packages` (it was `@nyuchi/packages-ui`), and the README and this
   file's introduction no longer name the `@nyuchi` packages as current. Nothing imports the workspace name.
 

@@ -370,6 +370,8 @@ console rather than roomy like a marketing page.
 | `AppShell.astro`                             | The whole viewport: a fixed 16.25rem sidebar (`workspace`, `search`, `nav` slots, a collapse toggle at the bottom) and a main column filling the rest (a thin top bar with `brand`, `actions`, `account`; the page; `footerLinks` / `footer`). No centred page container. Collapses to a 3.5rem icon rail (a real checkbox; `collapsed` and `persist` keep it across pages). Below 64rem the sidebar is an off-canvas drawer: the same element as a Popover API popover, so Escape and a click outside close it. `overlay` slot for a `CommandPalette` |
 | `Header.astro`                               | The header every product opens with: the strip, the button that opens or collapses the sidebar, the mark and name, the product's sections, and an icon group that always holds search, the product's own action and profile (with its unread mark). Goes in `AppShell`'s `header` slot, in place of the top bar                                                                                                                                                                                                                                        |
 | `BottomNav.astro`                            | The floating menu at the foot of a phone or tablet page, up to five places. Goes in `AppShell`'s `overlay` slot; hidden from `lg` unless `hideFrom` says otherwise                                                                                                                                                                                                                                                                                                                                                                                     |
+| `AccountPanel.astro`                         | Who is signed in, a slot for account actions, and a sign-out POST form, in a panel that the `Header`'s profile icon opens (`icons.profile.popovertarget`). Goes in `AppShell`'s `overlay` slot. `AccountMenu` is the same with a button of its own, for a page with no `Header`                                                                                                                                                                                                                                                                        |
+| `TabNav.astro`                               | The views of one page as links, with a count where it helps. It finds the view shown from the page's address, query included; `current` overrides it                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `SideNav.astro`                              | `groups` under quiet labels (or 0.3's flat `items`), an icon per item, `badge` ("New"), nested items under a chevron disclosure (open when a child is current), the current item filled with a gold indicator. **Label only**: an item's `description` is a tooltip on hover and keyboard focus and its `aria-describedby`; in the collapsed rail the tooltip shows the label too                                                                                                                                                                      |
 | `WorkspaceSwitcher.astro`                    | The product mark (`mark` slot) over the current workspace; a `<details>` list of workspaces and links, or a plain link home when there is nothing to switch to                                                                                                                                                                                                                                                                                                                                                                                         |
 | `QuickSearch.astro` + `CommandPalette.astro` | The sidebar's search button with its ⌘K hint opens the palette (`popovertarget`): every nav item, grouped, as links, and with `action` a GET search form for the server                                                                                                                                                                                                                                                                                                                                                                                |
@@ -436,10 +438,12 @@ With the header and phone menu the other products have:
 
 ```astro
 ---
+import AccountPanel from "@bundu/ui/app/AccountPanel.astro";
 import AppShell from "@bundu/ui/app/AppShell.astro";
 import BottomNav from "@bundu/ui/app/BottomNav.astro";
 import Header from "@bundu/ui/app/Header.astro";
 import SideNav from "@bundu/ui/app/SideNav.astro";
+import TabNav from "@bundu/ui/app/TabNav.astro";
 
 const items = [
   { href: "/", label: "Home", icon: "home" },
@@ -448,7 +452,7 @@ const items = [
 const icons = {
   search: { href: "/search" },
   action: { icon: "plus", label: "New project", href: "/new" },
-  profile: { href: "/profile", unread: 3 },
+  profile: { popovertarget: "account-panel", unread: 3 },
 };
 const collapsed = Astro.cookies.get("sidebar")?.value === "collapsed";
 ---
@@ -456,14 +460,29 @@ const collapsed = Astro.cookies.get("sidebar")?.value === "collapsed";
 <AppShell persist="sidebar">
   <Header slot="header" brand="nyuchi" appName="Nyuchi Console" icons={icons} collapsed={collapsed} />
   <SideNav slot="nav" items={items} />
-  <h1>Good morning</h1>
-  <BottomNav slot="overlay" items={items} />
+  <h1>People</h1>
+  <TabNav
+    label="People"
+    tabs={[
+      { label: "Everyone", href: "/people" },
+      { label: "Invited", href: "/people?view=invited", count: 3 },
+    ]}
+  />
+  <Fragment slot="overlay">
+    <BottomNav items={items} />
+    <AccountPanel name="Tendai Moyo" email="tendai@example.com" signOutAction="/auth/logout">
+      <a href="/settings">Settings</a>
+    </AccountPanel>
+  </Fragment>
 </AppShell>
 ```
 
 `globals.css` carries their look (`styles/pattern/mzizi-shell.css`). A site that does not load
 `globals.css` imports that file itself, outside any cascade layer. With a `Header`, `collapsed`
 goes to the header, which draws the toggle.
+
+A nav item with `exact: true` is the current one on its own page only: give it to a home such as
+`/dashboard` that every other address starts with.
 
 ## Discover patterns (the Mzizi Discover Standard)
 
