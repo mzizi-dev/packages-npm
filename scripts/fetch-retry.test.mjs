@@ -31,13 +31,12 @@ test("a 404 is an answer and comes back at once", async () => {
 });
 
 test("a server that stays down is reported, not hidden", async () => {
+  const few = { ...quick, tries: 4 };
   const fake = answers(503, 503, 503, 503, 200);
-  expect((await fetchRetry("https://x.test", undefined, quick)).status).toBe(
-    503,
-  );
+  expect((await fetchRetry("https://x.test", undefined, few)).status).toBe(503);
   expect(fake).toHaveBeenCalledTimes(4);
   answers(...Array.from({ length: 4 }, () => new TypeError("down")));
-  await expect(fetchRetry("https://x.test", undefined, quick)).rejects.toThrow(
+  await expect(fetchRetry("https://x.test", undefined, few)).rejects.toThrow(
     "down",
   );
 });

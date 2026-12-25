@@ -24,7 +24,7 @@ Versions published before then are not renumbered.
 ### Fixed (repository): the scripts that read the registry try again on a 5xx
 
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
-  red twice in a day. They now try four times. A 404 or any other answer still fails at once.
+  red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
 ## [@bundu/ui 1.1.0] - 2026-12-25
 
