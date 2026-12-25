@@ -28,7 +28,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 1.3.0] - 2026-12-25
 
-Built from mzizi-registry@a23c37b (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
+Built from mzizi-registry@a4cc8f8 (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
 menu drawn anew.
 
 ### Changed — the phone menu holds four places, and a fifth stands beside it (@bundu/ui, 2026-12-25, mzizi-registry#866)
