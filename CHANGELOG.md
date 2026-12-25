@@ -28,7 +28,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 1.2.0] - 2026-12-25
 
-Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:
+Built from mzizi-registry@05b2af2. Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:
 the open tab's words in `TabNav` are slightly darker in light mode, and lighter in dark mode.
 
 ### Added — the Profile and Settings pages (@bundu/ui, 2026-12-25, mzizi-registry#866)
