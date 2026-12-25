@@ -2,10 +2,9 @@
 
 All notable changes to the packages in this repository are recorded here:
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`packages/bundu-ui`) and
-[`@nyuchi/ui`](https://www.npmjs.com/package/@nyuchi/ui) (`packages/ui`) and
 [`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`) and
 [`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`).
-Each entry names the package it applies to.
+Each entry names the package it applies to. Older entries also name `@nyuchi/ui`, retired on 2026-10-24.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and all
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While a package
@@ -21,6 +20,14 @@ minor above that package's highest version on npm, and a major is only released 
 Versions published before then are not renumbered.
 
 ## [Unreleased]
+
+### Changed (docs): `@bundu/ui` is described as what it is now
+
+- (@bundu/ui) The npm description, README and BUILDING.md no longer call the package "the marketing UI kit": it serves
+  the ecosystem's websites, consoles and apps. BUILDING.md also says that the components are synced from the Mzizi
+  registry; it used to say the package never ships them. npm shows the new text from the next version.
+- (repository) The private workspace is named `@bundu/packages` (it was `@nyuchi/packages-ui`), and the README and this
+  file's introduction no longer name the `@nyuchi` packages as current. Nothing imports the workspace name.
 
 ## [@bundu/ui 1.0.0] - 2026-12-25
 
