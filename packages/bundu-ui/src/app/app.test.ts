@@ -21,6 +21,7 @@ import WorkspaceSwitcher from "./WorkspaceSwitcher.astro";
 import Alert from "./Alert.astro";
 import Badge from "./Badge.astro";
 import BarChart from "./BarChart.astro";
+import BottomNav from "./BottomNav.astro";
 import Button from "./Button.astro";
 import AppShell from "./AppShell.astro";
 import DataTable from "./DataTable.astro";
@@ -34,6 +35,7 @@ import SideNav from "./SideNav.astro";
 import StateMessage from "./StateMessage.astro";
 import StatTile from "./StatTile.astro";
 import Toast from "./Toast.astro";
+import UpdatePrompt from "./UpdatePrompt.astro";
 
 let container: AstroContainer;
 
@@ -941,10 +943,72 @@ describe("AppShell", () => {
   });
 });
 
+describe("BottomNav", () => {
+  const places = ["Home", "Events", "News", "Weather", "Me"].map((label) => ({
+    label,
+    href: `/${label.toLowerCase()}`,
+  }));
+  /** The pill's own markup, without a fifth place beside it. */
+  const pill = (html: string) =>
+    html.slice(html.indexOf('data-slot="bottom-nav-group"')).split("</div>")[0];
+
+  test("keeps four places in the pill and a fifth beside it, by name", async () => {
+    const html = await render(BottomNav, { items: places, current: "/me" });
+    expect(pill(html).match(/<a /g)).toHaveLength(4);
+    expect(pill(html)).not.toContain(">Me<");
+    expect(html).toMatch(/<a [^>]*data-aside[^>]*>/);
+    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(html).toMatch(/href="\/me" aria-current="page"/);
+    for (const { label } of places) expect(html).toContain(`>${label}</span>`);
+    expectNoClientJs(html);
+  });
+
+  test("puts four places in the pill and nothing beside it", async () => {
+    const html = await render(BottomNav, { items: places.slice(0, 4) });
+    expect(pill(html).match(/<a /g)).toHaveLength(4);
+    expect(html).not.toContain("data-aside");
+  });
+});
+
+describe("UpdatePrompt", () => {
+  test("is an empty status line until a version is ready", async () => {
+    const html = await render(UpdatePrompt, { size: "compact" });
+    expect(html).toContain('data-state="closed"');
+    expect(html).toContain('role="status"');
+    expect(html).toMatch(/data-slot="update-prompt-actions" hidden/);
+    expect(html).not.toContain("<p");
+  });
+
+  test("the badge names the version and can be put off", async () => {
+    const html = await render(UpdatePrompt, {
+      size: "compact",
+      visible: true,
+      version: "1.3.0",
+    });
+    expect(html).toContain('data-size="compact"');
+    expect(html).toContain(">Version 1.3.0</p>");
+    expect(html).toContain(">Later</button>");
+  });
+
+  test("a critical update asks for a decision, with no Later", async () => {
+    const html = await render(UpdatePrompt, {
+      visible: true,
+      isCritical: true,
+    });
+    expect(html).toContain('role="alertdialog"');
+    expect(html).not.toContain(">Later<");
+  });
+});
+
 describe("pure Astro", () => {
   const dir = new URL(".", import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith(".astro"));
-  const SCRIPTED = ["Header.astro", "AppShell.astro", "CommandPalette.astro"];
+  const SCRIPTED = [
+    "Header.astro",
+    "AppShell.astro",
+    "CommandPalette.astro",
+    "UpdatePrompt.astro",
+  ];
 
   test("every app component is here and imports no framework", () => {
     expect(files.length).toBeGreaterThanOrEqual(31);
@@ -959,7 +1023,9 @@ describe("pure Astro", () => {
       expect(source, file).not.toMatch(/client:(load|idle|visible|media|only)/);
       // Only the shell (collapse persistence, Escape for tooltips), the
       // command palette (the shortcut, live filtering) and the header (its line
-      // once the page scrolls) carry a script, and all work without it.
+      // once the page scrolls) carry a script, and all work without it. So does
+      // the update prompt, which shows nothing until a script has found a new
+      // version.
       if (!SCRIPTED.includes(file)) expect(source, file).not.toMatch(/<script/);
     }
   });

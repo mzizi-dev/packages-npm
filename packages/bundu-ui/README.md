@@ -286,7 +286,8 @@ See [BUILDING.md](https://github.com/mzizi-dev/packages-npm/blob/main/packages/b
 
 Server-rendered building blocks for signed-in apps and consoles, under
 `@bundu/ui/app/*`. They are **pure Astro**: no React (or any framework) under
-them and no client JavaScript, as the Mzizi doctrine has it for Astro. Filters
+them and no client JavaScript, as the Mzizi doctrine has it for Astro
+(`UpdatePrompt` is an exception). Filters
 are GET forms, paging is links, menus are `<details>`, and a toast is dismissed
 with a label for a hidden checkbox. Every colour is a token, so light and dark
 follow `tokens.css` / `color-scheme.css`. The class recipes are shared with the
@@ -369,7 +370,8 @@ console rather than roomy like a marketing page.
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `AppShell.astro`                             | The whole viewport: a fixed 16.25rem sidebar (`workspace`, `search`, `nav` slots, a collapse toggle at the bottom) and a main column filling the rest (a thin top bar with `brand`, `actions`, `account`; the page; `footerLinks` / `footer`). No centred page container. Collapses to a 3.5rem icon rail (a real checkbox; `collapsed` and `persist` keep it across pages). Below 64rem the sidebar is an off-canvas drawer: the same element as a Popover API popover, so Escape and a click outside close it. `overlay` slot for a `CommandPalette` |
 | `Header.astro`                               | The header every product opens with: the strip, the button that opens or collapses the sidebar, the mark and name, the product's sections, and an icon group that always holds search, the product's own action and profile (with its unread mark). Goes in `AppShell`'s `header` slot, in place of the top bar                                                                                                                                                                                                                                        |
-| `BottomNav.astro`                            | The floating menu at the foot of a phone or tablet page, up to five places. Goes in `AppShell`'s `overlay` slot; hidden from `lg` unless `hideFrom` says otherwise                                                                                                                                                                                                                                                                                                                                                                                     |
+| `BottomNav.astro`                            | The floating menu at the foot of a phone or tablet page: up to four places in a pill, and a fifth as its own round button to the right. Goes in `AppShell`'s `overlay` slot; hidden from `lg` unless `hideFrom` says otherwise                                                                                                                                                                                                                                                                                                                         |
+| `UpdatePrompt.astro`                         | Says that a new version is ready, with Update and Later. `size="compact"` is a one-row badge just above the phone menu. The page decides when: it sends `update-prompt:show` and hears `update-prompt:update` or `update-prompt:dismiss`                                                                                                                                                                                                                                                                                                               |
 | `AccountPanel.astro`                         | Who is signed in, a slot for account actions, and a sign-out POST form, in a panel that the `Header`'s profile icon opens (`icons.profile.popovertarget`). Goes in `AppShell`'s `overlay` slot. `AccountMenu` is the same with a button of its own, for a page with no `Header`                                                                                                                                                                                                                                                                        |
 | `TabNav.astro`                               | The views of one page as links, with a count where it helps. It finds the view shown from the page's address, query included; `current` overrides it                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `ProfilePage.astro`                          | A person's own Profile or Settings page inside `AppShell`: the `card` slot, the tab bar as links, then what the open tab holds. `section` shows one opened row in its place, with a way back                                                                                                                                                                                                                                                                                                                                                           |
@@ -488,6 +490,28 @@ goes to the header, which draws the toggle.
 
 A nav item with `exact: true` is the current one on its own page only: give it to a home such as
 `/dashboard` that every other address starts with.
+
+### A new version is ready
+
+`UpdatePrompt` has a script of its own. It draws the prompt and says which
+button was pressed. When to look for a new version, and what "Update" does, are the site's.
+
+```astro
+---
+import UpdatePrompt from "@bundu/ui/app/UpdatePrompt.astro";
+---
+
+<UpdatePrompt id="site-update" size="compact" />
+<script>
+  const prompt = document.getElementById("site-update");
+  // When the site finds a newer version:
+  prompt?.dispatchEvent(new CustomEvent("update-prompt:show", { detail: { version: "2.4.0" } }));
+  prompt?.addEventListener("update-prompt:update", () => location.reload());
+</script>
+```
+
+Its script is a file of its own only when Vite does not inline it. A site whose
+Content-Security-Policy allows no inline script sets `vite.build.assetsInlineLimit` to `0`.
 
 ### Profile and Settings pages
 
