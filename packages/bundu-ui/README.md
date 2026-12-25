@@ -372,6 +372,11 @@ console rather than roomy like a marketing page.
 | `BottomNav.astro`                            | The floating menu at the foot of a phone or tablet page, up to five places. Goes in `AppShell`'s `overlay` slot; hidden from `lg` unless `hideFrom` says otherwise                                                                                                                                                                                                                                                                                                                                                                                     |
 | `AccountPanel.astro`                         | Who is signed in, a slot for account actions, and a sign-out POST form, in a panel that the `Header`'s profile icon opens (`icons.profile.popovertarget`). Goes in `AppShell`'s `overlay` slot. `AccountMenu` is the same with a button of its own, for a page with no `Header`                                                                                                                                                                                                                                                                        |
 | `TabNav.astro`                               | The views of one page as links, with a count where it helps. It finds the view shown from the page's address, query included; `current` overrides it                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `ProfilePage.astro`                          | A person's own Profile or Settings page inside `AppShell`: the `card` slot, the tab bar as links, then what the open tab holds. `section` shows one opened row in its place, with a way back                                                                                                                                                                                                                                                                                                                                                           |
+| `ProfileCard.astro`                          | The top of that page: hexagons or the person's cover, photo or initials, name, one line and email. `view="settings"` is the shorter one. `photoHref` and `nameHref` draw the camera and the pencil; `signIn` and `failed` say so in words                                                                                                                                                                                                                                                                                                              |
+| `ProfileTabs.astro`                          | The tab bar and page of `ProfilePage` on their own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `SettingsGroup.astro`                        | A small title, a line about it, and a card for `SettingsRow` parts (`rows`) or a form                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `SettingsRow.astro`                          | One setting: label, what it is set to, and a `note` that says why it cannot be changed; `href` makes the whole row a link, otherwise the slot holds its control                                                                                                                                                                                                                                                                                                                                                                                        |
 | `SideNav.astro`                              | `groups` under quiet labels (or 0.3's flat `items`), an icon per item, `badge` ("New"), nested items under a chevron disclosure (open when a child is current), the current item filled with a gold indicator. **Label only**: an item's `description` is a tooltip on hover and keyboard focus and its `aria-describedby`; in the collapsed rail the tooltip shows the label too                                                                                                                                                                      |
 | `WorkspaceSwitcher.astro`                    | The product mark (`mark` slot) over the current workspace; a `<details>` list of workspaces and links, or a plain link home when there is nothing to switch to                                                                                                                                                                                                                                                                                                                                                                                         |
 | `QuickSearch.astro` + `CommandPalette.astro` | The sidebar's search button with its ⌘K hint opens the palette (`popovertarget`): every nav item, grouped, as links, and with `action` a GET search form for the server                                                                                                                                                                                                                                                                                                                                                                                |
@@ -483,6 +488,37 @@ goes to the header, which draws the toggle.
 
 A nav item with `exact: true` is the current one on its own page only: give it to a home such as
 `/dashboard` that every other address starts with.
+
+### Profile and Settings pages
+
+The same two pages as in the Mukoko apps, with no script. Their look is a file of its own, so
+only these pages load it. Import it after `globals.css`.
+
+```astro
+---
+import "@bundu/ui/styles/pattern/mzizi-profile.css";
+import ProfileCard from "@bundu/ui/app/ProfileCard.astro";
+import ProfilePage from "@bundu/ui/app/ProfilePage.astro";
+import SettingsGroup from "@bundu/ui/app/SettingsGroup.astro";
+import SettingsRow from "@bundu/ui/app/SettingsRow.astro";
+---
+
+<ProfilePage
+  label="Settings"
+  tabs={[
+    { label: "General", href: "/settings" },
+    { label: "Privacy", href: "/settings?tab=privacy" },
+  ]}
+>
+  <ProfileCard slot="card" view="settings" name="Tendai Moyo" switchHref="/profile" />
+  <SettingsGroup title="Email" rows>
+    <SettingsRow label="Address" description="tendai@example.com" note="Set by your team" />
+    <SettingsRow label="Delete your account" href="/settings/delete" tone="danger" />
+  </SettingsGroup>
+</ProfilePage>
+```
+
+The site draws only the open tab's groups: read the tab from the address.
 
 ## Discover patterns (the Mzizi Discover Standard)
 

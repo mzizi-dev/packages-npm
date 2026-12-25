@@ -441,3 +441,22 @@ describe("the discover breadcrumb meets the floor", () => {
     expect(px("var(--target-floor)", vars)).toBe(45);
   });
 });
+
+describe("mzizi-profile.css", () => {
+  it("reads only properties that this package defines", () => {
+    const read = (file: string) =>
+      readFileSync(new URL(`../styles/${file}`, import.meta.url), "utf8");
+    const profile = read("pattern/mzizi-profile.css");
+    const defined = new Set(
+      ["tokens.css", "density.css", "theme.css", "pattern/floor.css"]
+        .map(read)
+        .concat(profile)
+        .flatMap((css) =>
+          [...css.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]),
+        ),
+    );
+    const used = [...profile.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(20);
+    expect(used.filter((name) => !defined.has(name))).toEqual([]);
+  });
+});

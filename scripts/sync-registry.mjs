@@ -87,6 +87,13 @@ const EXTRA = [
     package: "bundu-ui",
     path: "styles/pattern/mzizi-shell.css",
   },
+  // The look of app/ProfilePage.astro and its parts. Only a site's Profile and Settings
+  // pages need it, so a site imports it there: globals.css does not.
+  {
+    registry: "styles/pattern/mzizi-profile.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-profile.css",
+  },
 ];
 
 const args = process.argv.slice(2);

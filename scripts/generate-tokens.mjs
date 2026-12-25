@@ -505,6 +505,18 @@ function scalars(m) {
     { name: "--radius-xl", value: r.xl },
     { name: "--radius-2xl", value: r["2xl"] },
     { name: "--radius-full", value: r.full },
+    {
+      heading:
+        "Read by styles/pattern/mzizi-profile.css: its band of hexagons keeps the light minerals in both themes.",
+    },
+    {
+      name: "--font-family-serif",
+      value: '"Noto Serif", ui-serif, Georgia, serif',
+    },
+    ...m.minerals.map((x) => ({
+      name: `--mineral-${x.name}-light`,
+      value: norm(x.light),
+    })),
   ];
 }
 

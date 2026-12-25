@@ -26,6 +26,24 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 1.2.0] - 2026-12-25
+
+Built from mzizi-registry@05b2af2. Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:
+the open tab's words in `TabNav` are slightly darker in light mode, and lighter in dark mode.
+
+### Added — the Profile and Settings pages (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/ProfilePage.astro`, `app/ProfileCard.astro` and `app/ProfileTabs.astro`: the same two pages as in the Mukoko
+  apps. Tabs are links with their own address, and the camera and the pencil lead to a form, so no script is needed.
+- `app/SettingsGroup.astro` and `app/SettingsRow.astro`: a titled group, and one setting with its value, its control or
+  a page of its own. A row's `note` says in words why a setting cannot be changed.
+- `styles/pattern/mzizi-profile.css` is their look. A site imports it on those pages; `globals.css` does not carry it.
+- `tokens.css` has `--font-family-serif` and seven `--mineral-<name>-light`, which that file reads.
+
+### Fixed — the open tab in Bundu's copper (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `TabNav`: with `brand-bundu.css` the open tab's words were 3.99:1 on the page. They are at least 4.5:1 in every brand.
+
 ## [@bundu/ui 1.1.0] - 2026-12-25
 
 Built from mzizi-registry@fac727b. No import changes and none is removed. What a site sees when it updates: buttons, form

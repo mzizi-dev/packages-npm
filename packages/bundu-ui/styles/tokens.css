@@ -343,6 +343,17 @@
   --radius-xl: 17px;
   --radius-2xl: 17px;
   --radius-full: 9999px;
+
+  /* === Read by styles/pattern/mzizi-profile.css: its band of hexagons keeps
+     the light minerals in both themes. */
+  --font-family-serif: "Noto Serif", ui-serif, Georgia, serif;
+  --mineral-cobalt-light: #0047ab;
+  --mineral-tanzanite-light: #4b0082;
+  --mineral-malachite-light: #004d40;
+  --mineral-gold-light: #5d4037;
+  --mineral-terracotta-light: #a0522d;
+  --mineral-sodalite-light: #283593;
+  --mineral-copper-light: #bf5a36;
 }
 
 .dark,
