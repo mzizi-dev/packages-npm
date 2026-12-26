@@ -306,7 +306,9 @@ describe("DiscoverCard variants share one anatomy", () => {
       title: "T",
       image: "/a.jpg",
     });
-    expect(top).toMatch(/<article[^>]*>\s*<img[^>]*aspect-video/);
+    expect(top).toMatch(
+      /<article[^>]*>\s*<div class="relative bg-muted"[^>]*>\s*<img[^>]*aspect-video/,
+    );
     const side = await render(DiscoverCard, {
       variant: "circle",
       href: "/x",
@@ -314,6 +316,28 @@ describe("DiscoverCard variants share one anatomy", () => {
       image: "/a.jpg",
     });
     expect(side).toMatch(/<img[^>]*size-12/);
+  });
+
+  test("a place card puts its photo, the photo's credit and its facts in their places", async () => {
+    const html = await container.renderToString(DiscoverCard, {
+      props: {
+        variant: "place",
+        href: "/x",
+        title: "Harare",
+        image: "/a.jpg",
+        mediaPosition: "top",
+        as: "div",
+      },
+      slots: { credit: "Photo: A. Person", facts: "<p>24 events</p>" },
+    });
+    expect(html).toMatch(/^\s*<div[^>]*data-slot="discover-card"/);
+    expect(html).toMatch(
+      /<img[^>]*aspect-video[\s\S]*data-slot="discover-card-credit"[^>]*>\s*Photo: A\. Person/,
+    );
+    expect(html).toMatch(
+      /data-slot="discover-card-facts"[^>]*>\s*<p>24 events<\/p>/,
+    );
+    expectCspSafe(html);
   });
 });
 

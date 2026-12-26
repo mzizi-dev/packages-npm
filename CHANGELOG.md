@@ -21,10 +21,6 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
-### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-26, #170)
-
-`@bundu/ui/starlight` now mounts the registry's `MineralStrip` once, in `PageFrame`: a 6px vertical bar of the seven minerals fixed to the left edge of the page, as on bundu.org and every other Bundu site. The horizontal strips across the top of the sidebar and the top of the footer are gone, with the `.mzizi-strip` and `.mzizi-strip--footer` classes and the `--mzizi-strip` custom property. A site that styled those names itself has nothing to style now. Starlight docs sites (docs.bundu.org, docs.nyuchi.com) change look on their next `@bundu/ui` update; nothing else changes.
-
 ### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
 
 - (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.
@@ -45,12 +41,27 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 1.6.0] - 2026-12-26
 
-Built from mzizi-registry@3a7da38 (mzizi-registry#898). Nothing is removed and no import changes. A site that draws Markdown now sees `~~strikethrough~~` and bare `http://` / `https://` addresses as marks and links.
+Built from mzizi-registry@0b83772 (4.69.0). No import changes. A site that draws Markdown now sees `~~strikethrough~~` and bare `http://` / `https://` addresses as marks and links. A docs site on `@bundu/ui/starlight` has one strip of the seven minerals down the left edge of the page, in place of the two across its sidebar and footer.
 
 ### Added — strikethrough and bare autolinks in `@bundu/ui/markdown-parse` (@bundu/ui, 2026-12-26, mzizi-registry#898)
 
 - (`@bundu/ui`) `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>`. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node.
-- (repository) `scripts/registry-ref.json` moves from `2e7ba20` to `3a7da38`. `pnpm registry:sync` wrote `src/markdown-parse.ts` from the registry; `MarkdownRenderer.astro` already matched. Contract `ui/markdown-renderer` is 1.3.0.
+- (repository) `scripts/registry-ref.json` moves from `2e7ba20` to `0b83772`. `pnpm registry:sync` wrote `src/markdown-parse.ts` from the registry; `MarkdownRenderer.astro` already matched. Contract `ui/markdown-renderer` is 1.3.0.
+
+### Added — the Discover card can be a city's or a place's card (@bundu/ui, 2026-12-26, mzizi-registry#894)
+
+- `DiscoverCard` takes `mediaPosition` (a photo across the top, or a small square on the right), a `credit` slot for who
+  took the photo, a `facts` slot for facts with an icon, one to a line, and `as="div"` for a card that isn't in a list.
+  A card that uses none of them draws as before. Contract `discover/discover-card` is 1.1.0.
+
+### Fixed — an address that ends in a long run of brackets doesn't slow the parser (@bundu/ui, 2026-12-26, mzizi-registry#899)
+
+- `markdown-parse` counts the brackets once, so 40,000 of them take milliseconds, not over a second. Found before this
+  version was published.
+
+### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-26, #170)
+
+`@bundu/ui/starlight` now mounts the registry's `MineralStrip` once, in `PageFrame`: a 6px vertical bar of the seven minerals fixed to the left edge of the page, as on bundu.org and every other Bundu site. The horizontal strips across the top of the sidebar and the top of the footer are gone, with the `.mzizi-strip` and `.mzizi-strip--footer` classes and the `--mzizi-strip` custom property. A site that styled those names itself has nothing to style now. Starlight docs sites (docs.bundu.org, docs.nyuchi.com) change look on their next `@bundu/ui` update; nothing else changes.
 
 ## [@bundu/ui 1.5.0] - 2026-12-26
 
