@@ -34,6 +34,16 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 1.4.0] - 2026-12-26
+
+Built from mzizi-registry@aa92f08 (4.66.0). Nothing is removed, no import changes, and a site that passes no `current` on an item sees no difference.
+
+### Added — the phone menu takes each item's own current (@bundu/ui, 2026-12-26, mzizi-registry#889)
+
+- `app/BottomNav.astro`: an item may carry `current`, as `DiscoverShell`'s links do. True or `"page"` marks it as the
+  current page, false leaves it unmarked, and any other string is written as it is. A page built once as a shell, whose
+  server fills in the current place, can now use the menu itself. The type is `BottomNavItem`.
+
 ## [@bundu/ui 1.3.0] - 2026-12-25
 
 Built from mzizi-registry@a4cc8f8 (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
