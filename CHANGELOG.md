@@ -21,10 +21,6 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
-### Added: strikethrough and bare autolinks in `@bundu/ui/markdown-parse`
-
-- (`@bundu/ui`) `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>`. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node.
-
 ### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
 
 - (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.
@@ -42,6 +38,15 @@ Versions published before then are not renumbered.
 
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
+
+## [@bundu/ui 1.6.0] - 2026-12-26
+
+Built from mzizi-registry@3a7da38 (mzizi-registry#898). Nothing is removed and no import changes. A site that draws Markdown now sees `~~strikethrough~~` and bare `http://` / `https://` addresses as marks and links.
+
+### Added — strikethrough and bare autolinks in `@bundu/ui/markdown-parse` (@bundu/ui, 2026-12-26, mzizi-registry#898)
+
+- (`@bundu/ui`) `markdown-parse` reads `~~strikethrough~~` as a typed `del` inline, and a bare `https://` or `http://` address as a link. Trailing sentence punctuation stays outside the address, a `)` stays when the URL itself holds a matching `(`, and every autolink still passes `safeLink` (scheme allow-list, host, no credentials). Code spans and fenced code keep the marks as text. `MarkdownRenderer` draws strikethrough as `<del>`. Rich text maps `<del>`, `<s>` and `<strike>` onto the same node.
+- (repository) `scripts/registry-ref.json` moves from `2e7ba20` to `3a7da38`. `pnpm registry:sync` wrote `src/markdown-parse.ts` from the registry; `MarkdownRenderer.astro` already matched. Contract `ui/markdown-renderer` is 1.3.0.
 
 ## [@bundu/ui 1.5.0] - 2026-12-26
 

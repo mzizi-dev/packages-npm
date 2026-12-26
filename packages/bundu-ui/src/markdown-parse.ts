@@ -497,9 +497,7 @@ class InlineParser {
         const run = this.run(j, c, to);
         // A single marker closes only on a single marker: `**` inside `*…*` is a nested bold.
         // Strikethrough is exactly `~~`: a longer `~` run is text, as in Shamwari's parser.
-        if (
-          (c === "~" ? run === n : run >= n && (n > 1 || run === 1))
-        ) {
+        if (c === "~" ? run === n : run >= n && (n > 1 || run === 1)) {
           // The closer: `n` markers, not after whitespace, not before a word for `_`.
           const at = run === n ? j : j + run - n;
           const before = s[at - 1];
@@ -589,7 +587,10 @@ class InlineParser {
           continue;
         }
       }
-      if ((ch === "*" || ch === "_" || ch === "~") && depth < MAX_INLINE_DEPTH) {
+      if (
+        (ch === "*" || ch === "_" || ch === "~") &&
+        depth < MAX_INLINE_DEPTH
+      ) {
         const run = this.run(i, ch, to);
         const opens =
           (ch !== "~" || run === 2) &&
