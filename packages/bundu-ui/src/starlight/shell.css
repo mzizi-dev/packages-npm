@@ -29,29 +29,10 @@
   --mzizi-target-lg: 3.0625rem; /* 49px */
   --mzizi-focus: var(--focusRing-width, 2px) solid var(--sl-color-accent);
   --mzizi-focus-offset: var(--focusRing-offset, 2px);
-
-  /* The seven minerals, equal sevenths. */
-  --mzizi-strip: linear-gradient(
-    to right,
-    var(--color-cobalt) 0 14.2857%,
-    var(--color-tanzanite) 14.2857% 28.5714%,
-    var(--color-malachite) 28.5714% 42.8571%,
-    var(--color-gold) 42.8571% 57.1428%,
-    var(--color-terracotta) 57.1428% 71.4285%,
-    var(--color-sodalite) 71.4285% 85.7142%,
-    var(--color-copper) 85.7142% 100%
-  );
 }
 
-.mzizi-strip {
-  display: block;
-  inline-size: 100%;
-  block-size: 4px;
-  background: var(--mzizi-strip);
-}
-.mzizi-strip--footer {
-  block-size: 3px;
-}
+/* The mineral strip is the registry's site/mineral-strip, mounted once by
+   PageFrame.astro as a vertical bar down the left edge of the page. */
 
 /* ── Header ──────────────────────────────────────────────────────────────── */
 
@@ -384,12 +365,6 @@
 
 /* ── Sidebar ─────────────────────────────────────────────────────────────── */
 
-/* The strip runs edge to edge across the top of the pane. */
-.mzizi-sidebar .mzizi-strip {
-  margin-block-start: -1rem;
-  margin-inline: calc(-1 * var(--sl-sidebar-pad-x));
-  inline-size: calc(100% + 2 * var(--sl-sidebar-pad-x));
-}
 .mzizi-sidebar__brand {
   padding: var(--mzizi-gap) var(--mzizi-inset);
 }
