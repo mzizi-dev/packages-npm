@@ -1,7 +1,7 @@
 {
   "name": "@bundu/ui",
-  "version": "0.17.0",
-  "description": "The marketing UI kit for the Bundu Ecosystem — Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro marketing components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a grouped, collapsible sidebar, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them) the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), and shadcn CVA + cn() React primitives. Generated from canon — nothing in it is hand-copied.",
+  "version": "1.5.0",
+  "description": "The shared UI components of the Bundu Ecosystem, for its websites, consoles and apps: Nyuchi's implementation of the Mzizi design system. All 21 Mzizi colour families (7 minerals, 7 heritage, 7 experimental) under one --color-* namespace, the nine-step surface ladder, the connectivity status trio, a Tailwind v4 @theme entrypoint and the v3 preset, brand overlays for bundu/nyuchi/mukoko/shamwari/mzizi, machine-readable tokens.json for Expo and Satori, plus Astro website components, pure Astro app patterns for consoles with no framework and no client JavaScript (full-width app shell with a header, a grouped, collapsible sidebar and a phone menu, workspace switcher, command palette, top bar, toolbar, stat tiles, empty states, data table, filters, pagination, detail panel, forms, states, toast, stat tile, bar chart, and the primitives under them), the Discover Standard's pure Astro components for public discover and browse pages (shell, meta, hero, search, category chips, sections, result grid, one card with article, event, circle and place variants, load more, open in Mukoko, and the detail pattern: detail hero, breadcrumb, meta list, actions and related rail), and shadcn CVA + cn() React primitives. Generated from canon — nothing in it is hand-copied.",
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
@@ -45,6 +45,7 @@
     "./Icon.astro": "./src/Icon.astro",
     "./SocialIcon.astro": "./src/SocialIcon.astro",
     "./Breadcrumb.astro": "./src/Breadcrumb.astro",
+    "./HeadMeta.astro": "./src/HeadMeta.astro",
     "./SegmentedControl.astro": "./src/SegmentedControl.astro",
     "./NativeSelect.astro": "./src/NativeSelect.astro",
     "./Toaster.astro": "./src/Toaster.astro",
@@ -82,6 +83,27 @@
       "import": "./dist/safe-area.js",
       "default": "./dist/safe-area.js"
     },
+    "./seo": {
+      "types": "./dist/seo.d.ts",
+      "import": "./dist/seo.js",
+      "default": "./dist/seo.js"
+    },
+    "./reading-time": {
+      "types": "./dist/reading-time.d.ts",
+      "import": "./dist/reading-time.js",
+      "default": "./dist/reading-time.js"
+    },
+    "./DeviceCode.astro": "./src/DeviceCode.astro",
+    "./device-code-format": {
+      "types": "./dist/device-code-format.d.ts",
+      "import": "./dist/device-code-format.js",
+      "default": "./dist/device-code-format.js"
+    },
+    "./qr-code": {
+      "types": "./dist/qr-code.d.ts",
+      "import": "./dist/qr-code.js",
+      "default": "./dist/qr-code.js"
+    },
     "./MarkdownRenderer.astro": "./src/MarkdownRenderer.astro",
     "./markdown-parse": {
       "types": "./dist/markdown-parse.d.ts",
@@ -89,8 +111,17 @@
       "default": "./dist/markdown-parse.js"
     },
     "./app/AppShell.astro": "./src/app/AppShell.astro",
+    "./app/BottomNav.astro": "./src/app/BottomNav.astro",
+    "./app/Header.astro": "./src/app/Header.astro",
+    "./app/UpdatePrompt.astro": "./src/app/UpdatePrompt.astro",
     "./app/SideNav.astro": "./src/app/SideNav.astro",
     "./app/AccountMenu.astro": "./src/app/AccountMenu.astro",
+    "./app/AccountPanel.astro": "./src/app/AccountPanel.astro",
+    "./app/ProfilePage.astro": "./src/app/ProfilePage.astro",
+    "./app/ProfileCard.astro": "./src/app/ProfileCard.astro",
+    "./app/ProfileTabs.astro": "./src/app/ProfileTabs.astro",
+    "./app/SettingsGroup.astro": "./src/app/SettingsGroup.astro",
+    "./app/SettingsRow.astro": "./src/app/SettingsRow.astro",
     "./app/PageHeader.astro": "./src/app/PageHeader.astro",
     "./app/DataTable.astro": "./src/app/DataTable.astro",
     "./app/FilterBar.astro": "./src/app/FilterBar.astro",
@@ -99,6 +130,7 @@
     "./app/FormLayout.astro": "./src/app/FormLayout.astro",
     "./app/FormField.astro": "./src/app/FormField.astro",
     "./app/StateMessage.astro": "./src/app/StateMessage.astro",
+    "./app/TabNav.astro": "./src/app/TabNav.astro",
     "./app/Toast.astro": "./src/app/Toast.astro",
     "./app/Button.astro": "./src/app/Button.astro",
     "./app/Badge.astro": "./src/app/Badge.astro",
@@ -181,6 +213,10 @@
     "./styles/color-scheme.css": "./styles/color-scheme.css",
     "./styles/globals.css": "./styles/globals.css",
     "./styles/density.css": "./styles/density.css",
+    "./styles/pattern/floor.css": "./styles/pattern/floor.css",
+    "./styles/pattern/mzizi-shell.css": "./styles/pattern/mzizi-shell.css",
+    "./styles/pattern/mzizi-profile.css": "./styles/pattern/mzizi-profile.css",
+    "./styles/pattern/mzizi-theme.css": "./styles/pattern/mzizi-theme.css",
     "./styles/brand-bundu.css": "./styles/brand-bundu.css",
     "./styles/brand-nyuchi.css": "./styles/brand-nyuchi.css",
     "./styles/brand-mukoko.css": "./styles/brand-mukoko.css",
@@ -259,10 +295,10 @@
     "starlight"
   ],
   "devDependencies": {
-    "astro": ">=7.4.13",
+    "astro": ">=7.5.1",
     "css-select": ">=7.0.0",
     "domhandler": ">=6.0.1",
-    "domutils": ">=4.0.2",
+    "domutils": ">=4.1.2",
     "htmlparser2": ">=12.0.0",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3"

@@ -1,6 +1,6 @@
 # @bundu/ui
 
-> The marketing UI kit for the Bundu ecosystem — editorial Astro building blocks plus shadcn-style React primitives on the Mzizi tokens (all 21 colour families).
+> The shared UI components of the Bundu ecosystem, for its websites, consoles and apps: Astro page parts, an app shell with a header and menus, and React primitives, on the Mzizi tokens (all 21 colour families).
 
 [![npm](https://img.shields.io/npm/v/%40bundu%2Fui?style=flat-square&logo=npm)](https://www.npmjs.com/package/@bundu/ui)
 [![Lint](https://img.shields.io/github/actions/workflow/status/mzizi-dev/packages-npm/lint.yml?branch=main&label=lint&style=flat-square)](https://github.com/mzizi-dev/packages-npm/actions/workflows/lint.yml)
@@ -12,12 +12,13 @@
 
 ## What it is
 
-The shared component layer behind the marketing sites (bundu, nyuchi, mukoko).
+The shared component layer for the Bundu ecosystem's websites (bundu, nyuchi, mukoko),
+and for its consoles and apps.
 It is Nyuchi's implementation of the [Mzizi](https://mzizi.dev) design
 system — an open-architecture project of the Bundu Foundation, operated and
 developed by Nyuchi. This package is not Mzizi itself.
 
-- **Astro marketing components** — `Hero`, `Section`, `SectionHeader`, `Container`,
+- **Astro website components** — `Hero`, `Section`, `SectionHeader`, `Container`,
   `MineralStrip`, `Icon`, `SocialIcon`, and `Breadcrumb` (emits valid schema.org
   `BreadcrumbList` JSON-LD for Google rich results).
 - **Astro form and media components** — `SegmentedControl` (native radios),
@@ -131,6 +132,20 @@ and the components' classes resolve with no preset. Tailwind imports `tokens.css
 even though both files reference it. The Astro components render the React primitives
 (for example `Hero`'s buttons), so an Astro site also needs `@astrojs/react`. With no
 `client:*` directive they render to static HTML and ship no JavaScript.
+
+**Fonts.** The styles name Noto Sans (text), Noto Serif (headings) and JetBrains Mono (code),
+but the package ships no font files. An app that loads none shows the device's own fonts.
+Load them once in the page's `<head>`, from Google Fonts or from your own server:
+
+```html
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+/>
+```
+
+The Starlight theme (`@bundu/ui/starlight`) already loads them.
 
 **The Bundu floor and density.** `globals.css` imports `styles/density.css`, generated from
 the registry: body text 17px, captions 14px, a 49px hit region on every control (a control may
@@ -271,7 +286,8 @@ See [BUILDING.md](https://github.com/mzizi-dev/packages-npm/blob/main/packages/b
 
 Server-rendered building blocks for signed-in apps and consoles, under
 `@bundu/ui/app/*`. They are **pure Astro**: no React (or any framework) under
-them and no client JavaScript, as the Mzizi doctrine has it for Astro. Filters
+them and no client JavaScript, as the Mzizi doctrine has it for Astro
+(`UpdatePrompt` is an exception). Filters
 are GET forms, paging is links, menus are `<details>`, and a toast is dismissed
 with a label for a hidden checkbox. Every colour is a token, so light and dark
 follow `tokens.css` / `color-scheme.css`. The class recipes are shared with the
@@ -353,6 +369,16 @@ console rather than roomy like a marketing page.
 | Component                                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `AppShell.astro`                             | The whole viewport: a fixed 16.25rem sidebar (`workspace`, `search`, `nav` slots, a collapse toggle at the bottom) and a main column filling the rest (a thin top bar with `brand`, `actions`, `account`; the page; `footerLinks` / `footer`). No centred page container. Collapses to a 3.5rem icon rail (a real checkbox; `collapsed` and `persist` keep it across pages). Below 64rem the sidebar is an off-canvas drawer: the same element as a Popover API popover, so Escape and a click outside close it. `overlay` slot for a `CommandPalette` |
+| `Header.astro`                               | The header every product opens with: the strip, the button that opens or collapses the sidebar, the mark and name, the product's sections, and an icon group that always holds search, the product's own action and profile (with its unread mark). Goes in `AppShell`'s `header` slot, in place of the top bar                                                                                                                                                                                                                                        |
+| `BottomNav.astro`                            | The floating menu at the foot of a phone or tablet page: up to four places in a pill, and a fifth as its own round button to the right. Goes in `AppShell`'s `overlay` slot; hidden from `lg` unless `hideFrom` says otherwise. An item's own `current` marks it, for a page whose server fills that in                                                                                                                                                                                                                                                |
+| `UpdatePrompt.astro`                         | Says that a new version is ready, with Update and Later. `size="compact"` is a one-row badge just above the phone menu. The page decides when: it sends `update-prompt:show` and hears `update-prompt:update` or `update-prompt:dismiss`                                                                                                                                                                                                                                                                                                               |
+| `AccountPanel.astro`                         | Who is signed in, a slot for account actions, and a sign-out POST form, in a panel that the `Header`'s profile icon opens (`icons.profile.popovertarget`). Goes in `AppShell`'s `overlay` slot. `AccountMenu` is the same with a button of its own, for a page with no `Header`                                                                                                                                                                                                                                                                        |
+| `TabNav.astro`                               | The views of one page as links, with a count where it helps. It finds the view shown from the page's address, query included; `current` overrides it                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `ProfilePage.astro`                          | A person's own Profile or Settings page inside `AppShell`: the `card` slot, the tab bar as links, then what the open tab holds. `section` shows one opened row in its place, with a way back                                                                                                                                                                                                                                                                                                                                                           |
+| `ProfileCard.astro`                          | The top of that page: hexagons or the person's cover, photo or initials, name, one line and email. `view="settings"` is the shorter one. `photoHref` and `nameHref` draw the camera and the pencil; `signIn` and `failed` say so in words                                                                                                                                                                                                                                                                                                              |
+| `ProfileTabs.astro`                          | The tab bar and page of `ProfilePage` on their own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `SettingsGroup.astro`                        | A small title, a line about it, and a card for `SettingsRow` parts (`rows`) or a form                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `SettingsRow.astro`                          | One setting: label, what it is set to, and a `note` that says why it cannot be changed; `href` makes the whole row a link, otherwise the slot holds its control                                                                                                                                                                                                                                                                                                                                                                                        |
 | `SideNav.astro`                              | `groups` under quiet labels (or 0.3's flat `items`), an icon per item, `badge` ("New"), nested items under a chevron disclosure (open when a child is current), the current item filled with a gold indicator. **Label only**: an item's `description` is a tooltip on hover and keyboard focus and its `aria-describedby`; in the collapsed rail the tooltip shows the label too                                                                                                                                                                      |
 | `WorkspaceSwitcher.astro`                    | The product mark (`mark` slot) over the current workspace; a `<details>` list of workspaces and links, or a plain link home when there is nothing to switch to                                                                                                                                                                                                                                                                                                                                                                                         |
 | `QuickSearch.astro` + `CommandPalette.astro` | The sidebar's search button with its ⌘K hint opens the palette (`popovertarget`): every nav item, grouped, as links, and with `action` a GET search form for the server                                                                                                                                                                                                                                                                                                                                                                                |
@@ -415,6 +441,109 @@ const groups = groupNav(
 </AppShell>
 ```
 
+With the header and phone menu the other products have:
+
+```astro
+---
+import AccountPanel from "@bundu/ui/app/AccountPanel.astro";
+import AppShell from "@bundu/ui/app/AppShell.astro";
+import BottomNav from "@bundu/ui/app/BottomNav.astro";
+import Header from "@bundu/ui/app/Header.astro";
+import SideNav from "@bundu/ui/app/SideNav.astro";
+import TabNav from "@bundu/ui/app/TabNav.astro";
+
+const items = [
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/people", label: "People", icon: "users" },
+];
+const icons = {
+  search: { href: "/search" },
+  action: { icon: "plus", label: "New project", href: "/new" },
+  profile: { popovertarget: "account-panel", unread: 3 },
+};
+const collapsed = Astro.cookies.get("sidebar")?.value === "collapsed";
+---
+
+<AppShell persist="sidebar">
+  <Header slot="header" brand="nyuchi" appName="Nyuchi Console" icons={icons} collapsed={collapsed} />
+  <SideNav slot="nav" items={items} />
+  <h1>People</h1>
+  <TabNav
+    label="People"
+    tabs={[
+      { label: "Everyone", href: "/people" },
+      { label: "Invited", href: "/people?view=invited", count: 3 },
+    ]}
+  />
+  <Fragment slot="overlay">
+    <BottomNav items={items} />
+    <AccountPanel name="Tendai Moyo" email="tendai@example.com" signOutAction="/auth/logout">
+      <a href="/settings">Settings</a>
+    </AccountPanel>
+  </Fragment>
+</AppShell>
+```
+
+`globals.css` carries their look (`styles/pattern/mzizi-shell.css`). A site that does not load
+`globals.css` imports that file itself, outside any cascade layer. With a `Header`, `collapsed`
+goes to the header, which draws the toggle.
+
+A nav item with `exact: true` is the current one on its own page only: give it to a home such as
+`/dashboard` that every other address starts with.
+
+### A new version is ready
+
+`UpdatePrompt` has a script of its own. It draws the prompt and says which
+button was pressed. When to look for a new version, and what "Update" does, are the site's.
+
+```astro
+---
+import UpdatePrompt from "@bundu/ui/app/UpdatePrompt.astro";
+---
+
+<UpdatePrompt id="site-update" size="compact" />
+<script>
+  const prompt = document.getElementById("site-update");
+  // When the site finds a newer version:
+  prompt?.dispatchEvent(new CustomEvent("update-prompt:show", { detail: { version: "2.4.0" } }));
+  prompt?.addEventListener("update-prompt:update", () => location.reload());
+</script>
+```
+
+Its script is a file of its own only when Vite does not inline it. A site whose
+Content-Security-Policy allows no inline script sets `vite.build.assetsInlineLimit` to `0`.
+
+### Profile and Settings pages
+
+The same two pages as in the Mukoko apps, with no script. Their look is a file of its own, so
+only these pages load it. Import it after `globals.css`.
+
+```astro
+---
+import "@bundu/ui/styles/pattern/mzizi-profile.css";
+import ProfileCard from "@bundu/ui/app/ProfileCard.astro";
+import ProfilePage from "@bundu/ui/app/ProfilePage.astro";
+import SettingsGroup from "@bundu/ui/app/SettingsGroup.astro";
+import SettingsRow from "@bundu/ui/app/SettingsRow.astro";
+---
+
+<ProfilePage
+  label="Settings"
+  tabs={[
+    { label: "General", href: "/settings" },
+    { label: "Privacy", href: "/settings?tab=privacy" },
+  ]}
+>
+  <ProfileCard slot="card" view="settings" name="Tendai Moyo" switchHref="/profile" />
+  <SettingsGroup title="Email" rows>
+    <SettingsRow label="Address" description="tendai@example.com" note="Set by your team" />
+    <SettingsRow label="Delete your account" href="/settings/delete" tone="danger" />
+  </SettingsGroup>
+</ProfilePage>
+```
+
+The site draws only the open tab's groups: read the tab from the address.
+
 ## Discover patterns (the Mzizi Discover Standard)
 
 One design for every public discover and browse page in the Mukoko family:
@@ -446,8 +575,8 @@ import ResultGrid from "@bundu/ui/discover/ResultGrid.astro";
 import DiscoverCard from "@bundu/ui/discover/DiscoverCard.astro";
 import LoadMore from "@bundu/ui/discover/LoadMore.astro";
 ---
-<DiscoverShell homeLabel="mukoko circles, home" nav={[{ label: "All circles", href: "/circles" }]}>
-  <span slot="brand">mukoko circles</span>
+<DiscoverShell homeLabel="Mukoko Circles, home" nav={[{ label: "All circles", href: "/circles" }]}>
+  <span slot="brand">Mukoko Circles</span>
   <DiscoverHero size="home" eyebrow="Mukoko Circles" title="Find your people.">
     <DiscoverSearch slot="search" label="Search circles" />
   </DiscoverHero>

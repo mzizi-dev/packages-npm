@@ -18,6 +18,11 @@
  *   node scripts/sync-registry.mjs            write every mapped file  (pnpm registry:sync)
  *   node scripts/sync-registry.mjs --check    write nothing; fail on drift (pnpm registry:check)
  *   ... --from <dir>                          read a local registry checkout instead of GitHub
+ *                                             (--tokens-from, --identity-from: for those refs only)
+ *
+ * @bundu/identity is not mapped either: scripts/registry-identity.mjs lists its
+ * files, and it has its own commit (`identityRef`), so it can move without a
+ * coordinated major of @bundu/ui.
  *
  * `styles/density.css` is not mapped: it is derived from the registry's
  * n1-tokens/mzizi-tokens-globals.css by scripts/registry-density.mjs.
@@ -35,17 +40,25 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { safeRef } from "./contract-paths.mjs";
 import { densityCss } from "./registry-density.mjs";
+import {
+  IDENTITY_SOURCES,
+  IDENTITY_STYLES,
+  toIdentity,
+  withBunduUi,
+} from "./registry-identity.mjs";
 import { toPackage } from "./registry-imports.mjs";
+import { fetchRetry } from "./fetch-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACKAGES = {
   "bundu-ui": join(ROOT, "packages/bundu-ui"),
   "bundu-server": join(ROOT, "packages/bundu-server"),
+  "bundu-identity": join(ROOT, "packages/bundu-identity"),
 };
 /** Registry files that are not components but ship with @bundu/ui. */
 const EXTRA = [
@@ -53,6 +66,33 @@ const EXTRA = [
     registry: "contracts/runner.ts",
     package: "bundu-ui",
     path: "test/contract-runner.ts",
+  },
+  // The button's look and floor. Since mzizi-registry#708 Button.astro sets
+  // no class: these two stylesheets draw it from its data attributes.
+  // styles/globals.css imports them into the components layer.
+  {
+    registry: "styles/pattern/floor.css",
+    package: "bundu-ui",
+    path: "styles/pattern/floor.css",
+  },
+  {
+    registry: "styles/pattern/mzizi-theme.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-theme.css",
+  },
+  // The look of app/Header.astro, app/BottomNav.astro and AppShell's sidebar beside them.
+  // styles/globals.css imports it outside the layers: it wins over AppShell's utilities.
+  {
+    registry: "styles/pattern/mzizi-shell.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-shell.css",
+  },
+  // The look of app/ProfilePage.astro and its parts. Only a site's Profile and Settings
+  // pages need it, so a site imports it there: globals.css does not.
+  {
+    registry: "styles/pattern/mzizi-profile.css",
+    package: "bundu-ui",
+    path: "styles/pattern/mzizi-profile.css",
   },
 ];
 
@@ -63,6 +103,9 @@ const from = fromIdx === -1 ? null : resolve(args[fromIdx + 1] ?? "");
 const tokensFromIdx = args.indexOf("--tokens-from");
 const tokensFrom =
   tokensFromIdx === -1 ? null : resolve(args[tokensFromIdx + 1] ?? "");
+const identityFromIdx = args.indexOf("--identity-from");
+const identityFrom =
+  identityFromIdx === -1 ? null : resolve(args[identityFromIdx + 1] ?? "");
 const map = JSON.parse(
   readFileSync(join(ROOT, "scripts/registry-map.json"), "utf8"),
 );
@@ -77,6 +120,9 @@ const ref = safeRef(pin.ref);
  */
 const tokensRef = safeRef(pin.tokensRef ?? pin.ref);
 
+/** The commit @bundu/identity comes from, apart from `ref` for the same reason. */
+const identityRef = safeRef(pin.identityRef ?? pin.ref);
+
 /** A file from the registry, at a pinned ref (or the local checkout). */
 async function read(path, binary = false, at = ref, localDir = from) {
   if (localDir) {
@@ -84,7 +130,7 @@ async function read(path, binary = false, at = ref, localDir = from) {
     return binary ? buf : buf.toString("utf8");
   }
   const url = `https://raw.githubusercontent.com/mzizi-dev/mzizi-registry/${at}/${path}`;
-  const res = await fetch(url);
+  const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return binary ? Buffer.from(await res.arrayBuffer()) : res.text();
 }
@@ -135,15 +181,49 @@ outputs.push({
   ),
 });
 
+for (const path of IDENTITY_SOURCES) {
+  const source = await read(
+    `components/registry/${path}`,
+    false,
+    identityRef,
+    identityFrom ?? from,
+  );
+  outputs.push({
+    file: dest("bundu-identity", `src/registry/${basename(path)}`),
+    body: toIdentity(source, path),
+    at: identityRef,
+  });
+}
+for (const name of IDENTITY_STYLES) {
+  const body = await read(
+    `styles/pattern/${name}`,
+    false,
+    identityRef,
+    identityFrom ?? from,
+  );
+  outputs.push({
+    file: dest("bundu-identity", `styles/${name}`),
+    body,
+    at: identityRef,
+  });
+  if (name === "tokens.css") {
+    outputs.push({
+      file: dest("bundu-identity", "styles/with-bundu-ui.css"),
+      body: withBunduUi(body),
+      at: identityRef,
+    });
+  }
+}
+
 let drift = 0;
-for (const { file, body } of outputs) {
+for (const { file, body, at = ref } of outputs) {
   const current = existsSync(file) ? readFileSync(file) : null;
   const want = Buffer.isBuffer(body) ? body : Buffer.from(body, "utf8");
   if (current && current.equals(want)) continue;
   const rel = relative(ROOT, file);
   if (check) {
     console.error(
-      `drift: ${rel} differs from mzizi-registry at ${ref.slice(0, 12)}`,
+      `drift: ${rel} differs from mzizi-registry at ${at.slice(0, 12)}`,
     );
     drift += 1;
   } else {

@@ -145,8 +145,8 @@
     {
       "part": "see all",
       "select": "a",
-      "fine": 32,
-      "coarse": 49
+      "fine": 33,
+      "coarse": 42
     }
   ],
   "theming": {

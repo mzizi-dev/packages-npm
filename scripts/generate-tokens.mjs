@@ -51,10 +51,6 @@ const LOCAL = {
   cardLight: "#ffffff",
   // Ink used on a saturated fill (primary / destructive) in dark mode.
   onBrightDark: "#1a1917",
-  // Secondary/muted foreground. Canon `neutral` (#55514B/#A09C93) is close
-  // but not identical; changing it was not in scope for this pass. See
-  // RESIDUAL-DRIFT in the PR body.
-  mutedForeground: { light: "#5d5c57", dark: "#a8a6a0" },
   // Canon `container` dark is #1E1D1A; @bundu/ui has shipped #2a2927 (equal to
   // `border` dark) since 0.1.0. Only the LIGHT value was in scope for this
   // pass. See RESIDUAL-DRIFT in the PR body.
@@ -159,8 +155,14 @@ function buildModel(canon) {
   const FOLLOWS_BRAND = /^(app-accent|sidebar)/;
   const roles = (canon.roles ?? []).filter((r) => !FOLLOWS_BRAND.test(r.name));
 
+  // Muted text is the registry's secondary text colour, which clears 7:1 on
+  // every surface a page draws it on, in both themes.
+  const textSecondary = roles.find((r) => r.cssVar === "--text-secondary");
+  if (!textSecondary) throw new Error("canon has no --text-secondary role");
+
   return {
     canon,
+    textSecondary,
     bg,
     sem,
     minerals,
@@ -390,8 +392,8 @@ function declarations(m) {
   push(
     "semantic",
     "--muted-foreground",
-    lit(LOCAL.mutedForeground.light),
-    lit(LOCAL.mutedForeground.dark),
+    lit(m.textSecondary.light),
+    lit(m.textSecondary.dark),
   );
 
   push(
@@ -503,6 +505,18 @@ function scalars(m) {
     { name: "--radius-xl", value: r.xl },
     { name: "--radius-2xl", value: r["2xl"] },
     { name: "--radius-full", value: r.full },
+    {
+      heading:
+        "Read by styles/pattern/mzizi-profile.css: its band of hexagons keeps the light minerals in both themes.",
+    },
+    {
+      name: "--font-family-serif",
+      value: '"Noto Serif", ui-serif, Georgia, serif',
+    },
+    ...m.minerals.map((x) => ({
+      name: `--mineral-${x.name}-light`,
+      value: norm(x.light),
+    })),
   ];
 }
 
@@ -788,7 +802,14 @@ function emitThemeCss(pkg, m) {
   };
   for (const [name, value] of Object.entries(SCALE.fontSize)) {
     const [size, opts = {}] = Array.isArray(value) ? value : [value];
-    push(`  --text-${name}: ${size};`);
+    const line = `  --text-${name}: ${size};`;
+    // The website headings read var(--fs-site-*, today's size); wrap a line the formatter would wrap (80 columns).
+    const fallback = /^var\((--[\w-]+), (.+)\)$/.exec(size);
+    if (line.length > 80 && fallback)
+      push(
+        `  --text-${name}: var(\n    ${fallback[1]},\n    ${fallback[2]}\n  );`,
+      );
+    else push(line);
     for (const [k, v] of Object.entries(opts)) {
       if (!cssProp[k])
         throw new Error(`fontSize.${name}: unsupported option ${k}`);

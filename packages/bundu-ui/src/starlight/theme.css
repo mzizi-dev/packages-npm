@@ -102,10 +102,12 @@
   font-family: var(--mzizi-font-serif);
 }
 
-/* Wordmarks are always lowercase: an ecosystem brand decision. */
+/* Wordmarks take an initial capital (Nyuchi, Mukoko, Mzizi: the owner's
+   ruling of 2026-11-23, mzizi-registry#752), so the site title shows as the
+   site writes it. */
 .site-title {
   font-variant-caps: normal;
-  text-transform: lowercase;
+  text-transform: none;
 }
 
 /* Design-system radii on the surfaces Starlight rounds. */

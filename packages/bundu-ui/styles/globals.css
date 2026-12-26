@@ -7,8 +7,29 @@
    touch (24px on a desktop), and the size roles (`h-control`, `h-field`, ...).
    Generated from the registry; see density.css. The `.btn-*` classes are also
    used on links, which the `hit-area` overlay does not cover, so they are drawn
-   at the 45px floor on every device (`h-touch-min`). */
+   at the control height (`h-control`: 49px on touch, 36px on a desktop), which
+   is never under the hit region. Not `h-touch-min`: that is the hit-region
+   floor, which the desktop layer lowers to 24px, so a pill drawn at it
+   collapsed on a desktop (mzizi-registry#829). */
 @import "./density.css";
+/* The Mzizi button (mzizi-registry#708): Button.astro carries data attributes
+   only, and these two draw it. floor.css is the hit region, focus and reduced
+   motion; mzizi-theme.css is the look. Both are synced from the registry and
+   read tokens only. They sit in the components layer so a utility class
+   passed to the button still wins. */
+@import "./pattern/floor.css" layer(components);
+@import "./pattern/mzizi-theme.css" layer(components);
+
+/* The header, the phone menu and AppShell's sidebar beside them. In no layer, so
+   that it wins over the utility classes AppShell carries. */
+@import "./pattern/mzizi-shell.css";
+
+/* The pill radius the button theme reads. The registry defines it in its own
+   tokens.css, which this package does not load (its values would override
+   the brand overlays). */
+:root {
+  --r-full: 9999px;
+}
 
 @layer base {
   html {
@@ -73,9 +94,10 @@
            transition-colors hover:decoration-foreground;
   }
 
-  /* Pill buttons — design system mandate */
+  /* Pill buttons — design system mandate. Height, inset and icon gap are the
+     control layer tokens, the same as Button.astro's default size. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            bg-primary text-primary-foreground font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:opacity-90
@@ -84,7 +106,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            bg-foreground text-background font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:opacity-90
@@ -93,7 +115,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            border border-foreground text-foreground font-medium rounded-full
            transition-all duration-200 ease-soft
            hover:bg-foreground hover:text-background
@@ -102,7 +124,7 @@
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 h-touch-min
+    @apply inline-flex items-center justify-center gap-control-gap px-control-x h-control
            text-foreground font-medium rounded-full
            transition-colors duration-200 ease-soft
            hover:bg-muted
@@ -281,6 +303,23 @@
    to the floor here. Remove when the registry's Kweli address link is 45px. */
 a[data-slot="address-selector-add"] {
   min-height: var(--target-floor);
+}
+
+/* The .btn-* pills are drawn at the control height, 42px on touch (owner 2026-12-22,
+   mzizi-registry#842), under the 45px floor on purpose. They are usually links, which the
+   registry's hit-area rule (button, [data-slot="button"], .hit-area) does not reach, so the
+   same transparent pseudo-element grows their hit region to --target-floor here. */
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost) {
+  position: relative;
+}
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--target-floor));
+  height: max(100%, var(--target-floor));
+  transform: translate(-50%, -50%);
 }
 
 /* Hand-written, not from the registry. DiscoverBreadcrumb's links and current-page

@@ -2,13 +2,13 @@
 
 All notable changes to the packages in this repository are recorded here:
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`packages/bundu-ui`) and
-[`@nyuchi/ui`](https://www.npmjs.com/package/@nyuchi/ui) (`packages/ui`) and
-[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`).
-Each entry names the package it applies to.
+[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`) and
+[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`).
+Each entry names the package it applies to. Older entries also name `@nyuchi/ui`, retired on 2026-10-24.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both
-packages follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While they
-are below 1.0.0, a minor release may carry breaking changes; each one is marked
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and all
+follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While a package
+is below 1.0.0, a minor release may carry breaking changes; each one is marked
 **Breaking** below.
 
 Entries before 0.2.0 were backfilled on 2026-09-30 from the git history, the tags and
@@ -21,24 +21,283 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
-### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-13, #170)
+### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-26, #170)
 
 `@bundu/ui/starlight` now mounts the registry's `MineralStrip` once, in `PageFrame`: a 6px vertical bar of the seven minerals fixed to the left edge of the page, as on bundu.org and every other Bundu site. The horizontal strips across the top of the sidebar and the top of the footer are gone, with the `.mzizi-strip` and `.mzizi-strip--footer` classes and the `--mzizi-strip` custom property. A site that styled those names itself has nothing to style now. Starlight docs sites (docs.bundu.org, docs.nyuchi.com) change look on their next `@bundu/ui` update; nothing else changes.
+
+### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
+
+- (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.
+  The version stays 0.1.0, which has not been on npm.
+
+### Changed — `@bundu/identity` follows registry 4.65.0 before its first release (2026-12-25, mzizi-registry#866)
+
+- (@bundu/identity) `identityRef` moves from `4b1a25d` (4.61.0) to `a4cc8f8` (4.65.0). The open tab, the "saved" line and
+  the way back are at least 4.5:1 in every brand, and the sheet draws the settings groups and rows. `MINERAL_HEXAGONS`,
+  the shape of the profile's band, is one of the rules now. The version stays 0.1.0, which has not been on npm.
+- (repository) `tokensRef` moves to the same commit. No value in `styles/density.css` changes, so `@bundu/ui` keeps its
+  version.
+
+### Fixed (repository): the scripts that read the registry try again on a 5xx
+
+- `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
+  red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
+
+## [@bundu/ui 1.5.0] - 2026-12-26
+
+Built from mzizi-registry@2e7ba20 (4.68.0). Nothing is removed and no import changes. A site that uses `ProfilePage` or
+`UpdatePrompt` sees a little more room in them.
+
+### Fixed — Profile, Settings and the update prompt keep the spacing floor (@bundu/ui, 2026-12-26, mzizi-registry#896)
+
+- `styles/pattern/mzizi-profile.css`: the titles and descriptions of a group or an open section start 14px in, in line
+  with the words in the cards under them. A row's label and its description are 7px apart, and so are the lines on the
+  profile card. The theme choice has 14px round it.
+- `styles/pattern/mzizi-shell.css`: the update prompt's buttons have at least 14px beside their words.
+- Both sheets pass `mz floor`. A line that is under the floor on purpose, such as a photo over its band, says why.
+
+## [@bundu/ui 1.4.0] - 2026-12-26
+
+Built from mzizi-registry@aa92f08 (4.66.0). Nothing is removed, no import changes, and a site that passes no `current` on an item sees no difference.
+
+### Added — the phone menu takes each item's own current (@bundu/ui, 2026-12-26, mzizi-registry#889)
+
+- `app/BottomNav.astro`: an item may carry `current`, as `DiscoverShell`'s links do. True or `"page"` marks it as the
+  current page, false leaves it unmarked, and any other string is written as it is. A page built once as a shell, whose
+  server fills in the current place, can now use the menu itself. The type is `BottomNavItem`.
+
+## [@bundu/ui 1.3.0] - 2026-12-25
+
+Built from mzizi-registry@a4cc8f8 (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
+menu drawn anew.
+
+### Changed — the phone menu holds four places, and a fifth stands beside it (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/BottomNav.astro`: up to four places in the pill, and a fifth as its own round button to the pill's right, with
+  its icon only and its name kept for a screen reader. The first four items are the pill's, so put the one that can
+  stand alone last.
+- The current place fills its slot, icons are 24px and names 12px.
+- The menu stands on a solid strip in the page's own colour. No page text shows behind it, beside it or between its parts.
+- `AppShell` leaves 6rem plus the safe area clear under a page.
+
+### Added — the update prompt for Astro (@bundu/ui, 2026-12-25, mzizi-registry#859)
+
+- `app/UpdatePrompt.astro` tells people that a new version is ready, as a card or as a one-row badge
+  (`size="compact"`), with the same words and look as the React build. The page opens it with an `update-prompt:show`
+  event, and hears `update-prompt:update` or `update-prompt:dismiss`.
+- It stands above `BottomNav` where the menu is shown.
+- Contract `app/update-prompt` 1.0.0.
+
+## [@bundu/ui 1.2.0] - 2026-12-25
+
+Built from mzizi-registry@05b2af2. Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:
+the open tab's words in `TabNav` are slightly darker in light mode, and lighter in dark mode.
+
+### Added — the Profile and Settings pages (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/ProfilePage.astro`, `app/ProfileCard.astro` and `app/ProfileTabs.astro`: the same two pages as in the Mukoko
+  apps. Tabs are links with their own address, and the camera and the pencil lead to a form, so no script is needed.
+- `app/SettingsGroup.astro` and `app/SettingsRow.astro`: a titled group, and one setting with its value, its control or
+  a page of its own. A row's `note` says in words why a setting cannot be changed.
+- `styles/pattern/mzizi-profile.css` is their look. A site imports it on those pages; `globals.css` does not carry it.
+- `tokens.css` has `--font-family-serif` and seven `--mineral-<name>-light`, which that file reads.
+
+### Fixed — the open tab in Bundu's copper (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `TabNav`: with `brand-bundu.css` the open tab's words were 3.99:1 on the page. They are at least 4.5:1 in every brand.
+
+## [@bundu/ui 1.1.0] - 2026-12-25
+
+Built from mzizi-registry@fac727b. No import changes and none is removed. What a site sees when it updates: buttons, form
+fields and the quick search are pills, where some had 7px corners.
+
+### Added — an account panel and tabs that are links (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/AccountPanel.astro`: who is signed in, the site's own actions and sign-out, in a panel that the `Header`'s
+  profile icon opens. `AccountMenu` draws its own button, so it could not.
+- `app/TabNav.astro`: the views of one page as links, with the look of the Profile and Settings tabs. It finds the view
+  shown from the page's address; `currentView` is that rule as a function.
+- A nav item can be `exact`, for a home such as `/dashboard` that every other address starts with.
+
+### Changed — buttons, `FilterBar` fields and `QuickSearch` are pills (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- They now match `Input` and `Select`, which 1.0.0 made round. Heights and touch targets are the same; a button has a
+  little more room beside its words.
+
+### Fixed — what the Nyuchi Console found in 1.0.0 (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `BottomNav`: five longer names, such as "Developer" and "Licences", were cut short at 320px.
+- `SideNav`, `Header` and `BottomNav`: a link to a part of a page, such as `/#who`, was marked as the current page.
+- `QuickSearch` is named by the words it shows, and keeps that name in the collapsed sidebar.
+
+### Changed (docs): `@bundu/ui` is described as what it is now
+
+- (@bundu/ui) The npm description, README and BUILDING.md no longer call the package "the marketing UI kit": it serves
+  the ecosystem's websites, consoles and apps. BUILDING.md also says that the components are synced from the Mzizi
+  registry; it used to say the package never ships them. npm shows the new text from this version.
+- (repository) The private workspace is named `@bundu/packages` (it was `@nyuchi/packages-ui`), and the README and this
+  file's introduction no longer name the `@nyuchi` packages as current. Nothing imports the workspace name.
+
+## [@bundu/ui 1.0.0] - 2026-12-25
+
+The first major version, approved by the owner on 2026-12-25. Built from mzizi-registry@983c73f. A site stays as it is
+until it moves its `@bundu/ui` range to `^1.0.0`. What it then sees: darker grey text, rounder form fields, and gold
+where a page draws `--brand-accent` without setting its own. `@bundu/server` is unchanged.
+
+### Added — the header, sidebar look and phone menu for Astro (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/Header.astro` and `app/BottomNav.astro`, and a `header` slot on `AppShell` that takes the header in place of the
+  top bar. An `AppShell` with no `header` looks as it did.
+- `BrandMark` draws the Bundu Foundation and Bundu Family marks, and `Icon` has the icons added since 0.23.0.
+
+### Changed — darker grey text (**Breaking**, @bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `--muted-foreground` is the registry's secondary text colour: `#504f4e` (was `#5d5c57`), and `#ccccca` in dark (was
+  `#a8a6a0`). It now clears 7:1 on the page, card and dark muted surfaces. Every site changes a little when it updates.
+- Text fields and selects are fully rounded and a textarea has 17px corners, as in the registry. They had 14px
+  corners. `ref` moves to the registry commit that holds the header, and this came with it.
+
+### Fixed — the README says an app must load the fonts itself (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- `@bundu/ui` names Noto Sans, Noto Serif and JetBrains Mono and ships no font files, which the README did not say. It
+  now does, with the link to add. No code changed.
+
+### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
+  accent of its own; it was tanzanite. A page inside a brand circle (`brand-circles.css`) keeps its own. No version of
+  `@bundu/ui` is released by this: whoever releases the next one checks the products that do not set `--brand-accent`.
+
+## [@bundu/identity 0.1.0] - 2026-12-24
+
+Built from mzizi-registry@a4cc8f8 (4.65.0). `@bundu/ui` and `@bundu/server` are unchanged.
+
+### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
+
+- The profile card (with its signed-out state), the tabs, and the parts inside them: interests, activities, appearance,
+  devices, organizations, addresses, the list of apps and the welcome step. An app that takes them gets the same pages
+  as every other Bundu app, and changes only its colour, its mark and its own tab.
+- `@bundu/identity/rules` holds the rules with no React, so a server gives the same answer as the screens: the one name
+  every app shows, who can see a profile (a child's is never public), and which activities to offer.
+- It holds no sign-in and stores nothing. The app passes a person's details in and is told what they changed.
+- The files come from the registry at a commit of their own, `identityRef` in `scripts/registry-ref.json`.
+
+## [@bundu/ui 0.23.0] - 2026-12-23
+
+### Added — bigger website headings behind `data-mzizi-headings="site"` (@bundu/ui, 2026-12-23, mzizi-registry#838)
+
+- The owner (2026-12-22): "Headings need to be a bit bigger outdoor readable", and on 2026-12-23: "Sites only". A page
+  with `data-mzizi-headings="site"` on `<html>` (or any element) takes the registry's website headings: on a phone
+  display 39, display-sm 35, h1 35, h2 30, h3 27, h4 24, h5 21, h6 17px; from a tablet up display 57, display-sm 48,
+  h1 48, h2 36, h3 30, h4 24, h5 21px. All on the Bundu Order, and none smaller than 0.22.0 drew, so a wordmark set
+  in h4 or h5 keeps its size.
+- `styles/density.css` carries the scope as `--fs-site-*`, and `styles/theme.css` and `tailwind-preset.mjs` read
+  `var(--fs-site-*, …)` before today's sizes. An app without the attribute draws exactly what 0.22.0 drew.
+- Also from the registry: the icon in a button is 17px, and the semantic icon set gains new names.
+- Also from the registry: brand names in the `brand-mark`, `workspace-switcher` and `discover-shell` contract examples
+  take a capital (`Mukoko Circles`, `Nyuchi console`), as does the `DiscoverShell` doc comment.
+
+### Fixed
+
+- **`@bundu/ui`:** the README's Discover example names the brand `Mukoko Circles` (was `mukoko circles`) in its brand slot and home label, as every brand wordmark takes an initial capital (owner, 2026-11-23; mzizi-dev/mzizi-registry#862). The package itself is unchanged.
+
+## [@bundu/ui 0.22.0] - 2026-12-22
+
+The fix was cut as 0.21.1, which the org's versioning policy does not allow on `main` (a release there is the next
+minor), so it ships as 0.22.0. 0.21.1 was never published.
+
+### Fixed — `max-w-xl`, `max-w-2xl` and the other container widths are wide again (@bundu/ui, 2026-12-22, mzizi-registry#838)
+
+- 0.21.0 registered the ladder rungs `xs`, `sm`, `md`, `lg`, `xl` and `2xl` to `6xl` as `--spacing-*`. Tailwind v4 reads
+  `max-w-xl`, `w-md` and the like from `--spacing-*` before `--container-*`, so a `max-w-xl` box drew at 35px and text
+  ran one word to a line. Those rungs stay `--space-*` values and are no longer registered as utilities; `xxs`,
+  `xs-plus`, `sm-plus`, `base`, `base-plus`, `xl-plus`, `2xl-plus`, the page margins and the numeric steps still are.
+  A test keeps `--spacing-xl` out.
+
+## [@bundu/ui 0.21.0] - 2026-12-22
+
+Built from mzizi-registry@9d4d0ae (Bundu Order stages two and three, and the switch fix).
+
+### Changed — the whole spacing ladder and Tailwind's spacing steps on the Bundu Order (@bundu/ui, 2026-12-22, mzizi-registry#838)
+
+- `styles/density.css` now carries the registry's 17-rung ladder, `--space-xxs` to `--space-6xl` (2 to 133px), as
+  `--spacing-*` utilities (`p-base`, `gap-xl-plus`, ...), so a site can read them instead of deriving them. Do not use
+  0.21.0: see 0.22.0.
+- It also carries the registry's named Tailwind steps, so `p-4` is 17px, `p-2` 9px, `p-8` 33px and so on, each on the
+  Order, and `--spacing-control-xl`.
+- The preset's `sm-plus`, `base-plus` and `xl-plus` move from 10, 20 and 40px to the registry's 11, 21 and 42px.
+- Synced components pick up the registry's stage three sizes and the default Switch's 19px track.
+- The canon snapshot and `tokens.json` follow the live canon's smallest radius, 4 to 5px (stage one of the Order).
+
+## [@bundu/ui 0.20.0] - 2026-12-22
+
+Releases `@bundu/ui` 0.20.0, the next minor above 0.19.0, and moves the registry pin (`ref` and `tokensRef`) from `425ae39` to `8b86b52` (mzizi-registry `main`, 22 Dec, with mzizi-registry#837, #840, #842, #845 and #846). It brings the Bundu Order to the control sizes and page margins (mzizi-registry#838).
+
+### Changed — touch controls 42px, fields 45px, large 49px, extra large 56px (@bundu/ui, 2026-12-22, mzizi-registry#842, #845, #846)
+
+The owner (2026-12-22): "49 is lowered to 42 49 is only for hero buttons or CTA" and "42, 45, 49 and 56 these are the variables". On touch `h-control`, `h-control-sm` and `size-control-icon` draw at 42px (were 49), `h-field` at 45px (was 49), `h-control-lg` at 49px (was 56), and the new `h-control-xl` at 56px, which no component uses by default. On a desktop the sizes are 28 / 33 / 36 / 42 / 49 (large was 41). The hit region stays 45px on touch: `styles/density.css`'s hit-area rule now also covers `[data-slot="button"]`, the button variants carry `hit-area`, and `styles/globals.css` gives `.btn-primary`, `.btn-secondary`, `.btn-outline` and `.btn-ghost` the same pseudo-element. `Hero.astro` and `discover/OpenInApp.astro` keep their calls to action at 49px on touch. **Visible:** buttons, inputs and selects on phones are 4 to 7px shorter.
+
+### Added — page-margin tokens 35px and 42px (@bundu/ui, 2026-12-22, mzizi-registry#837)
+
+`styles/density.css` carries `--space-page-x-lg` (35px) and `--space-page-x-xl` (42px) beside `--space-page-x` (17px) and `--space-page-x-wide` (28px), with `px-page-x-lg` and `px-page-x-xl` utilities: the page-margin scale 17 / 28 / 35 / 42 (owner: "Use from 17-42 all option are variables"). `scripts/registry-density.mjs` keeps the two new layers.
+
+### Changed — canon snapshot: Nyuchi's ecosystem link on the www host (@bundu/ui, 2026-12-22)
+
+`snapshot matches live canon` failed because `/v1/brand` now gives `https://www.nyuchi.com` for the Nyuchi pillar. `tokens/canon.snapshot.json` carries that value; no token value changes. Edited to match the parity check's reported value because `api.mzizi.dev` was not reachable from the session that made this release; the next `pnpm canon:fetch` writes the same thing.
+
+### Changed — Mzizi's own icons (@bundu/ui, 2026-12-22, mzizi-registry#840)
+
+`src/icons.ts` follows the registry's icon set: Mzizi's own soft, rounded drawings, with the glyphs that were missing added. `vite.config.ts` leaves the synced file unformatted, like the other registry copies, until the registry wraps one long path line.
+
+## [@bundu/ui 0.19.0] - 2026-12-22
+
+Releases `@bundu/ui` 0.19.0, the next minor above 0.18.0, and moves the registry pin for the components, contracts and the Bundu floor (`ref` and `tokensRef`) from `962b2b1` and `4b488a2` (registry v4.45.0, 19 Nov) to `425ae39` (registry `main`, 22 Dec, with mzizi-registry#830). It fixes desktop layouts that the hit-region token broke (mzizi-registry#829).
+
+### Fixed — button padding and the discover shell's keyboard keys on the layer tokens (@bundu/ui, 2026-12-22, mzizi-registry#830)
+
+`styles/pattern/mzizi-theme.css` (the `Button.astro` look) pads and gaps the button with `--space-control-x`, `--space-control-gap` and their dense steps instead of raw rem (default 17px, sm 12px, lg 17px). `DiscoverShell.astro`'s keyboard-help keys inset with `px-pill-x` (9px) instead of the 17px page edge, which left wide gaps in the footer sentence on verify.mukoko.com. `icons.ts` picks up the soft, rounded box glyphs (mzizi-registry#795).
+
+### Fixed — `.btn-*` pills drawn at the control height on a desktop (@bundu/ui, 2026-12-22, mzizi-registry#829)
+
+`.btn-primary`, `.btn-secondary`, `.btn-outline` and `.btn-ghost` were `h-touch-min`, the hit-region floor, which the desktop density block lowers to 24px. On a desktop they drew about 20 to 24px tall (nyuchi.com's Get started, bundu.org's Subscribe). They are now `h-control` (49px on touch, 36px on a desktop, never under 28px) with the control layer's inset and icon gap (`px-control-x`, `gap-control-gap`), the same as `Button.astro`. A test holds them to 28px or more at the desktop layer.
 
 ### Changed — canon snapshot refreshed to brand v4.0.31 (@bundu/ui, 2026-11-28)
 
 `tokens/canon.snapshot.json` follows the live canon again, so `snapshot matches live canon` passes. The ecosystem copy now writes Mukoko, Nyuchi and Shamwari with a capital and calls Shamwari open-weight AI. The generated `brand-shamwari.css` header comment follows. No token value changes.
 
-## [@bundu/server 0.3.0] - 2026-12-11
+## [@bundu/ui 0.18.0] - 2026-12-12
 
-Releases `@bundu/server` 0.3.0, the next minor above 0.2.0. It adds the
+Releases `@bundu/ui` 0.18.0, the next minor above 0.17.0, and moves the registry pin for the components and contracts from `a64e57f` (registry v4.29.0, 11 Nov) to `962b2b1` (registry `main`, 13 Dec, with mzizi-registry#789 and the wordmark fix in mzizi-registry#793). This is the coordinated pin move that 0.16.0 deferred. It ships the page helpers the Bundu marketing sites need to leave their workspace packages (bundu-labs/marketing#322).
+
+### Added
+
+- `@bundu/ui` `HeadMeta.astro` (contract `site/head-meta`): the canonical link, feed links, title, description, robots, Open Graph, Twitter and article tags, and Organization, WebSite and per-page JSON-LD, with site-wide values in a `brand` prop.
+- `@bundu/ui` `@bundu/ui/seo`: `breadcrumb`, `faqPage` and `articleLd` JSON-LD builders (registry `site-seo`).
+- `@bundu/ui` `@bundu/ui/reading-time`: `countWords` and `readingTimeMinutes` (registry `reading-time`).
+- `@bundu/ui` `DeviceCode.astro`, with `@bundu/ui/device-code-format` and `@bundu/ui/qr-code`. The registry's `ui/device-code` contract already named it as a `@bundu/ui` export, and `contracts:check` brings that contract in at this pin.
+- `@bundu/ui` `styles/pattern/floor.css` and `styles/pattern/mzizi-theme.css`, synced from the registry and imported by `styles/globals.css` into the components layer, plus `--r-full` (9999px), which the button theme reads.
+
+### Fixed
+
+- `@bundu/ui` Wordmarks take an initial capital, following the owner's ruling of 2026-11-23 (mzizi-registry#752). `BrandMark` writes Nyuchi, Mukoko and Kweli and no longer adds a `lowercase` class (synced from mzizi-registry#793, issue mzizi-registry#792), and the Starlight theme shows a site title as the site writes it, so "Nyuchi Events" no longer shows as "nyuchi events" (#168). `BUILDING.md` says the same.
+
+### Changed
+
+- **Breaking** `@bundu/ui` `Button.astro` is now unstyled upstream (mzizi-registry#708): it emits `data-slot`, `data-variant`, `data-size` and `data-state`, and sets no class of its own. The two pattern stylesheets draw the same pill, variants and heights, so a site that imports `styles/globals.css` sees no change; a site that loads only `tokens.css` must also import the pattern stylesheets. `class` is now passed through as-is, not merged with `cn()`.
+- `@bundu/ui` The registry's floor fixes arrive in the components: the literal `pointer-coarse:h-11` and `min-h-11` heights that 0.16.0 listed are replaced by the size roles (`h-control-sm`, `h-control-lg`), and the other synced components and the contract runner follow the registry.
+- (repository) `scripts/sync-registry.mjs` syncs the two pattern stylesheets. `vite.config.ts` leaves them and `device-code-format.ts` and `qr-code.ts` unformatted, because they are held byte for byte.
+
+## [@bundu/server 0.2.0] - 2026-12-14
+
+Releases `@bundu/server` 0.2.0, the next minor above 0.1.0 on npm. It adds the
 shared code the bundu.org, nyuchi.com and mukoko.com sites kept as workspace
 packages in bundu-labs/marketing, so each site can move to its own repo
 (bundu-labs/marketing#322). These modules carry brand data, so they live in
 this package and are not synced from mzizi-registry, whose components stay
-brand-free. Nothing existing changes. 0.2.0 was never published, because npm
-refused the release, so this release also carries its `problem` and `m2m`
-helpers.
+brand-free. Nothing existing changes. The release first prepared as 0.2.0 on
+8 Dec never reached npm, so its `problem` and `m2m` helpers ship here too
+(below). This was briefly numbered 0.3.0, which the versioning policy refused
+because npm's highest version is 0.1.0.
 
 ### Added
 
@@ -57,13 +316,13 @@ helpers.
   (`SanityFetchClient`), so the package still imports nothing from Sanity.
   Moved from `@bundu-labs/sanity-blog`.
 
-## [@bundu/server 0.2.0] - 2026-12-08
+### First prepared on 2026-12-08
 
 Releases `@bundu/server` 0.2.0, the next minor above 0.1.0. It adds the two
 helpers every Nyuchi and Mukoko server was copying by hand: problem
 responses and WorkOS machine-token checks. Nothing existing changes.
 
-### Added
+#### Added
 
 - `@bundu/server/problem`: `problem(status, title, detail, options)`
   returns an RFC 9457 `application/problem+json` response, and
@@ -86,7 +345,7 @@ responses and WorkOS machine-token checks. Nothing existing changes.
   answers 503. `m2mDenied(result)` is the matching problem response: 401
   or 403 with a bearer challenge, 503 with `Retry-After`. `authkitOrigin` parses the domain setting.
 
-### Tests
+#### Tests
 
 - `src/m2m.test.ts` signs real RS256 tokens with generated keys against a
   stubbed JWKS. It covers a good token and the cache, aud arrays, leeway,

@@ -114,18 +114,36 @@ export function declarations(body) {
  * `@theme inline` as `--spacing-<layer>` and in `:root` as `--space-<layer>` (the value the base-layer floors read).
  */
 const LAYER =
-  "(?:page-x|page-x-wide|section|container|container-gap|card|card-gap|card-stack|control-x|field-x|control-gap|control-between|chip-x|pill-x|pill-gap|label-gap)";
+  "(?:page-x|page-x-wide|page-x-lg|page-x-xl|section|container|container-gap|card|card-gap|card-stack|control-x|field-x|control-gap|control-between|chip-x|pill-x|pill-gap|label-gap)";
+/** The 17-rung spacing ladder (`--space-*` in `:root`, `--spacing-*` in `@theme inline`), all on the Bundu Order. */
+const LADDER =
+  "(?:xxs|xs|xs-plus|sm|sm-plus|md|base|base-plus|lg|xl|xl-plus|2xl|2xl-plus|3xl|4xl|5xl|6xl)";
+/**
+ * The rungs registered as `--spacing-*` utilities: only names Tailwind's container scale does not use. Tailwind v4
+ * resolves `max-w-xl`, `w-md`, `max-w-2xl` ... from `--spacing-*` BEFORE `--container-*`, so a `--spacing-xl` (35px)
+ * collapses every `max-w-xl` box to 35px (@bundu/ui 0.21.0). `xs`, `sm`, `md`, `lg`, `xl` and `2xl` to `6xl` stay
+ * `--space-*` values (`p-[var(--space-xl)]`) and are never registered.
+ */
+const LADDER_UTILITY =
+  "(?:xxs|xs-plus|sm-plus|base|base-plus|xl-plus|2xl-plus)";
+/** Tailwind's numeric steps that the registry names to land on the Order (`--spacing-4` 17px, `--spacing-2_5` 11px). */
+const TAILWIND_STEP = "\\d+(?:_5)?";
 const SIZE_ROLE = new RegExp(
-  `^--spacing-(?:touch|touch-min|inset-floor|gap-floor|control|control-sm|control-lg|control-icon|control-dense|field|field-sm|${LAYER}(?:-dense)?)$`,
+  `^--spacing-(?:touch|touch-min|inset-floor|gap-floor|control|control-sm|control-lg|control-xl|control-icon|control-dense|field|field-sm|${LAYER}(?:-dense)?|${LADDER_UTILITY}|${TAILWIND_STEP})$`,
 );
+/** The registry's opt-in scope for website headings. */
+const SITE_SCOPE = '[data-mzizi-headings="site"]';
 const TEXT_ROLE =
   /^--text-(?:body-lg|body|body-sm|small|caption|code|xs|sm|base)(?:--line-height)?$/;
 const ROOT_VAR = new RegExp(
-  `^--(?:size-[a-z-]+|space-${LAYER}(?:-dense)?|control-floor|target-floor|inset-floor|gap-floor|leading-floor|touch-target(?:-lg|-sm)?|h-button-default|h-button-sm|h-input|fs-[a-z0-9-]+|lh-[a-z0-9-]+)$`,
+  `^--(?:size-[a-z-]+|space-${LAYER}(?:-dense)?|space-${LADDER}|control-floor|target-floor|inset-floor|gap-floor|leading-floor|touch-target(?:-lg|-sm)?|h-button-default|h-button-sm|h-input|fs-[a-z0-9-]+|lh-[a-z0-9-]+)$`,
 );
 
 /** Names the derived file must define, or the registry has moved under it. */
 const REQUIRED = [
+  "--spacing-4",
+  "--spacing-base",
+  "--space-base",
   "--spacing-control",
   "--spacing-control-sm",
   "--spacing-control-lg",
@@ -173,11 +191,16 @@ export function densityCss(source, ref) {
       b.prelude === "@layer base" &&
       (b.body.includes("--gap-floor") || b.body.includes("--inset-floor")),
   );
+  const isSite = (b) => b.body.includes(SITE_SCOPE) || b.prelude === SITE_SCOPE;
   const media = blocks.filter(
     (b) =>
       b.prelude.startsWith("@media") &&
+      !isSite(b) &&
       /--control-floor|--fs-display|--size-/.test(b.body),
   );
+  // Website headings (registry SITE_HEADINGS, owner 2026-12-23 "Sites only"): renamed to --fs-site-*, so an app
+  // without the attribute keeps the heading sizes it has today and only a page that opts in moves.
+  const site = blocks.filter(isSite);
   const legacy = blocks.filter(
     (b) => b.prelude === ':root[data-mzizi-sizes="legacy"]',
   );
@@ -193,6 +216,9 @@ export function densityCss(source, ref) {
   if (spacing.length !== 1) throw new Error("expected one spacing-floor rule");
   if (media.length < 2) {
     throw new Error("expected the tablet and desktop density layers");
+  }
+  if (site.length !== 2) {
+    throw new Error(`expected the ${SITE_SCOPE} block and its tablet step`);
   }
   if (legacy.length !== 1) {
     throw new Error('expected one data-mzizi-sizes="legacy" block');
@@ -239,6 +265,10 @@ ${hit.map(verbatim).join("\n\n")}
 ${spacing.map(verbatim).join("\n\n")}
 
 ${media.map(verbatim).join("\n\n")}
+
+/* Website headings: put data-mzizi-headings="site" on <html> (or any element) and its headings take the sizes the
+   registry gives websites; theme.css and the Tailwind preset read --fs-site-* first and fall back to today's sizes. */
+${site.map((b) => `${b.prelude} ${b.text}`.replace(/--fs-(?!site-)/g, "--fs-site-")).join("\n\n")}
 
 ${legacy.map(verbatim).join("\n\n")}
 `;

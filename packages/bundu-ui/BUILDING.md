@@ -1,6 +1,6 @@
 # Building with @bundu/ui
 
-The toolchain a consumer or contributor uses to build marketing surfaces on top of
+The toolchain a consumer or contributor uses to build websites, consoles and apps on top of
 `@bundu/ui` — Nyuchi's implementation of the Mzizi design system.
 
 ## 1. Consume the package
@@ -61,7 +61,7 @@ export default {
 
 ### Components
 
-Astro marketing components and React primitives import from their subpaths:
+Astro components and React primitives import from their subpaths:
 
 ```astro
 import Hero from "@bundu/ui/Hero.astro";
@@ -104,9 +104,9 @@ Install registry components straight from Mzizi into a consuming app:
 npx shadcn@latest add https://mzizi.dev/api/v1/ui/<component>
 ```
 
-`@bundu/ui` never re-publishes Mzizi design-system components — it ships the marketing
-composition layer (Astro building blocks + shadcn-pattern primitives). Net-new registry
-primitives come from Mzizi via the shadcn CLI above.
+`@bundu/ui` ships the Astro components and the React primitives, synced from the Mzizi
+registry at one pinned commit. A registry component that is not in the package comes from
+Mzizi through the shadcn CLI above.
 
 ## 3. The seven African minerals
 
@@ -132,7 +132,9 @@ Related invariants carried from the Mzizi doctrine:
 
 - **Buttons are pill-shaped** (`rounded-full`) across the ecosystem.
 - **Touch targets** — 56px default, 48px minimum for interactive controls.
-- **Brand wordmarks are lowercase** — `mzizi`, `bundu`, `nyuchi`, `mukoko`.
+- **Brand wordmarks take an initial capital**: Mzizi, Bundu, Nyuchi, Mukoko
+  (owner, 2026-11-23; mzizi-registry#752). Package names, domains and slugs
+  keep their own spelling.
 
 ## 5. No build step
 

@@ -30,6 +30,11 @@
       "path": "src/app/AccountMenu.astro",
       "registry": "n7-shell/app-account-menu.astro"
     },
+    "app-account-panel": {
+      "package": "bundu-ui",
+      "path": "src/app/AccountPanel.astro",
+      "registry": "n7-shell/app-account-panel.astro"
+    },
     "app-alert": {
       "package": "bundu-ui",
       "path": "src/app/Alert.astro",
@@ -170,6 +175,11 @@
       "path": "src/app/StateMessage.astro",
       "registry": "n6-pages/app-state-message.astro"
     },
+    "app-tab-nav": {
+      "package": "bundu-ui",
+      "path": "src/app/TabNav.astro",
+      "registry": "n7-shell/app-tab-nav.astro"
+    },
     "app-tier-status": {
       "package": "bundu-ui",
       "path": "src/app/TierStatus.astro",
@@ -214,6 +224,16 @@
       "package": "bundu-ui",
       "path": "src/Card.astro",
       "registry": "n2-primitives/card.astro"
+    },
+    "device-code": {
+      "package": "bundu-ui",
+      "path": "src/DeviceCode.astro",
+      "registry": "n2-primitives/device-code.astro"
+    },
+    "device-code-format": {
+      "package": "bundu-ui",
+      "path": "src/device-code-format.ts",
+      "registry": "n2-primitives/device-code-format.ts"
     },
     "discover-breadcrumb": {
       "package": "bundu-ui",
@@ -325,6 +345,46 @@
       "path": "src/money.ts",
       "registry": "n2-primitives/money.ts"
     },
+    "mzizi-bottom-nav": {
+      "package": "bundu-ui",
+      "path": "src/app/BottomNav.astro",
+      "registry": "n7-shell/mzizi-bottom-nav.astro"
+    },
+    "mzizi-header": {
+      "package": "bundu-ui",
+      "path": "src/app/Header.astro",
+      "registry": "n7-shell/mzizi-header.astro"
+    },
+    "mzizi-identity": {
+      "package": "bundu-ui",
+      "path": "src/app/identity.ts",
+      "registry": "n13-identity/mzizi-identity.ts"
+    },
+    "mzizi-profile-card": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfileCard.astro",
+      "registry": "n13-identity/mzizi-profile-card.astro"
+    },
+    "mzizi-profile-page-layout": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfilePage.astro",
+      "registry": "n13-identity/mzizi-profile-page-layout.astro"
+    },
+    "mzizi-profile-tabs": {
+      "package": "bundu-ui",
+      "path": "src/app/ProfileTabs.astro",
+      "registry": "n13-identity/mzizi-profile-tabs.astro"
+    },
+    "mzizi-settings-group": {
+      "package": "bundu-ui",
+      "path": "src/app/SettingsGroup.astro",
+      "registry": "n13-identity/mzizi-settings-group.astro"
+    },
+    "mzizi-settings-row": {
+      "package": "bundu-ui",
+      "path": "src/app/SettingsRow.astro",
+      "registry": "n13-identity/mzizi-settings-row.astro"
+    },
     "mzizi-trust-meter": {
       "package": "bundu-ui",
       "path": "src/MziziTrustMeter.astro",
@@ -335,6 +395,11 @@
       "path": "src/mzizi-trust-tier-data.ts",
       "registry": "n3-brand/mzizi-trust-tier-data.ts"
     },
+    "mzizi-update-prompt": {
+      "package": "bundu-ui",
+      "path": "src/app/UpdatePrompt.astro",
+      "registry": "n7-shell/mzizi-update-prompt.astro"
+    },
     "mzizi-verified-badge": {
       "package": "bundu-ui",
       "path": "src/MziziVerifiedBadge.astro",
@@ -344,6 +409,11 @@
       "package": "bundu-ui",
       "path": "src/NativeSelect.astro",
       "registry": "n2-primitives/native-select.astro"
+    },
+    "qr-code": {
+      "package": "bundu-ui",
+      "path": "src/qr-code.ts",
+      "registry": "n2-primitives/qr-code.ts"
     },
     "qr-matrix": {
       "package": "bundu-ui",
@@ -425,6 +495,11 @@
       "path": "src/ui/tooltip.tsx",
       "registry": "n2-primitives/react-tooltip.tsx"
     },
+    "reading-time": {
+      "package": "bundu-ui",
+      "path": "src/reading-time.ts",
+      "registry": "n2-primitives/reading-time.ts"
+    },
     "safe-area": {
       "package": "bundu-ui",
       "path": "src/safe-area.ts",
@@ -505,6 +580,11 @@
       "path": "src/CtaButton.astro",
       "registry": "n2-primitives/site-cta-button.astro"
     },
+    "site-head-meta": {
+      "package": "bundu-ui",
+      "path": "src/HeadMeta.astro",
+      "registry": "n6-pages/site-head-meta.astro"
+    },
     "site-hero": {
       "package": "bundu-ui",
       "path": "src/Hero.astro",
@@ -534,6 +614,11 @@
       "package": "bundu-ui",
       "path": "src/SectionHeader.astro",
       "registry": "n6-pages/site-section-header.astro"
+    },
+    "site-seo": {
+      "package": "bundu-ui",
+      "path": "src/seo.ts",
+      "registry": "n6-pages/site-seo.ts"
     },
     "site-social-icon": {
       "package": "bundu-ui",
@@ -618,6 +703,22 @@
     "assets/kweli-apple-touch-icon.png": {
       "package": "bundu-ui",
       "path": "assets/brand/kweli-apple-touch-icon.png"
+    },
+    "assets/bundu-icon-light.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-icon-light.png"
+    },
+    "assets/bundu-icon-dark.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-icon-dark.png"
+    },
+    "assets/bundu-family-icon-light.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-family-icon-light.png"
+    },
+    "assets/bundu-family-icon-dark.png": {
+      "package": "bundu-ui",
+      "path": "assets/brand/bundu-family-icon-dark.png"
     }
   },
   "aliases": {

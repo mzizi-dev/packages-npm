@@ -1,8 +1,8 @@
 {
-  "name": "@nyuchi/packages-ui",
+  "name": "@bundu/packages",
   "version": "0.1.0",
   "private": true,
-  "description": "Nyuchi Design System — shared, publishable UI packages. Nyuchi's implementation of the Mzizi architecture.",
+  "description": "The workspace that holds the @bundu packages: Nyuchi's implementation of the Mzizi architecture. Private, never published.",
   "type": "module",
   "license": "MIT",
   "author": "Nyuchi Africa (Pvt) Ltd",
@@ -29,9 +29,9 @@
     "fmt": "vp fmt"
   },
   "devDependencies": {
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "typescript": "^6.0.3",
-    "vite-plus": ">=1.7.0"
+    "vite-plus": ">=1.10.0"
   },
   "engines": {
     "node": ">=20",
