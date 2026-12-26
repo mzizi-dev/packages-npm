@@ -49,6 +49,7 @@
 import { writeFile, readFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchRetry } from "./fetch-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const SNAPSHOT_PATH = resolve(ROOT, "tokens/canon.snapshot.json");
@@ -93,7 +94,9 @@ function sortDeep(value) {
 }
 
 async function getJson(url) {
-  const res = await fetch(url, { headers: { accept: "application/json" } });
+  const res = await fetchRetry(url, {
+    headers: { accept: "application/json" },
+  });
   if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
   return res.json();
 }
@@ -101,7 +104,7 @@ async function getJson(url) {
 export async function fetchBrand() {
   let res;
   try {
-    res = await fetch(BRAND_URL_CANONICAL, {
+    res = await fetchRetry(BRAND_URL_CANONICAL, {
       headers: { accept: "application/json" },
     });
   } catch {
@@ -280,7 +283,7 @@ export function sameSnapshot(a, b) {
 
 export async function buildSnapshot() {
   const text = (u) =>
-    fetch(u).then((r) => {
+    fetchRetry(u).then((r) => {
       if (!r.ok) throw new Error(`${u} -> HTTP ${r.status}`);
       return r.text();
     });

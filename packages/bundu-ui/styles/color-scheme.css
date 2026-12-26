@@ -145,11 +145,12 @@
 
     /* === Per-app brand mineral. --wash mixes it into --surface; the brand-*.css
        overlays repoint it alongside --primary. */
-    /* Per-app/per-context saturated brand mineral for accent fills and CTAs.
-       Defaults to tanzanite — the Mukoko/Nyuchi brand mineral. Swappable per app
-       or per-event/category (Mukoko Events). Distinct from the semantic --accent
-       (a pale container for hover/selected states). */
-    --brand-accent: #b388ff;
+    /* The one saturated brand fill per product, for accent fills and CTAs, with
+       --brand-accent-foreground on it. The registry default is gold; each product
+       sets it to its own ecosystem mineral (see `ecosystem`: tanzanite for
+       Mukoko, gold for Nyuchi, sodalite for Shamwari, copper for Bundu). Distinct
+       from the semantic --accent (a pale fill for hover/selected states). */
+    --brand-accent: #ffd740;
     --brand-accent-foreground: #0e0d0c;
 
     /* === Connectivity status trio. */
@@ -177,7 +178,7 @@
     --secondary: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 5. */
     --secondary-foreground: var(--foreground);
     --muted: #2a2927; /* Light was #f4f2ec before 0.2.0 — drift fix 4. */
-    --muted-foreground: #a8a6a0;
+    --muted-foreground: #ccccca;
     --accent: var(--color-cobalt-container);
     --accent-foreground: var(--color-cobalt-on-container);
     --destructive: #f2b8b5;
@@ -185,8 +186,9 @@
     --destructive-container: #3e1818;
     --border: #2a2927;
     --input: #100f0e;
-    /* Focus ring color — cobalt. 2px width, 2px offset (see
-       brand_meta.accessibility). */
+    /* Focus ring colour — ink, so it contrasts with every surface. On
+       focus-visible the element's border turns --ring and a 3px --ring halo at
+       50% appears (see brand_meta.accessibility). */
     --ring: var(--color-cobalt);
     --success: var(--color-malachite);
     --warning: #ffd866;

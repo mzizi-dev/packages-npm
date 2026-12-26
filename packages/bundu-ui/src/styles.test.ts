@@ -162,18 +162,19 @@ describe("the size utilities resolve", () => {
     expect(declared(selector, prop)).toMatch(/var\(/);
   });
 
-  it("is drawn at the 49px touch height, and the hit-area floor is 45px", () => {
-    // 49 and 56 are component heights (buttons, inputs), not the floor. The floor is --target-floor.
+  it("is drawn at 42px on touch (fields 45, large 49), and the hit-area floor is 45px", () => {
+    // owner 2026-12-22 (mzizi-registry#842): controls draw at 42 with a 45px hit region, fields at 45,
+    // 49 for hero buttons and calls to action. The floor is --target-floor.
     const vars = rootDefaults();
     for (const [selector, prop] of [
       [".h-control", "height"],
       [".h-control-sm", "height"],
-      [".h-field", "height"],
       [".size-control-icon", "height"],
     ] as const) {
-      expect(px(declared(selector, prop), vars), selector).toBe(49);
+      expect(px(declared(selector, prop), vars), selector).toBe(42);
     }
-    expect(px(declared(".h-control-lg", "height"), vars)).toBe(56);
+    expect(px(declared(".h-field", "height"), vars)).toBe(45);
+    expect(px(declared(".h-control-lg", "height"), vars)).toBe(49);
     expect(px(declared(".min-h-touch-min", "min-height"), vars)).toBe(45);
   });
 });
@@ -198,7 +199,12 @@ describe("the Bundu floor", () => {
     expect(flat(css)).toMatch(/--target-floor: 1\.5rem/); // desktop hit region: 24px
     expect(flat(css)).toMatch(/--control-floor: 1\.75rem/); // desktop density: 28px
     for (const [name, value] of vars) {
-      if (/^--size-(?!control-dense|inset-floor|gap-floor)/.test(name)) {
+      // control, control-sm and control-icon draw at 42 on touch; the hit-area rule holds their region at 45
+      if (
+        /^--size-(?!control-dense|control-sm$|control-icon$|control$|inset-floor|gap-floor)/.test(
+          name,
+        )
+      ) {
         expect(px(value, vars), name).toBeGreaterThanOrEqual(45);
       }
     }
@@ -233,11 +239,14 @@ describe("the Bundu floor", () => {
 
 describe("styles/globals.css classes are not under the floor", () => {
   it.each([".btn-primary", ".btn-secondary", ".btn-outline", ".btn-ghost"])(
-    "%s is drawn at the 45px touch floor or more",
+    "%s is drawn at 42px on touch with a 45px hit region",
     (selector) => {
-      expect(
-        px(declared(selector, "height"), rootDefaults()),
-      ).toBeGreaterThanOrEqual(45);
+      expect(px(declared(selector, "height"), rootDefaults())).toBe(42);
+      expect(flat(css)).toMatch(
+        new RegExp(
+          `\\${selector}[^{]*\\)::after \\{[^}]*width: max\\(100%, var\\(--target-floor\\)\\)`,
+        ),
+      );
     },
   );
 
@@ -250,12 +259,9 @@ describe("styles/globals.css classes are not under the floor", () => {
     },
   );
 
-  it(".input is drawn at 49px or more, desktop included", () => {
-    expect(
-      px(declared(".input", "height"), rootDefaults()),
-    ).toBeGreaterThanOrEqual(49);
-    // --size-field stays 49px in the desktop layer too.
-    expect(flat(css)).toMatch(/--size-field: 3\.0625rem/);
+  it(".input is drawn at 45px on touch, its box its own hit region", () => {
+    expect(px(declared(".input", "height"), rootDefaults())).toBe(45);
+    expect(flat(css)).toMatch(/--size-field: 2\.8125rem/);
   });
 
   it("is imported by globals.css and exported by the package", () => {
@@ -389,7 +395,7 @@ describe("the spacing floor (#617)", () => {
 });
 
 describe("the spacing layers and control heights (mzizi-registry 4.45.0)", () => {
-  it("sets the dense step of each layer and the 33px and 41px desktop heights", () => {
+  it("sets the dense step of each layer and the 33px and 42px desktop heights", () => {
     const vars = rootDefaults();
     // dense is the absolute floor of each layer (owner, 2026-11-19)
     expect(px(vars.get("--space-control-x-dense") ?? "", vars)).toBe(12);
@@ -403,7 +409,7 @@ describe("the spacing layers and control heights (mzizi-registry 4.45.0)", () =>
     expect(vars.get("--size-control-dense")).toBe("2.0625rem");
     const text = flat(css);
     expect(text).toMatch(/--size-control-sm: 2\.0625rem;/); // desktop: 33
-    expect(text).toMatch(/--size-control-lg: 2\.5625rem;/); // desktop: 41
+    expect(text).toMatch(/--size-control-lg: 2\.625rem;/); // desktop: 42 (owner 2026-12-22)
   });
 });
 
@@ -433,5 +439,24 @@ describe("the discover breadcrumb meets the floor", () => {
       ),
     ).toBe("max(var(--target-floor), 1.75rem)");
     expect(px("var(--target-floor)", vars)).toBe(45);
+  });
+});
+
+describe("mzizi-profile.css", () => {
+  it("reads only properties that this package defines", () => {
+    const read = (file: string) =>
+      readFileSync(new URL(`../styles/${file}`, import.meta.url), "utf8");
+    const profile = read("pattern/mzizi-profile.css");
+    const defined = new Set(
+      ["tokens.css", "density.css", "theme.css", "pattern/floor.css"]
+        .map(read)
+        .concat(profile)
+        .flatMap((css) =>
+          [...css.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]),
+        ),
+    );
+    const used = [...profile.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(20);
+    expect(used.filter((name) => !defined.has(name))).toEqual([]);
   });
 });

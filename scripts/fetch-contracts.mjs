@@ -27,6 +27,7 @@ import {
   safeJoin,
   safeRef,
 } from "./contract-paths.mjs";
+import { fetchRetry } from "./fetch-retry.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DEST = resolve(ROOT, "packages/bundu-ui/contracts");
@@ -36,7 +37,7 @@ const ref = safeRef(args.find((a) => !a.startsWith("--")) ?? "main");
 const base = `https://raw.githubusercontent.com/mzizi-dev/mzizi-registry/${ref}/contracts/`;
 
 async function get(path) {
-  const res = await fetch(base + path);
+  const res = await fetchRetry(base + path);
   if (!res.ok) throw new Error(`${base + path}: HTTP ${res.status}`);
   return res.text();
 }

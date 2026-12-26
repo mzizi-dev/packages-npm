@@ -1,8 +1,8 @@
 {
   "_meta": {
     "brandSource": "https://api.mzizi.dev/v1/brand",
-    "canonLastUpdated": "2026-07-13",
-    "canonVersion": "4.0.31",
+    "canonLastUpdated": "2026-12-24",
+    "canonVersion": "4.2.0",
     "note": "Machine-written by scripts/fetch-canon.mjs. Do not hand-edit.",
     "onDiskSourceOfTruth": "mzizi-dev/mzizi-registry -> lib/tokens/palette.source.ts + brand.source.ts",
     "paletteSource": "https://raw.githubusercontent.com/mzizi-dev/mzizi-registry/main/lib/tokens/palette.source.ts",
@@ -88,7 +88,7 @@
       "mineral": "gold",
       "name": "nyuchi",
       "role": "Infrastructure & enterprise",
-      "url": "https://nyuchi.com",
+      "url": "https://www.nyuchi.com",
       "voice": "Technical, reliable, industrious"
     },
     {
@@ -294,6 +294,17 @@
       "role": "Weather and alerts",
       "url": "https://weather.mukoko.com",
       "voice": "Calm, precise, timely"
+    },
+    {
+      "description": "Bundu Family: a home screen, messages and calls for a family, on its TVs, tablets and phones.",
+      "displayName": "Bundu Family",
+      "language": "English",
+      "meaning": "Family",
+      "mineral": "baobab",
+      "name": "bundu-family",
+      "role": "Family home app",
+      "url": "https://home.bundu.family",
+      "voice": "Warm, plain, close"
     }
   ],
   "experimental": [
@@ -638,9 +649,9 @@
     "lg": "14px",
     "md": "12px",
     "sm": "7px",
-    "system": "Ecosystem numbers: 4, 7, 12, 14, 17, each from the 7px unit (xs is unit - 3). Buttons are always pill (rounded-full).",
+    "system": "Ecosystem numbers: 5, 7, 12, 14, 17, each from the 7px unit and on the Bundu Order (xs is 5, a prime; owner 2026-12-22). Buttons are always pill (rounded-full).",
     "xl": "17px",
-    "xs": "4px"
+    "xs": "5px"
   },
   "roles": [
     {
@@ -1827,10 +1838,10 @@
       "usage": "Canonical hairline — cards, dividers, tables. Decorative and never the only cue; not for the edge of a control (input, select, checkbox, radio, switch), which is the `border-control` role (APCA Lc 30 and 3:1) once components adopt it. Warm stone, not cool gray."
     },
     {
-      "dark": "#B388FF",
-      "light": "#4B0082",
+      "dark": "#FFD740",
+      "light": "#7A5C00",
       "name": "brand-accent",
-      "usage": "Per-app/per-context saturated brand mineral for accent fills and CTAs. Defaults to tanzanite — the Mukoko/Nyuchi brand mineral. Swappable per app or per-event/category (Mukoko Events). Distinct from the semantic --accent (a pale container for hover/selected states)."
+      "usage": "The one saturated brand fill per product, for accent fills and CTAs, with --brand-accent-foreground on it. The registry default is gold; each product sets it to its own ecosystem mineral (see `ecosystem`: tanzanite for Mukoko, gold for Nyuchi, sodalite for Shamwari, copper for Bundu). Distinct from the semantic --accent (a pale fill for hover/selected states)."
     },
     {
       "dark": "#3E1818",
@@ -1869,16 +1880,16 @@
       "usage": "Offline / disconnected state"
     },
     {
-      "dark": "#B388FF",
-      "light": "#4B0082",
+      "dark": "#F5F5F4",
+      "light": "#141413",
       "name": "primary",
-      "usage": "Primary brand action color — tanzanite (the Mukoko/Nyuchi brand mineral). Maps to --color-tanzanite. Cobalt is the exceptional mineral for links/info only (see the info token) — do not use it as --primary."
+      "usage": "Ink: near-black in light, near-white in dark. The default button, checked controls and active states use it, so the UI is ink-first and colour is kept for meaning. A product's saturated colour is --brand-accent, not --primary. Cobalt is for links and info only (see the info token)."
     },
     {
-      "dark": "#00B0FF",
-      "light": "#0047AB",
+      "dark": "#F5F5F4",
+      "light": "#141413",
       "name": "ring",
-      "usage": "Focus ring color — cobalt. 2px width, 2px offset (see brand_meta.accessibility)."
+      "usage": "Focus ring colour — ink, so it contrasts with every surface. On focus-visible the element's border turns --ring and a 3px --ring halo at 50% appears (see brand_meta.accessibility)."
     },
     {
       "dark": "#64FFDA",

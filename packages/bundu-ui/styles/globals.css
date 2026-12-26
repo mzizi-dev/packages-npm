@@ -20,6 +20,10 @@
 @import "./pattern/floor.css" layer(components);
 @import "./pattern/mzizi-theme.css" layer(components);
 
+/* The header, the phone menu and AppShell's sidebar beside them. In no layer, so
+   that it wins over the utility classes AppShell carries. */
+@import "./pattern/mzizi-shell.css";
+
 /* The pill radius the button theme reads. The registry defines it in its own
    tokens.css, which this package does not load (its values would override
    the brand overlays). */
@@ -299,6 +303,23 @@
    to the floor here. Remove when the registry's Kweli address link is 45px. */
 a[data-slot="address-selector-add"] {
   min-height: var(--target-floor);
+}
+
+/* The .btn-* pills are drawn at the control height, 42px on touch (owner 2026-12-22,
+   mzizi-registry#842), under the 45px floor on purpose. They are usually links, which the
+   registry's hit-area rule (button, [data-slot="button"], .hit-area) does not reach, so the
+   same transparent pseudo-element grows their hit region to --target-floor here. */
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost) {
+  position: relative;
+}
+:where(.btn-primary, .btn-secondary, .btn-outline, .btn-ghost)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--target-floor));
+  height: max(100%, var(--target-floor));
+  transform: translate(-50%, -50%);
 }
 
 /* Hand-written, not from the registry. DiscoverBreadcrumb's links and current-page
