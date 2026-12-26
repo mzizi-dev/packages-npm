@@ -21,6 +21,11 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
+
+- (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.
+  The version stays 0.1.0, which has not been on npm.
+
 ### Changed — `@bundu/identity` follows registry 4.65.0 before its first release (2026-12-25, mzizi-registry#866)
 
 - (@bundu/identity) `identityRef` moves from `4b1a25d` (4.61.0) to `a4cc8f8` (4.65.0). The open tab, the "saved" line and
@@ -33,6 +38,19 @@ Versions published before then are not renumbered.
 
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
+
+## [@bundu/ui 1.5.0] - 2026-12-26
+
+Built from mzizi-registry@2e7ba20 (4.68.0). Nothing is removed and no import changes. A site that uses `ProfilePage` or
+`UpdatePrompt` sees a little more room in them.
+
+### Fixed — Profile, Settings and the update prompt keep the spacing floor (@bundu/ui, 2026-12-26, mzizi-registry#896)
+
+- `styles/pattern/mzizi-profile.css`: the titles and descriptions of a group or an open section start 14px in, in line
+  with the words in the cards under them. A row's label and its description are 7px apart, and so are the lines on the
+  profile card. The theme choice has 14px round it.
+- `styles/pattern/mzizi-shell.css`: the update prompt's buttons have at least 14px beside their words.
+- Both sheets pass `mz floor`. A line that is under the floor on purpose, such as a photo over its band, says why.
 
 ## [@bundu/ui 1.4.0] - 2026-12-26
 
