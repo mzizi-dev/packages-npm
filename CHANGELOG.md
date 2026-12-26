@@ -21,6 +21,10 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Changed — the docs shell draws one vertical mineral strip (@bundu/ui, 2026-12-26, #170)
+
+`@bundu/ui/starlight` now mounts the registry's `MineralStrip` once, in `PageFrame`: a 6px vertical bar of the seven minerals fixed to the left edge of the page, as on bundu.org and every other Bundu site. The horizontal strips across the top of the sidebar and the top of the footer are gone, with the `.mzizi-strip` and `.mzizi-strip--footer` classes and the `--mzizi-strip` custom property. A site that styled those names itself has nothing to style now. Starlight docs sites (docs.bundu.org, docs.nyuchi.com) change look on their next `@bundu/ui` update; nothing else changes.
+
 ### Fixed — `@bundu/identity` keeps the spacing floor before its first release (2026-12-26, mzizi-registry#896)
 
 - (@bundu/identity) `identityRef` moves to `2e7ba20` (4.68.0): the profile sheet has the same extra room as `@bundu/ui` 1.5.0.

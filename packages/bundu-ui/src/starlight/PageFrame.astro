@@ -1,17 +1,25 @@
 ---
 /**
- * Page frame with the Mzizi footer appended. Starlight's PageFrame owns the
- * fixed header, the sidebar pane (the mobile popover) and the main column;
- * this wraps it unchanged and adds the full-width footer after it, so the
- * footer is a real top-level landmark rather than a block inside the article.
+ * Page frame with the Mzizi mineral strip and footer. The strip is the
+ * registry's site/mineral-strip (`../MineralStrip.astro`): one vertical bar of
+ * the seven minerals, fixed to the left edge of the page, as on bundu.org and
+ * every other Bundu site. It is decorative (aria-hidden, no pointer events), so
+ * mounting it first changes neither the tab order nor the landmarks.
+ *
+ * Starlight's PageFrame owns the fixed header, the sidebar pane (the mobile
+ * popover) and the main column; this wraps it unchanged and adds the
+ * full-width footer after it, so the footer is a real top-level landmark
+ * rather than a block inside the article.
  *
  * A site with its own PageFrame override composes this one:
  *   import ShellFrame from '@bundu/ui/starlight/PageFrame.astro';
  */
 import Default from '@astrojs/starlight/components/PageFrame.astro';
+import MineralStrip from '../MineralStrip.astro';
 import Footer from './Footer.astro';
 ---
 
+<MineralStrip />
 <Default>
   <slot name="header" slot="header" />
   <slot name="sidebar" slot="sidebar" />
