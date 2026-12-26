@@ -21,6 +21,14 @@ Versions published before then are not renumbered.
 
 ## [Unreleased]
 
+### Changed — `@bundu/identity` follows registry 4.65.0 before its first release (2026-12-25, mzizi-registry#866)
+
+- (@bundu/identity) `identityRef` moves from `4b1a25d` (4.61.0) to `a4cc8f8` (4.65.0). The open tab, the "saved" line and
+  the way back are at least 4.5:1 in every brand, and the sheet draws the settings groups and rows. `MINERAL_HEXAGONS`,
+  the shape of the profile's band, is one of the rules now. The version stays 0.1.0, which has not been on npm.
+- (repository) `tokensRef` moves to the same commit. No value in `styles/density.css` changes, so `@bundu/ui` keeps its
+  version.
+
 ### Fixed (repository): the scripts that read the registry try again on a 5xx
 
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
@@ -140,7 +148,7 @@ where a page draws `--brand-accent` without setting its own. `@bundu/server` is 
 
 ## [@bundu/identity 0.1.0] - 2026-12-24
 
-Built from mzizi-registry@4b1a25d (4.61.0). `@bundu/ui` and `@bundu/server` are unchanged.
+Built from mzizi-registry@a4cc8f8 (4.65.0). `@bundu/ui` and `@bundu/server` are unchanged.
 
 ### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
 

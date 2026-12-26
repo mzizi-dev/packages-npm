@@ -32,9 +32,15 @@ describe("@bundu/identity", () => {
       "AddressForm",
       "AppList",
       "WelcomeStep",
-      ...Object.keys(rules),
+      "profileInitials",
     ])
       expect(identity, name).toHaveProperty(name, expect.any(Function));
+    // A rule is a function or, like the profile band's shape, a value. Both
+    // entries give the same one.
+    expect(Object.keys(rules).length).toBeGreaterThan(0);
+    for (const [name, rule] of Object.entries(rules))
+      expect(identity, name).toHaveProperty(name, rule);
+    expect(rules.MINERAL_HEXAGONS).toHaveLength(22 * 4);
   });
 
   it("draws on a server, signed in and signed out", () => {
