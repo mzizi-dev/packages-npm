@@ -39,6 +39,24 @@ Versions published before then are not renumbered.
 - `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
   red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
 
+## [@bundu/ui 1.7.0] - 2026-12-26
+
+Built from mzizi-registry@05249f9 (4.70.0). No import changes.
+
+### Changed — the phone menu holds five places evenly, and the header follows Bundu Family's (@bundu/ui, 2026-12-26, mzizi-registry#901)
+
+- `app/BottomNav.astro`: up to five places share the pill equally, however many there are. Each is one button, 56px tall,
+  that holds its icon and its name with room round both. A long name takes a little from the others.
+- **A fifth place now stands in the pill.** A site that wants it outside, as the round button, sets `aside: true` on it.
+- With larger text the other places show only their icon, evenly spread, and the current one keeps its name.
+- `app/Header.astro`: plain icons on one capsule, with no circle behind each. The mark is 33px, and the name is 17px on a
+  phone and 20px from 420px, on two lines before it is cut.
+- `app/Header.astro` has a `logo` slot, for a site with a mark of its own. `icons.search`, `icons.action` and
+  `icons.profile` can each be left out, so a site with no sign-in has no profile there.
+- `AppShell` leaves 6.5625rem plus the safe area clear under a page, and `UpdatePrompt` stands 6.125rem up.
+- Contracts `app/bottom-nav` 1.3.0 and `app/header` 1.1.0.
+- (repository) `scripts/registry-ref.json` moves from `0b83772` to `05249f9`.
+
 ## [@bundu/ui 1.6.0] - 2026-12-26
 
 Built from mzizi-registry@0b83772 (4.69.0). No import changes. A site that draws Markdown now sees `~~strikethrough~~` and bare `http://` / `https://` addresses as marks and links. A docs site on `@bundu/ui/starlight` has one strip of the seven minerals down the left edge of the page, in place of the two across its sidebar and footer.
