@@ -5,6 +5,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vite-plus/test";
 
+import MarkdownRenderer from "./MarkdownRenderer.astro";
 import NativeSelect from "./NativeSelect.astro";
 import SafeAreaFrame from "./SafeAreaFrame.astro";
 import SegmentedControl from "./SegmentedControl.astro";
@@ -66,6 +67,24 @@ describe("SegmentedControl", () => {
     expect(html.match(/\schecked(?=[\s>])/g)).toHaveLength(1);
     expect(html).toMatch(/value="dark"[^>]*checked/);
     expect(html).toContain("min-h-12");
+  });
+});
+
+describe("MarkdownRenderer", () => {
+  it("draws strikethrough as del and a bare https address as a safe link", async () => {
+    const html = await render(MarkdownRenderer, {
+      content:
+        "~~old~~ see https://example.org/x, and `~~no~~ https://skip.example`.",
+    });
+    expect(html).toContain("<del");
+    expect(html).toContain(">old</del>");
+    expect(html).toContain('href="https://example.org/x"');
+    expect(html).toContain('title="https://example.org/x"');
+    expect(html).toContain('target="_blank"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain("<code");
+    expect(html).toContain("~~no~~ https://skip.example");
+    expect(html).not.toContain('href="https://skip.example"');
   });
 });
 

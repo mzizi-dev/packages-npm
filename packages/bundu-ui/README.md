@@ -33,8 +33,10 @@ developed by Nyuchi. This package is not Mzizi itself.
   a scheme allow-list (`links="safe"`, the default, keeps http, https, mailto, tel and relative
   addresses; `links="https"` keeps https only); a refused link keeps its words. `from="html"`
   or `"auto"` reads an editor's rich text, and `headingBase` sets the level a `#` heading
-  renders at. The parser it draws from is `@bundu/ui/markdown-parse`: `markdownBlocks()`,
-  `safeHref()` and the block and inline types, for code that needs the tree, not the markup.
+  renders at. Inline marks include `~~strikethrough~~`, and a bare `https://` or `http://`
+  address becomes a link under the same allow-list. The parser it draws from is
+  `@bundu/ui/markdown-parse`: `markdownBlocks()`, `safeHref()` and the block and inline types,
+  for code that needs the tree, not the markup.
 
   ```astro
   ---
