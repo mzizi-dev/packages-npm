@@ -963,6 +963,19 @@ describe("BottomNav", () => {
     expectNoClientJs(html);
   });
 
+  test("takes each item's own current, for a shell its server fills in", async () => {
+    const html = await render(BottomNav, {
+      items: places.map((place, i) => ({
+        ...place,
+        current: i === 1 ? true : i === 4 ? "{{me}}" : false,
+      })),
+      current: "/home",
+    });
+    expect(html).toMatch(/href="\/events" aria-current="page"/);
+    expect(html).toMatch(/href="\/me" aria-current="{{me}}"/);
+    expect(html.match(/aria-current=/g)).toHaveLength(2);
+  });
+
   test("puts four places in the pill and nothing beside it", async () => {
     const html = await render(BottomNav, { items: places.slice(0, 4) });
     expect(pill(html).match(/<a /g)).toHaveLength(4);
