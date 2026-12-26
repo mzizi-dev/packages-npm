@@ -948,19 +948,28 @@ describe("BottomNav", () => {
     label,
     href: `/${label.toLowerCase()}`,
   }));
-  /** The pill's own markup, without a fifth place beside it. */
+  /** The pill's own markup, without a place set apart beside it. */
   const pill = (html: string) =>
     html.slice(html.indexOf('data-slot="bottom-nav-group"')).split("</div>")[0];
 
-  test("keeps four places in the pill and a fifth beside it, by name", async () => {
+  test("keeps five places in the pill, each by name", async () => {
     const html = await render(BottomNav, { items: places, current: "/me" });
-    expect(pill(html).match(/<a /g)).toHaveLength(4);
-    expect(pill(html)).not.toContain(">Me<");
-    expect(html).toMatch(/<a [^>]*data-aside[^>]*>/);
+    expect(pill(html).match(/<a /g)).toHaveLength(5);
+    expect(html).not.toContain("data-aside");
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     expect(html).toMatch(/href="\/me" aria-current="page"/);
     for (const { label } of places) expect(html).toContain(`>${label}</span>`);
     expectNoClientJs(html);
+  });
+
+  test("sets one place apart, by name, when it asks for it", async () => {
+    const html = await render(BottomNav, {
+      items: places.map((place, i) => ({ ...place, aside: i === 4 })),
+    });
+    expect(pill(html).match(/<a /g)).toHaveLength(4);
+    expect(pill(html)).not.toContain(">Me<");
+    expect(html).toMatch(/<a [^>]*data-aside[^>]*>/);
+    expect(html).toContain(">Me</span>");
   });
 
   test("takes each item's own current, for a shell its server fills in", async () => {
