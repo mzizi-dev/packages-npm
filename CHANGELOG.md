@@ -2,13 +2,13 @@
 
 All notable changes to the packages in this repository are recorded here:
 [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`packages/bundu-ui`) and
-[`@nyuchi/ui`](https://www.npmjs.com/package/@nyuchi/ui) (`packages/ui`) and
-[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`).
-Each entry names the package it applies to.
+[`@bundu/server`](https://www.npmjs.com/package/@bundu/server) (`packages/bundu-server`) and
+[`@bundu/identity`](https://www.npmjs.com/package/@bundu/identity) (`packages/bundu-identity`).
+Each entry names the package it applies to. Older entries also name `@nyuchi/ui`, retired on 2026-10-24.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and both
-packages follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While they
-are below 1.0.0, a minor release may carry breaking changes; each one is marked
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and all
+follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While a package
+is below 1.0.0, a minor release may carry breaking changes; each one is marked
 **Breaking** below.
 
 Entries before 0.2.0 were backfilled on 2026-09-30 from the git history, the tags and
@@ -20,6 +20,137 @@ minor above that package's highest version on npm, and a major is only released 
 Versions published before then are not renumbered.
 
 ## [Unreleased]
+
+### Fixed (repository): the scripts that read the registry try again on a 5xx
+
+- `fetch-canon`, `fetch-contracts` and `sync-registry` failed at once when GitHub answered 503, which turned a check
+  red twice in a day. They now keep trying for a minute. A 404 or any other answer still fails at once.
+
+## [@bundu/ui 1.4.0] - 2026-12-26
+
+Built from mzizi-registry@aa92f08 (4.66.0). Nothing is removed, no import changes, and a site that passes no `current` on an item sees no difference.
+
+### Added — the phone menu takes each item's own current (@bundu/ui, 2026-12-26, mzizi-registry#889)
+
+- `app/BottomNav.astro`: an item may carry `current`, as `DiscoverShell`'s links do. True or `"page"` marks it as the
+  current page, false leaves it unmarked, and any other string is written as it is. A page built once as a shell, whose
+  server fills in the current place, can now use the menu itself. The type is `BottomNavItem`.
+
+## [@bundu/ui 1.3.0] - 2026-12-25
+
+Built from mzizi-registry@a4cc8f8 (4.65.0). Nothing is removed and no import changes. A site that uses `BottomNav` sees its phone
+menu drawn anew.
+
+### Changed — the phone menu holds four places, and a fifth stands beside it (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/BottomNav.astro`: up to four places in the pill, and a fifth as its own round button to the pill's right, with
+  its icon only and its name kept for a screen reader. The first four items are the pill's, so put the one that can
+  stand alone last.
+- The current place fills its slot, icons are 24px and names 12px.
+- The menu stands on a solid strip in the page's own colour. No page text shows behind it, beside it or between its parts.
+- `AppShell` leaves 6rem plus the safe area clear under a page.
+
+### Added — the update prompt for Astro (@bundu/ui, 2026-12-25, mzizi-registry#859)
+
+- `app/UpdatePrompt.astro` tells people that a new version is ready, as a card or as a one-row badge
+  (`size="compact"`), with the same words and look as the React build. The page opens it with an `update-prompt:show`
+  event, and hears `update-prompt:update` or `update-prompt:dismiss`.
+- It stands above `BottomNav` where the menu is shown.
+- Contract `app/update-prompt` 1.0.0.
+
+## [@bundu/ui 1.2.0] - 2026-12-25
+
+Built from mzizi-registry@05b2af2. Nothing is removed and no import changes. A site that updates and does not use the new pages sees one small thing:
+the open tab's words in `TabNav` are slightly darker in light mode, and lighter in dark mode.
+
+### Added — the Profile and Settings pages (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/ProfilePage.astro`, `app/ProfileCard.astro` and `app/ProfileTabs.astro`: the same two pages as in the Mukoko
+  apps. Tabs are links with their own address, and the camera and the pencil lead to a form, so no script is needed.
+- `app/SettingsGroup.astro` and `app/SettingsRow.astro`: a titled group, and one setting with its value, its control or
+  a page of its own. A row's `note` says in words why a setting cannot be changed.
+- `styles/pattern/mzizi-profile.css` is their look. A site imports it on those pages; `globals.css` does not carry it.
+- `tokens.css` has `--font-family-serif` and seven `--mineral-<name>-light`, which that file reads.
+
+### Fixed — the open tab in Bundu's copper (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `TabNav`: with `brand-bundu.css` the open tab's words were 3.99:1 on the page. They are at least 4.5:1 in every brand.
+
+## [@bundu/ui 1.1.0] - 2026-12-25
+
+Built from mzizi-registry@fac727b. No import changes and none is removed. What a site sees when it updates: buttons, form
+fields and the quick search are pills, where some had 7px corners.
+
+### Added — an account panel and tabs that are links (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/AccountPanel.astro`: who is signed in, the site's own actions and sign-out, in a panel that the `Header`'s
+  profile icon opens. `AccountMenu` draws its own button, so it could not.
+- `app/TabNav.astro`: the views of one page as links, with the look of the Profile and Settings tabs. It finds the view
+  shown from the page's address; `currentView` is that rule as a function.
+- A nav item can be `exact`, for a home such as `/dashboard` that every other address starts with.
+
+### Changed — buttons, `FilterBar` fields and `QuickSearch` are pills (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- They now match `Input` and `Select`, which 1.0.0 made round. Heights and touch targets are the same; a button has a
+  little more room beside its words.
+
+### Fixed — what the Nyuchi Console found in 1.0.0 (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `BottomNav`: five longer names, such as "Developer" and "Licences", were cut short at 320px.
+- `SideNav`, `Header` and `BottomNav`: a link to a part of a page, such as `/#who`, was marked as the current page.
+- `QuickSearch` is named by the words it shows, and keeps that name in the collapsed sidebar.
+
+### Changed (docs): `@bundu/ui` is described as what it is now
+
+- (@bundu/ui) The npm description, README and BUILDING.md no longer call the package "the marketing UI kit": it serves
+  the ecosystem's websites, consoles and apps. BUILDING.md also says that the components are synced from the Mzizi
+  registry; it used to say the package never ships them. npm shows the new text from this version.
+- (repository) The private workspace is named `@bundu/packages` (it was `@nyuchi/packages-ui`), and the README and this
+  file's introduction no longer name the `@nyuchi` packages as current. Nothing imports the workspace name.
+
+## [@bundu/ui 1.0.0] - 2026-12-25
+
+The first major version, approved by the owner on 2026-12-25. Built from mzizi-registry@983c73f. A site stays as it is
+until it moves its `@bundu/ui` range to `^1.0.0`. What it then sees: darker grey text, rounder form fields, and gold
+where a page draws `--brand-accent` without setting its own. `@bundu/server` is unchanged.
+
+### Added — the header, sidebar look and phone menu for Astro (@bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `app/Header.astro` and `app/BottomNav.astro`, and a `header` slot on `AppShell` that takes the header in place of the
+  top bar. An `AppShell` with no `header` looks as it did.
+- `BrandMark` draws the Bundu Foundation and Bundu Family marks, and `Icon` has the icons added since 0.23.0.
+
+### Changed — darker grey text (**Breaking**, @bundu/ui, 2026-12-25, mzizi-registry#866)
+
+- `--muted-foreground` is the registry's secondary text colour: `#504f4e` (was `#5d5c57`), and `#ccccca` in dark (was
+  `#a8a6a0`). It now clears 7:1 on the page, card and dark muted surfaces. Every site changes a little when it updates.
+- Text fields and selects are fully rounded and a textarea has 17px corners, as in the registry. They had 14px
+  corners. `ref` moves to the registry commit that holds the header, and this came with it.
+
+### Fixed — the README says an app must load the fonts itself (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- `@bundu/ui` names Noto Sans, Noto Serif and JetBrains Mono and ships no font files, which the README did not say. It
+  now does, with the link to add. No code changed.
+
+### Changed — the brand snapshot follows brand v4.2.0 (@bundu/ui, 2026-12-24, mzizi-registry#866)
+
+- Bundu Family joins the ecosystem list. `--brand-accent` is gold (`#7a5c00`, `#ffd740` in dark) where a product sets no
+  accent of its own; it was tanzanite. A page inside a brand circle (`brand-circles.css`) keeps its own. No version of
+  `@bundu/ui` is released by this: whoever releases the next one checks the products that do not set `--brand-accent`.
+
+## [@bundu/identity 0.1.0] - 2026-12-24
+
+Built from mzizi-registry@4b1a25d (4.61.0). `@bundu/ui` and `@bundu/server` are unchanged.
+
+### Added — a person's own Profile and Settings pages as one package (@bundu/identity, 2026-12-24, mzizi-registry#866)
+
+- The profile card (with its signed-out state), the tabs, and the parts inside them: interests, activities, appearance,
+  devices, organizations, addresses, the list of apps and the welcome step. An app that takes them gets the same pages
+  as every other Bundu app, and changes only its colour, its mark and its own tab.
+- `@bundu/identity/rules` holds the rules with no React, so a server gives the same answer as the screens: the one name
+  every app shows, who can see a profile (a child's is never public), and which activities to offer.
+- It holds no sign-in and stores nothing. The app passes a person's details in and is told what they changed.
+- The files come from the registry at a commit of their own, `identityRef` in `scripts/registry-ref.json`.
 
 ## [@bundu/ui 0.23.0] - 2026-12-23
 

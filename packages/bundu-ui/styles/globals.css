@@ -20,6 +20,10 @@
 @import "./pattern/floor.css" layer(components);
 @import "./pattern/mzizi-theme.css" layer(components);
 
+/* The header, the phone menu and AppShell's sidebar beside them. In no layer, so
+   that it wins over the utility classes AppShell carries. */
+@import "./pattern/mzizi-shell.css";
+
 /* The pill radius the button theme reads. The registry defines it in its own
    tokens.css, which this package does not load (its values would override
    the brand overlays). */

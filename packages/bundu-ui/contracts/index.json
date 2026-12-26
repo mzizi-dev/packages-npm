@@ -5,10 +5,37 @@
     {
       "name": "app/app-shell",
       "title": "AppShell",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "app/app-shell.contract.json",
       "astro": "app-shell",
       "tsx": "app-shell",
+      "rs": null
+    },
+    {
+      "name": "app/header",
+      "title": "Header",
+      "version": "1.0.0",
+      "file": "app/header.contract.json",
+      "astro": "mzizi-header",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/bottom-nav",
+      "title": "BottomNav",
+      "version": "1.2.0",
+      "file": "app/bottom-nav.contract.json",
+      "astro": "mzizi-bottom-nav",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/update-prompt",
+      "title": "UpdatePrompt",
+      "version": "1.0.0",
+      "file": "app/update-prompt.contract.json",
+      "astro": "mzizi-update-prompt",
+      "tsx": null,
       "rs": null
     },
     {
@@ -32,7 +59,7 @@
     {
       "name": "app/quick-search",
       "title": "QuickSearch",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "file": "app/quick-search.contract.json",
       "astro": "app-quick-search",
       "tsx": "app-quick-search",
@@ -122,7 +149,7 @@
     {
       "name": "app/brand-mark",
       "title": "BrandMark",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "file": "app/brand-mark.contract.json",
       "astro": "app-brand-mark",
       "tsx": "app-brand-mark",
@@ -237,6 +264,24 @@
       "rs": null
     },
     {
+      "name": "app/account-panel",
+      "title": "AccountPanel",
+      "version": "1.0.0",
+      "file": "app/account-panel.contract.json",
+      "astro": "app-account-panel",
+      "tsx": "app-account-panel",
+      "rs": null
+    },
+    {
+      "name": "app/tab-nav",
+      "title": "TabNav",
+      "version": "1.0.0",
+      "file": "app/tab-nav.contract.json",
+      "astro": "app-tab-nav",
+      "tsx": "app-tab-nav",
+      "rs": null
+    },
+    {
       "name": "app/bar-chart",
       "title": "BarChart",
       "version": "1.2.0",
@@ -315,6 +360,51 @@
       "file": "app/money.contract.json",
       "astro": "app-money",
       "tsx": "app-money",
+      "rs": null
+    },
+    {
+      "name": "app/profile-card",
+      "title": "ProfileCard",
+      "version": "1.0.0",
+      "file": "app/profile-card.contract.json",
+      "astro": "mzizi-profile-card",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/profile-tabs",
+      "title": "ProfileTabs",
+      "version": "1.0.0",
+      "file": "app/profile-tabs.contract.json",
+      "astro": "mzizi-profile-tabs",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/profile-page",
+      "title": "ProfilePage",
+      "version": "1.0.0",
+      "file": "app/profile-page.contract.json",
+      "astro": "mzizi-profile-page-layout",
+      "tsx": null,
+      "rs": null
+    },
+    {
+      "name": "app/settings-group",
+      "title": "SettingsGroup",
+      "version": "1.0.0",
+      "file": "app/settings-group.contract.json",
+      "astro": "mzizi-settings-group",
+      "tsx": "mzizi-settings-group",
+      "rs": null
+    },
+    {
+      "name": "app/settings-row",
+      "title": "SettingsRow",
+      "version": "1.0.0",
+      "file": "app/settings-row.contract.json",
+      "astro": "mzizi-settings-row",
+      "tsx": "mzizi-settings-row",
       "rs": null
     },
     {

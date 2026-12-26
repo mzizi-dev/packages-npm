@@ -1,0 +1,217 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/bottom-nav",
+  "title": "BottomNav",
+  "version": "1.2.0",
+  "node": 7,
+  "kind": "shell",
+  "summary": "A product's main menu on a phone: up to four places in equal slots of a pill, and an optional fifth as its own round button to the pill's right, on a solid strip in the page's own colour at the foot of the page.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-bottom-nav",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/app/BottomNav.astro",
+      "since": "1.0.0"
+    },
+    "tsx": null,
+    "rs": null,
+    "related": ["mzizi-bottom-nav", "app-side-nav"]
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "BottomNavItem[]",
+      "required": true,
+      "description": "Up to five places. An item with `exact` is marked on its own page only: use it for a home such as /dashboard. An item's own `current` marks it as DiscoverShell's links do: true or \"page\" sets aria-current=\"page\", false leaves it off, and any other string is written as it is, for a page built once as a shell that its server fills in."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Main menu",
+      "description": "The menu's accessible name."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "The current place, by its href. The longest match for the page's address when left out."
+    },
+    {
+      "name": "hideFrom",
+      "type": "\"md\" | \"lg\" | \"never\"",
+      "required": false,
+      "default": "lg",
+      "values": ["md", "lg", "never"],
+      "description": "The width from which it is hidden, because the sidebar takes over: 48rem or 64rem."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Put it in AppShell's `overlay` slot: the main column then keeps its last row clear of the bar.",
+    "It carries no class: `styles/pattern/mzizi-shell.css` draws it.",
+    "It stands on a solid strip in the page's own colour, from 0.5rem above it to the foot of the screen: no row shows through, beside or between its parts. Keep 6rem plus the safe area clear under the page."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/news",
+            "label": "News",
+            "icon": "newspaper"
+          },
+          {
+            "href": "/me",
+            "label": "Profile",
+            "icon": "user"
+          }
+        ],
+        "current": "/news"
+      }
+    },
+    "crowded": {
+      "description": "Five places, the most the bar holds: four in the pill, the fifth outside it.",
+      "props": {
+        "label": "Menu",
+        "hideFrom": "md",
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/news",
+            "label": "News",
+            "icon": "newspaper"
+          },
+          {
+            "href": "/me",
+            "label": "Profile",
+            "icon": "user"
+          },
+          {
+            "href": "/x",
+            "label": "Events",
+            "icon": "calendar"
+          },
+          {
+            "href": "/y",
+            "label": "Themes",
+            "icon": "palette"
+          }
+        ]
+      }
+    },
+    "nested": {
+      "description": "The page shown is a child of a place.",
+      "props": {
+        "items": [
+          {
+            "href": "/",
+            "label": "Home",
+            "icon": "home"
+          },
+          {
+            "href": "/people",
+            "label": "People",
+            "icon": "users",
+            "children": [
+              {
+                "href": "/teams",
+                "label": "Teams"
+              }
+            ]
+          }
+        ],
+        "current": "/teams"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["navigation"],
+    "keyboard": ["Tab reaches each place in order."],
+    "focus": ["`--ring` focus ring."],
+    "aria": [
+      "aria-current=\"page\" on the current place.",
+      "The fade is aria-hidden."
+    ],
+    "wcag": ["1.4.1", "2.4.7", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--card",
+      "--foreground",
+      "--muted-foreground",
+      "--primary",
+      "--ring"
+    ],
+    "brandOverlay": "The current place takes `--shell-accent`: the product's `--primary`, or the mineral AppShell is given as `accent`. Its name takes a little of `--foreground`, for 4.5:1 on the tint. Nothing else changes.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is server-rendered HTML with no script."
+  },
+  "responsive": [
+    "Shown below 64rem (`hideFrom`).",
+    "Up to four places take equal slots of the pill, and the current place fills its slot. A fifth place is its own round button to the pill's right, showing its icon only; its name stays in its link. With larger text, the other places in the pill show only their icon and the current place keeps its name.",
+    "Its names are 12px, the one named exception to the 14px minimum. Four names of up to nine letters, such as \"My events\", fit at 320px: a long name widens its own slot a little and the others give way. Longer names end in an ellipsis."
+  ],
+  "contract": "contract\n  slot is \"mzizi-bottom-nav\"\n  label is \"Main menu\"\n  uses bottom-nav-item\n  when default shows a \"News\"\n  when crowded shows a \"Themes\"\nend",
+  "checks": [
+    {
+      "say": "Only the current place is marked.",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/news"
+      }
+    },
+    {
+      "say": "A place is marked when one of its children is shown.",
+      "state": "nested",
+      "select": "[aria-current=\"page\"]",
+      "count": 1,
+      "attr": {
+        "href": "/people"
+      }
+    },
+    {
+      "say": "Each place is a link.",
+      "state": "crowded",
+      "select": "nav a[href]",
+      "count": 5
+    },
+    {
+      "say": "Four places sit in the pill.",
+      "state": "crowded",
+      "select": "[data-slot=\"bottom-nav-group\"] > a[href]",
+      "count": 4
+    },
+    {
+      "say": "The fifth place stands outside the pill, to its right.",
+      "state": "crowded",
+      "select": "nav > a[data-aside]",
+      "count": 1,
+      "attr": {
+        "href": "/y"
+      }
+    },
+    {
+      "say": "There is no fade over the page.",
+      "state": "*",
+      "select": "[data-slot=\"bottom-nav-fade\"]",
+      "count": 0
+    }
+  ]
+}

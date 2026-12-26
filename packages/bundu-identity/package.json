@@ -1,0 +1,80 @@
+{
+  "name": "@bundu/identity",
+  "version": "0.1.0",
+  "description": "A person's own Profile and Settings pages for Bundu Ecosystem apps, built from the Identity node of the Mzizi design system: the profile card, the tabs, and the parts inside them (interests, activities, appearance, devices, organizations, addresses, your other apps), with the plain rules behind them. It holds no sign-in and stores nothing: the app passes a person's details in and is told what they changed.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nyuchi Africa (Pvt) Ltd",
+  "homepage": "https://github.com/mzizi-dev/packages-npm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mzizi-dev/packages-npm.git",
+    "directory": "packages/bundu-identity"
+  },
+  "bugs": {
+    "url": "https://github.com/mzizi-dev/packages-npm/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rules": {
+      "types": "./dist/rules.d.ts",
+      "import": "./dist/rules.js"
+    },
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/floor.css": "./styles/floor.css",
+    "./styles/mzizi-theme.css": "./styles/mzizi-theme.css",
+    "./styles/mzizi-profile.css": "./styles/mzizi-profile.css",
+    "./styles/with-bundu-ui.css": "./styles/with-bundu-ui.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "pnpm run build && vp test",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "class-variance-authority": ">=0.7.1 <0.8.0",
+    "clsx": ">=2.1.1 <3",
+    "lucide-react": ">=1.88.0 <2",
+    "radix-ui": ">=1.8.4 <2",
+    "tailwind-merge": ">=3.7.3 <4"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": ">=19",
+    "@types/react-dom": ">=19",
+    "jsdom": ">=30.1.3",
+    "react": ">=19.3.1",
+    "react-dom": ">=19.3.1",
+    "typescript": "^6.0.3"
+  },
+  "files": [
+    "dist",
+    "styles"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "bundu",
+    "mzizi",
+    "react",
+    "identity",
+    "profile",
+    "settings",
+    "design-system"
+  ]
+}
