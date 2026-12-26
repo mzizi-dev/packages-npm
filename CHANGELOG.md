@@ -28,7 +28,7 @@ Versions published before then are not renumbered.
 
 ## [@bundu/ui 1.4.0] - 2026-12-26
 
-Built from mzizi-registry@a60a72d (4.66.0). Nothing is removed, no import changes, and a site that passes no `current` on an item sees no difference.
+Built from mzizi-registry@aa92f08 (4.66.0). Nothing is removed, no import changes, and a site that passes no `current` on an item sees no difference.
 
 ### Added — the phone menu takes each item's own current (@bundu/ui, 2026-12-26, mzizi-registry#889)
 
